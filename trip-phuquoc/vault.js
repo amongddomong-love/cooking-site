@@ -17,9 +17,9 @@
     if (!r.ok) throw new Error(p + " " + r.status);
     return r.arrayBuffer();
   }
-  // 잠긴 사진 → 이 브라우저 안에서만 쓰는 주소(blob:)
-  function url(p) {
-    if (!cache[p]) cache[p] = fetchBin(p).then(open).then(b => URL.createObjectURL(new Blob([b], { type: "image/jpeg" })));
+  // 잠긴 사진·음악 → 이 브라우저 안에서만 쓰는 주소(blob:)
+  function url(p, type) {
+    if (!cache[p]) cache[p] = fetchBin(p).then(open).then(b => URL.createObjectURL(new Blob([b], { type: type || "image/jpeg" })));
     return cache[p];
   }
   let vinfo = null; // v.json: 소금·반복 횟수·(숫자 비밀번호면) 자릿수 pin

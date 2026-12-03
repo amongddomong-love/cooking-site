@@ -5,3 +5,5 @@ data.js
 family.js
 scenes.js
 trip.js
+# 고치기 전 백업(원본이 들어 있음) — 올리지 않는다
+*.bak_*
