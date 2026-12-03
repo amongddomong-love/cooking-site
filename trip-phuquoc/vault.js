@@ -22,8 +22,10 @@
     if (!cache[p]) cache[p] = fetchBin(p).then(open).then(b => URL.createObjectURL(new Blob([b], { type: "image/jpeg" })));
     return cache[p];
   }
+  let vinfo = null; // v.json: 소금·반복 횟수·(숫자 비밀번호면) 자릿수 pin
+  const getV = () => vinfo || (vinfo = fetch("vault/v.json", { cache: "no-store" }).then(r => r.json()));
   async function deriveKey(pw) {
-    const v = await (await fetch("vault/v.json", { cache: "no-store" })).json();
+    const v = await getV();
     const base = await crypto.subtle.importKey("raw", te.encode(pw.normalize("NFC")), "PBKDF2", false, ["deriveBits"]);
     const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: b64.from(v.salt), iterations: v.iter }, base, 256);
     return bits;
@@ -43,30 +45,47 @@
     (function next() { const f = list.shift(); if (!f) return; const s = document.createElement("script"); s.src = f + "?" + Date.now(); s.onload = next; document.body.appendChild(s); })();
   }
 
-  function lockScreen(msg) {
+  async function lockScreen(msg) {
+    let pin = 0; try { pin = (await getV()).pin || 0; } catch (e) { /* v.json 못 읽으면 일반 입력칸 */ }
+    const field = pin
+      ? `<input id="pw" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="${pin}" autocomplete="off" placeholder="${"○".repeat(pin)}" aria-label="가족 비밀번호 숫자 ${pin}자리" required>`
+      : `<input id="pw" type="password" inputmode="text" autocapitalize="off" spellcheck="false" placeholder="가족 비밀번호" aria-label="가족 비밀번호" required>`;
     view.innerHTML = `<div class="wrap lock"><div class="card lockcard">
   <div class="lock-ico">🌴🔒</div>
   <h2>우리 가족만 보는 여행 페이지예요</h2>
-  <p class="muted">가족 비밀번호를 넣으면 열려요.</p>
+  <p class="muted">${pin ? `가족 비밀번호 <b>숫자 ${pin}자리</b>를 누르면 열려요.` : "가족 비밀번호를 넣으면 열려요."}</p>
   <form id="lockf" autocomplete="off">
-    <input id="pw" type="password" inputmode="text" autocapitalize="off" spellcheck="false" placeholder="가족 비밀번호" aria-label="가족 비밀번호" required>
+    ${field}
     <label class="small"><input type="checkbox" id="remember" checked> 이 기기에서 기억하기</label>
     <button class="btn main" type="submit">열기</button>
   </form>
   <p class="small" id="lockmsg" role="status" style="color:var(--coral);min-height:1.4em">${msg || ""}</p>
 </div></div>`;
-    const f = document.getElementById("lockf");
-    f.addEventListener("submit", async e => {
-      e.preventDefault();
-      const pw = document.getElementById("pw").value.trim(), rem = document.getElementById("remember").checked;
-      const m = document.getElementById("lockmsg"); m.textContent = "여는 중…";
+    const f = document.getElementById("lockf"), inp = document.getElementById("pw");
+    let busy = false;
+    async function tryOpen() {
+      if (busy) return;
+      const pw = inp.value.trim(), rem = document.getElementById("remember").checked;
+      const m = document.getElementById("lockmsg");
+      if (pin && pw.length !== pin) { m.textContent = `숫자 ${pin}자리를 눌러 주세요.`; return; }
+      busy = true; m.textContent = "여는 중…";
       try {
         const raw = await deriveKey(pw); await useRaw(raw);
         await start();
         if (rem) try { localStorage.setItem(KEYSTORE, b64.to(raw)); } catch (er) { /* 저장 못 해도 이번엔 열림 */ }
-      } catch (er) { key = null; m.textContent = "비밀번호가 맞지 않아요. 다시 넣어 주세요."; }
+      } catch (er) {
+        key = null; busy = false;
+        m.textContent = "비밀번호가 맞지 않아요. 다시 눌러 주세요.";
+        if (pin) { inp.value = ""; inp.focus(); }
+      }
+    }
+    f.addEventListener("submit", e => { e.preventDefault(); tryOpen(); });
+    if (pin) inp.addEventListener("input", () => { // 숫자만 남기고, 다 누르면 바로 열기
+      const v = inp.value.replace(/\D/g, "").slice(0, pin);
+      if (v !== inp.value) inp.value = v;
+      if (v.length === pin) tryOpen();
     });
-    setTimeout(() => { const i = document.getElementById("pw"); if (i) i.focus(); }, 50);
+    setTimeout(() => { if (inp) inp.focus(); }, 50);
   }
 
   window.PQV = {
