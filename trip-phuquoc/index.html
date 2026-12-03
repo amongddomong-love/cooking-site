@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>우리 가족 여행</title>
+  <meta name="description" content="가족만 보는 여행 페이지">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0e7c86">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌴</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;600;800&display=swap">
+  <link rel="stylesheet" href="trip.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#home"><span class="brand-ico">🌴</span><span class="brand-t">우리 가족 <b>여행</b></span></a>
+    <nav class="tabs" aria-label="메뉴">
+      <a href="#home" data-v="home"><i>🏠</i><span>홈</span></a>
+      <a href="#plan" data-v="plan"><i>📅</i><span>일정</span></a>
+      <a href="#go/icn" data-v="go"><i>✈️</i><span>미리 여행</span></a>
+      <a href="#map" data-v="map"><i>🗺️</i><span>섬 지도</span></a>
+      <a href="#pack" data-v="pack"><i>🎒</i><span>준비물</span></a>
+      <a href="#stamps" data-v="stamps"><i>🛂</i><span>도장</span></a>
+    </nav>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <div id="toast" role="status" hidden></div>
+
+  <!-- 화면·일정·사진은 vault/ 에 가족 비밀번호로 잠겨 있다 -->
+  <script src="vault.js"></script>
+</body>
+</html>

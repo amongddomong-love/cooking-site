@@ -1,0 +1,7 @@
+# 잠그기 전 원본(이름·날짜·숙소가 들어 있음) — 올리지 않는다. 올라가는 건 vault/ 의 잠긴 파일뿐.
+# 원본을 고친 뒤에는 Chart Update\TRIP_PHUQUOC\tools\make_family_lock.bat 를 실행해야 화면에 반영된다.
+geo.js
+data.js
+family.js
+scenes.js
+trip.js
