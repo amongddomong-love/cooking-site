@@ -52,7 +52,7 @@
       : `<input id="pw" type="password" inputmode="text" autocapitalize="off" spellcheck="false" placeholder="가족 비밀번호" aria-label="가족 비밀번호" required>`;
     view.innerHTML = `<div class="wrap lock"><div class="card lockcard">
   <div class="lock-ico">🌴🔒</div>
-  <h2>우리 가족만 보는 여행 페이지예요</h2>
+  <h2>승민선우 후꾸옥 여행</h2>
   <p class="muted">${pin ? `가족 비밀번호 <b>숫자 ${pin}자리</b>를 누르면 열려요.` : "가족 비밀번호를 넣으면 열려요."}</p>
   <form id="lockf" autocomplete="off">
     ${field}
