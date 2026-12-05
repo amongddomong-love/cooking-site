@@ -202,7 +202,7 @@ h3 { font-size: 22px; }
 .ill .glow { filter: drop-shadow(0 0 12px #ffcf6b); }
 .ill .item { cursor: pointer; transition: transform .15s; transform-box: fill-box; transform-origin: center bottom; }
 .ill .item:hover, .ill .item:focus { transform: scale(1.04); outline: none; }
-.scene.shop .cast, .scene.villa .cast, .scene.newyear .cast { height: 30%; bottom: 70px; }
+.scene.shop .cast, .scene.villa .cast, .scene.newyear .cast, .scene.snorkel .cast { height: 30%; bottom: 70px; }
 .scene.shop .cast { justify-content: flex-end; padding-right: 4%; }
 .scene.flight .cast, .scene.drive .cast { display: none; }
 .plus { position: absolute; z-index: 6; font-family: var(--hand); font-size: 26px; font-weight: 700; color: var(--coral); text-shadow: 0 2px 0 #fff; pointer-events: none; animation: plus 1s ease-out forwards; }

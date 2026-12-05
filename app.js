@@ -2,17 +2,22 @@
   const FAV_KEY = "cooking.favorites";
   const THEME_KEY = "cooking.theme";
   const MISSION_KEY = "cooking.missions";
-  const tagged = t => r => (r.tags || []).includes(t);
-  // 메뉴 분류 탭: 종류(cuisine) 3개 + 컬렉션 3개(밑반찬=반찬 카테고리, 초등=tags kids, 야식=tags night)
+  // 샐러드마스터 레시피(sm 필드 있음)는 전체·샐러드마스터 탭에만 보인다(2026-12-05) — 조리법이 기구 전용이라 일반 탭과 섞지 않음
+  const isSM = r => !!r.sm;
+  const plain = f => r => !isSM(r) && f(r);
+  const tagged = t => plain(r => (r.tags || []).includes(t));
+  // 메뉴 분류 탭: 종류(cuisine) 3개 + 컬렉션 3개(밑반찬=반찬 카테고리, 초등=tags kids, 야식=tags night) + 샐러드마스터
   const COLLS = [
     { key: "전체", icon: "🍽", f: () => true },
-    { key: "한식", icon: "🍚", f: r => r.cuisine === "한식" },
-    { key: "양식", icon: "🍝", f: r => r.cuisine === "양식" },
-    { key: "이색", icon: "🌏", f: r => r.cuisine === "이색" },
-    { key: "밑반찬", icon: "🥢", f: r => r.category === "반찬", img: "img/sigeumchi-namul.jpg", sub: "매일 꺼내 먹는" },
+    { key: "한식", icon: "🍚", f: plain(r => r.cuisine === "한식") },
+    { key: "양식", icon: "🍝", f: plain(r => r.cuisine === "양식") },
+    { key: "이색", icon: "🌏", f: plain(r => r.cuisine === "이색") },
+    { key: "밑반찬", icon: "🥢", f: plain(r => r.category === "반찬"), img: "img/sigeumchi-namul.jpg", sub: "매일 꺼내 먹는" },
     { key: "초등", icon: "🧒", f: tagged("kids"), img: "img/gyeran-mari.jpg", sub: "아이가 좋아하는", label: "초등 메뉴" },
-    { key: "야식", icon: "🌙", f: tagged("night"), img: "img/tteokbokki.jpg", sub: "늦은 밤 한 그릇" }
+    { key: "야식", icon: "🌙", f: tagged("night"), img: "img/tteokbokki.jpg", sub: "늦은 밤 한 그릇" },
+    { key: "샐러드마스터", icon: "🥘", f: isSM, banner: true, sub: "바포 밸브 무수분·저온 요리" }
   ];
+  const SMG = typeof SM_GUIDE === "object" ? SM_GUIDE : null;
   const SK = typeof SKILLS === "object" ? SKILLS : [];
 
   const $ = sel => document.querySelector(sel);
@@ -44,12 +49,13 @@
 
   function formatTime(sec) {
     const m = Math.floor(sec / 60), s = sec % 60;
+    if (m >= 60) return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}:${String(s).padStart(2, "0")}`;  // 저온 장시간(샐러드마스터 12시간 등)
     return `${m}:${String(s).padStart(2, "0")}`;
   }
 
   function matches(r, q) {
     if (!q) return true;
-    const hay = [r.title, r.desc, r.cuisine, r.category, ...r.ingredients.map(i => i.name)].join(" ").toLowerCase();
+    const hay = [r.title, r.desc, r.cuisine, r.category, ...r.ingredients.map(i => i.name), ...(r.sm ? ["샐러드마스터", ...r.sm.pans] : [])].join(" ").toLowerCase();
     return q.toLowerCase().split(/\s+/).every(word => hay.includes(word));
   }
 
@@ -65,7 +71,12 @@
     renderCuisines(); renderChips(); renderGrid();
   }
   // 칩: 종류 탭은 카테고리, 컬렉션 탭(초등·야식)은 종류별(밑반찬은 모두 한식 반찬이라 생략)
-  const chipKey = r => (activeCuisine === "초등" || activeCuisine === "야식") ? r.cuisine : r.category;
+  // 샐러드마스터 탭은 기구별 칩(가진 냄비로 고르기)
+  const SM_DEV = [[/오일|MP5|전기/, "⚡ 전기 오일스킬렛"], [/머신|콘/, "🥗 샐러드머신"], [/웍/, "🥘 웍"],
+    [/로스터|냄비|브레이저|스톡/, "🍲 로스터·큰 냄비"], [/소스팬/, "🫕 소스팬"], [/스킬렛|팬/, "🍳 스킬렛"]];
+  const smDevice = r => (SM_DEV.find(([re]) => re.test(r.sm.pans[0])) || [, "기타"])[1];
+  const chipKey = r => (activeCuisine === "초등" || activeCuisine === "야식") ? r.cuisine
+    : activeCuisine === "샐러드마스터" ? smDevice(r) : r.category;
   function renderChips() {
     const keys = activeCuisine === "밑반찬" ? [] : [...new Set(RECIPES.filter(inCuisine).map(chipKey))];
     const cats = ["전체", "즐겨찾기", ...keys];
@@ -82,13 +93,14 @@
     );
     count.textContent = `레시피 ${list.length}개`;
     empty.hidden = list.length > 0;
+    $("#smGuide").innerHTML = activeCuisine === "샐러드마스터" ? smGuideHtml() : "";
     grid.innerHTML = list.map(r => `
       <div class="card" role="button" tabindex="0" data-id="${r.id}">
         <div class="card-photo">
           ${r.img ? `<img src="${r.img}" alt="${escapeHtml(r.title)}" loading="lazy" onerror="this.remove()">` : ""}
           <span class="emoji-fallback" aria-hidden="true">${r.img ? "" : r.emoji}</span>
           <span class="cat-badge">${escapeHtml(r.cuisine === "이색" ? r.category : r.cuisine + " · " + r.category)}</span>
-          <span class="tag-row">${(r.tags || []).map(t => `<i>${t === "kids" ? "🧒 초등" : "🌙 야식"}</i>`).join("")}</span>
+          <span class="tag-row">${isSM(r) ? `<i class="sm">🥘 ${escapeHtml((r.sm.pans[0] || "샐러드마스터").replace(/\s*\(.*\)/, ""))}</i>` : ""}${(r.tags || []).map(t => `<i>${t === "kids" ? "🧒 초등" : "🌙 야식"}</i>`).join("")}</span>
         </div>
         <div class="card-body">
           <h3>${escapeHtml(r.title)}</h3>
@@ -134,6 +146,7 @@
       <div class="detail-content">
         ${r.source ? `<p class="src">📖 참고 · <a href="${escapeHtml(r.source.url)}" target="_blank" rel="noopener">${escapeHtml(r.source.title)}</a></p>` : ""}
         <p class="lead">${escapeHtml(r.desc)}</p>
+        ${smBox(r)}
         <h3>재료
           <span class="servings" style="float:right;font-weight:400">
             <button data-s="-1" aria-label="인분 줄이기">−</button>
@@ -171,6 +184,53 @@
     dialog.scrollTop = 0;
   }
 
+  // ---------- 샐러드마스터 (saladmaster.js 의 SM_GUIDE + 레시피 sm 필드) ----------
+  function smBox(r) {
+    if (!isSM(r)) return "";
+    return `<div class="sm-box">
+      <p class="sm-k">🥘 샐러드마스터 기구</p>
+      <div class="sm-pans">${r.sm.pans.map(p => `<span>${escapeHtml(p)}</span>`).join("")}</div>
+      <p class="sm-heat">🔥 ${escapeHtml(r.sm.heat)}</p>
+      ${SMG ? `<button class="jump" data-smguide="1">📘 바포 밸브 사용법</button>` : ""}
+    </div>`;
+  }
+  function smGuideHtml() {
+    if (!SMG) return "";
+    return `<div class="sm-guide">
+      <div><p class="sm-k">처음이라면 이것부터</p><b>${escapeHtml(SMG.title)}</b>
+        <ol class="sm-flow">${SMG.flow.map(s => `<li><b>${escapeHtml(s.h)}</b><span>${escapeHtml(s.t)}</span></li>`).join("")}</ol></div>
+      <button class="jump" data-smguide="1">📘 자세한 사용법 · 기구별 용도 →</button>
+    </div>`;
+  }
+  function openSMGuide(fromRecipe) {
+    if (!SMG) return;
+    clearTimers();
+    detailBody.innerHTML = `
+      <div class="sk-head">
+        <button class="ghost icon close" aria-label="닫기">✕</button>
+        ${fromRecipe ? `<button class="ghost back" data-recipe="${fromRecipe}">← 레시피</button>` : ""}
+        <span class="sk-emoji big" aria-hidden="true">🥘</span>
+        <p class="sk-kicker">샐러드마스터 기초</p>
+        <h2>${escapeHtml(SMG.title)}</h2>
+        <p class="lead">${escapeHtml(SMG.summary)}</p>
+      </div>
+      <div class="detail-content">
+        <ol class="sm-flow big">${SMG.flow.map(s => `<li><b>${escapeHtml(s.h)}</b><span>${escapeHtml(s.t)}</span></li>`).join("")}</ol>
+        ${SMG.sections.map(s => `<h3>${escapeHtml(s.h)}</h3><ul class="sk-list">${s.items.map(i => `<li>${escapeHtml(i)}</li>`).join("")}</ul>`).join("")}
+        <h3>${escapeHtml(SMG.table.caption)}</h3><div class="tbl-wrap"><table class="sk-tbl">
+          <thead><tr>${SMG.table.head.map(h => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead>
+          <tbody>${SMG.table.rows.map(row => `<tr>${row.map(c => `<td>${escapeHtml(c)}</td>`).join("")}</tr>`).join("")}</tbody>
+        </table></div>
+        ${SMG.mistakes?.length ? `<div class="tip warn"><b>⚠️ 자주 하는 실수</b><ul>${SMG.mistakes.map(m => `<li>${escapeHtml(m)}</li>`).join("")}</ul></div>` : ""}
+        <p class="src">📖 참고 · ${SMG.sources.map(s => `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener">${escapeHtml(s.title)}</a>`).join(" · ")}</p>
+      </div>`;
+    detailBody.querySelector(".close").onclick = () => dialog.close();
+    bindJumps(null);
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+  $("#smGuide").addEventListener("click", e => { if (e.target.closest("[data-smguide]")) openSMGuide(null); });
+
   // ---------- 요리 기초 (skills.js) ----------
   const skillById = id => SK.find(k => k.id === id);
   const recipesFor = sid => RECIPES.filter(r => (r.skills || []).includes(sid));
@@ -183,6 +243,7 @@
   function bindJumps(fromRecipe) {
     detailBody.querySelectorAll("[data-skill]").forEach(b => b.onclick = () => openSkill(b.dataset.skill, fromRecipe));
     detailBody.querySelectorAll("[data-recipe]").forEach(b => b.onclick = () => openDetail(b.dataset.recipe));
+    detailBody.querySelectorAll("[data-smguide]").forEach(b => b.onclick = () => openSMGuide(fromRecipe));
   }
   // 미션 진행: { skillId: [true, false, true] } — 체크 3개 모두면 완료
   let missions = store.get(MISSION_KEY, {});
@@ -469,7 +530,11 @@
       <button class="coll quest" data-go="skills">
         <span class="coll-sub">왕초보 15단계</span><b>🎯 기초 미션</b>
         <span class="coll-n">${nx ? `다음: ${escapeHtml(nx.title)} →` : "완주 🎉"}</span>
-      </button>`;
+      </button>` + COLLS.filter(c => c.banner && RECIPES.some(c.f)).map(c => `
+      <button class="coll banner" data-go="${c.key}">
+        <span class="coll-sub">${c.sub}</span><b>${c.icon} ${c.label || c.key} 레시피</b>
+        <span class="coll-n">${RECIPES.filter(c.f).length}개 메뉴 · 기구·불 세기·시간까지 →</span>
+      </button>`).join("");
   }
   renderHeroStats();
   renderCollections();

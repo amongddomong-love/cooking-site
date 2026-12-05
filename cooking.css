@@ -43,6 +43,24 @@ h1, h2, h3, .card h3 { letter-spacing: -0.02em; }
 .coll-n { font-size: .78rem; font-weight: 700; color: var(--gold); }
 .coll.quest { background: linear-gradient(135deg, #e0632e, #b8441c); }
 .coll.quest .coll-n { color: #fff; opacity: .9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 샐러드마스터 (2026-12-05) */
+.coll.banner { grid-column: 1 / -1; min-height: 96px; background: radial-gradient(420px 160px at 92% 10%, rgba(255, 255, 255, .22), transparent 70%), linear-gradient(120deg, #3d4a52, #7c8b93 55%, #aab6bc); }
+.coll.banner .coll-n { color: #fff; opacity: .92; }
+.tag-row i.sm { background: rgba(52, 66, 74, .78); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.tag-row:has(i.sm) { right: 10px; }
+.sm-box { margin: 14px 0 4px; padding: 14px 16px; border-radius: 16px; border: 1px solid color-mix(in srgb, #7c8b93 45%, var(--line)); background: color-mix(in srgb, #aab6bc 14%, var(--surface)); }
+.sm-k { margin: 0 0 6px; font-size: .76rem; font-weight: 800; letter-spacing: .06em; color: var(--muted); }
+.sm-pans { display: flex; flex-wrap: wrap; gap: 6px; }
+.sm-pans span { font-weight: 800; font-size: .88rem; padding: 3px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+.sm-heat { margin: 8px 0 10px; font-weight: 700; font-size: .92rem; overflow-wrap: anywhere; }
+.sm-guide { display: flex; gap: 16px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; margin: 6px 0 12px; padding: 16px 18px; border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); }
+.sm-guide > div { flex: 1 1 320px; min-width: 0; }
+.sm-guide > div > b { font-size: 1.05rem; }
+.sm-flow { list-style: none; counter-reset: f; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.sm-flow li { counter-increment: f; display: flex; flex-direction: column; gap: 2px; padding: 10px 12px 10px 40px; position: relative; border-radius: 12px; background: var(--bg); font-size: .84rem; }
+.sm-flow li::before { content: counter(f); position: absolute; left: 10px; top: 10px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: .76rem; font-weight: 800; color: #fff; background: #5d6b73; }
+.sm-flow li span { color: var(--muted); }
+.sm-flow.big li { font-size: .92rem; }
 
 /* ───── 보기 전환 · 분류 탭 ───── */
 .mode { display: inline-flex; background: color-mix(in srgb, var(--line) 70%, transparent); border-radius: 14px; padding: 4px; gap: 2px; margin: 34px 0 8px; }
