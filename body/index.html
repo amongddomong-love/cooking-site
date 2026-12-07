@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko" class="body-sec">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>하루 10분 몸풀기</title>
+  <meta name="description" content="골프 전 · 허리 · 목·어깨 · 잠들기 전 스트레칭 루틴과 동작별 타이머">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧘</text></svg>">
+  <link rel="stylesheet" href="../style.css?v=20261207">
+  <link rel="stylesheet" href="body.css?v=20261207">
+</head>
+<body>
+  <header class="site-header"><div class="wrap header-row"><a class="brand" href="#home">🧘 <span>하루 10분 몸풀기</span></a><nav class="site-switch" aria-label="사이트 섹션"></nav><div class="header-actions"><button id="themeBtn" class="ghost icon" aria-label="다크 모드 전환">🌙</button></div></div></header>
+  <main class="wrap bd-main">
+    <section class="bd-top"><div><p class="bd-eyebrow">10-MINUTE STRETCH ROUTINE</p><h1>오늘 10분 몸풀기</h1><p class="bd-sub">통증이 느껴지면 무리하지 말고 범위를 줄여 천천히 호흡하세요.</p></div><div class="bd-streak"><small>연속 실천</small><b id="streakVal">0일</b></div></section>
+    <nav id="routineTabs" class="bd-tabs" aria-label="루틴 선택"></nav>
+    <section class="bd-stage"><div class="bd-meta"><span id="stepBadge">동작 1 / 4</span><span id="routineTotal"></span></div><h2 id="moveTitle" class="bd-move-title"></h2><p id="moveGuide" class="bd-move-guide"></p><div class="bd-timer-box"><div id="clockDisplay" class="bd-clock">01:00</div><div class="bd-controls"><button type="button" id="startBtn" class="bd-btn primary">▶ 시작</button><button type="button" id="resetBtn" class="bd-btn">↻ 리셋</button><button type="button" id="nextBtn" class="bd-btn">다음 동작 →</button></div></div><ol id="moveList" class="bd-list"></ol></section>
+  </main>
+  <footer class="site-footer wrap">연속 실천 기록은 이 브라우저(body.*)에만 저장됩니다.</footer>
+  <script src="../nav.js?v=20261207"></script>
+  <script src="app.js?v=20261207"></script>
+</body>
+</html>

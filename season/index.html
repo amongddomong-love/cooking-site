@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ko" class="season">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>제철 식재료 달력</title>
+  <meta name="description" content="월별 제철 채소·수산물과 해당 재료가 들어간 레시피 바로가기">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+  <link rel="stylesheet" href="../style.css?v=20261207">
+  <link rel="stylesheet" href="season.css?v=20261207">
+</head>
+<body>
+  <header class="site-header"><div class="wrap header-row"><a class="brand" href="#cal">🌿 <span>제철 달력</span></a><nav class="site-switch" aria-label="사이트 섹션"></nav><div class="header-actions"><button id="themeBtn" class="ghost icon" aria-label="다크 모드 전환">🌙</button></div></div></header>
+  <main class="wrap sn-main"><section class="sn-hero"><p class="sn-eyebrow">월별 제철 식재료 가이드</p><h1 id="snTitle">12월 제철 재료</h1><p class="sn-sub">재료를 누르면 현재 사이트 레시피에서 해당 재료가 들어간 메뉴를 바로 보여줍니다.</p><div id="monthBar" class="sn-months" role="tablist" aria-label="월 선택"></div></section><section id="itemGrid" class="sn-grid" aria-label="제철 재료 목록"></section><section class="sn-recipes-box"><div class="sn-box-head"><h2 id="matchTitle">추천 레시피</h2><span id="matchCount" class="sn-count"></span></div><div id="matchGrid" class="sn-rec-grid"></div></section></main>
+  <footer class="site-footer wrap">제철 식재료 안내는 일반 가정 기준이며, 레시피 데이터는 recipes.js 를 재사용합니다.</footer>
+  <script src="../nav.js?v=20261207"></script>
+  <script src="../recipes.js?v=20261205"></script>
+  <script src="app.js?v=20261207"></script>
+</body>
+</html>

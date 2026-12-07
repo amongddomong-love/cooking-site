@@ -1,0 +1,29 @@
+/* 하루 10분 몸풀기 전용 스타일 (2026-12-07) */
+html.body-sec { --bg: #f6f8f7; --surface: #ffffff; --text: #14201c; --muted: #5d6e68; --line: #dde6e2; --accent: #0d9488; --accent-soft: #ccfbf1; --shadow: 0 1px 2px rgba(15, 30, 26, .04), 0 8px 24px rgba(15, 30, 26, .05); }
+@media (prefers-color-scheme: dark) { html.body-sec:not([data-theme="light"]) { --bg: #0c1412; --surface: #14211e; --text: #ecf5f2; --muted: #92aba4; --line: #213631; --accent: #2dd4bf; --accent-soft: #113530; --shadow: 0 4px 20px rgba(0, 0, 0, .35); } }
+html.body-sec[data-theme="dark"] { --bg: #0c1412; --surface: #14211e; --text: #ecf5f2; --muted: #92aba4; --line: #213631; --accent: #2dd4bf; --accent-soft: #113530; --shadow: 0 4px 20px rgba(0, 0, 0, .35); }
+.bd-main { padding-top: 22px; padding-bottom: 32px; }
+.bd-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 24px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); margin-bottom: 14px; }
+.bd-eyebrow { margin: 0 0 4px; font-size: .74rem; font-weight: 800; color: var(--accent); letter-spacing: .06em; }
+.bd-top h1 { margin: 0 0 4px; font-size: clamp(1.45rem, 3.5vw, 1.9rem); letter-spacing: -0.025em; }
+.bd-sub { margin: 0; color: var(--muted); font-size: .9rem; }
+.bd-streak { text-align: center; padding: 12px 18px; border-radius: 16px; background: var(--accent-soft); flex-shrink: 0; }
+.bd-streak small { display: block; font-size: .74rem; color: var(--muted); font-weight: 700; }
+.bd-streak b { font-size: 1.3rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+.bd-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.bd-tabs button { padding: 8px 15px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-weight: 700; font-size: .88rem; color: var(--muted); }
+.bd-tabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.bd-stage { padding: 24px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); }
+.bd-meta { display: flex; justify-content: space-between; font-size: .82rem; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+.bd-move-title { margin: 0 0 8px; font-size: clamp(1.25rem, 3vw, 1.65rem); letter-spacing: -0.02em; }
+.bd-move-guide { margin: 0 0 20px; color: var(--muted); font-size: .96rem; line-height: 1.6; }
+.bd-timer-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 20px; border-radius: 16px; background: var(--bg); border: 1px solid var(--line); margin-bottom: 20px; }
+.bd-clock { font-size: 2.2rem; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+.bd-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.bd-btn { padding: 9px 15px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-weight: 700; font-size: .88rem; }
+.bd-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.bd-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.bd-list li { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); font-size: .9rem; cursor: pointer; }
+.bd-list li.active { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+.bd-list li small { color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .bd-top { flex-direction: column; align-items: stretch; padding: 18px; } .bd-stage { padding: 18px; } }

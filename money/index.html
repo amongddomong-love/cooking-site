@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko" class="money">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>생활 금융 계산기</title>
+  <meta name="description" content="대출 상환표, 예·적금 세후 만기액, 중도상환 비교, 환전 계산기 — 금리·환율은 직접 입력">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
+  <link rel="stylesheet" href="../style.css?v=20261207">
+  <link rel="stylesheet" href="money.css?v=20261207">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#loan">🧮 <span>생활 금융 계산기</span></a>
+      <nav class="site-switch" aria-label="사이트 섹션"></nav>
+      <div class="header-actions">
+        <button id="themeBtn" class="ghost icon" aria-label="다크 모드 전환">🌙</button>
+      </div>
+    </div>
+  </header>
+  <nav class="mn-tabs" aria-label="금융 계산기 메뉴">
+    <div class="wrap mn-tabs-row">
+      <a href="#loan" data-view="loan" aria-current="page"><b>🏦</b><span>대출 상환</span></a>
+      <a href="#deposit" data-view="deposit"><b>💰</b><span>예·적금</span></a>
+      <a href="#prepay" data-view="prepay"><b>⚖️</b><span>중도상환</span></a>
+      <a href="#fx" data-view="fx"><b>💱</b><span>환전 계산</span></a>
+    </div>
+  </nav>
+  <main id="view" class="wrap mn-main"></main>
+  <div id="toast" class="mn-toast" role="status" hidden></div>
+  <footer class="site-footer wrap">모든 금리·환율은 사용자가 직접 입력한 값 기준이며, 입력 기록은 이 브라우저(money.*)에만 저장됩니다.</footer>
+  <script src="../nav.js?v=20261207"></script>
+  <script src="calc.js?v=20261207"></script>
+  <script src="app.js?v=20261207"></script>
+</body>
+</html>

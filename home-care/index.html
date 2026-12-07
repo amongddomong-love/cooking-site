@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko" class="hc">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>우리집 살림판</title>
+  <meta name="description" content="분리수거 요일, 정기 교체 주기 알림, 월별 공과금, 아이 준비물, 계절별 집안일 체크리스트">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧹</text></svg>">
+  <link rel="stylesheet" href="../style.css?v=20261207">
+  <link rel="stylesheet" href="home-care.css?v=20261207">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#today">🧹 <span>우리집 살림판</span></a>
+      <nav class="site-switch" aria-label="사이트 섹션"></nav>
+      <div class="header-actions">
+        <button id="themeBtn" class="ghost icon" aria-label="다크 모드 전환">🌙</button>
+      </div>
+    </div>
+  </header>
+  <nav class="hc-tabs" aria-label="살림 메뉴">
+    <div class="wrap hc-tabs-row">
+      <a href="#today" data-view="today" aria-current="page"><b>📌</b><span>오늘 요약</span><i id="alertBadge" hidden></i></a>
+      <a href="#cycle" data-view="cycle"><b>🔄</b><span>정기·공과금</span></a>
+      <a href="#kids" data-view="kids"><b>🎒</b><span>준비물</span></a>
+      <a href="#season" data-view="season"><b>🍃</b><span>계절 할 일</span></a>
+    </div>
+  </nav>
+  <main id="view" class="wrap hc-main"></main>
+  <dialog id="trashDlg" class="hc-dialog" aria-label="분리수거 요일 편집">
+    <div class="hc-dlg-head"><strong>♻️ 요일별 분리수거 편집</strong><button type="button" id="trashClose" class="ghost icon" aria-label="닫기">✕</button></div>
+    <form id="trashForm" class="hc-dlg-body"></form>
+  </dialog>
+  <input id="importFile" type="file" accept="application/json" hidden>
+  <div id="toast" class="hc-toast" role="status" hidden></div>
+  <footer class="site-footer wrap">모든 살림 기록은 이 브라우저의 localStorage(house.*)에만 저장됩니다.</footer>
+  <script src="../nav.js?v=20261207"></script>
+  <script src="data.js?v=20261207"></script>
+  <script src="app.js?v=20261207"></script>
+</body>
+</html>

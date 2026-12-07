@@ -1,0 +1,27 @@
+/* 가족 독서 기록장 전용 스타일 (2026-12-07) */
+html.reading { --bg: #faf7f2; --surface: #ffffff; --text: #241f1b; --muted: #73685f; --line: #eae1d5; --accent: #b45309; --accent-soft: #fef3c7; --shadow: 0 1px 2px rgba(45, 30, 15, .04), 0 8px 24px rgba(45, 30, 15, .05); }
+@media (prefers-color-scheme: dark) { html.reading:not([data-theme="light"]) { --bg: #16120f; --surface: #211b17; --text: #f5efe8; --muted: #b0a396; --line: #362c25; --accent: #fbbf24; --accent-soft: #3a2b12; --shadow: 0 4px 20px rgba(0, 0, 0, .35); } }
+html.reading[data-theme="dark"] { --bg: #16120f; --surface: #211b17; --text: #f5efe8; --muted: #b0a396; --line: #362c25; --accent: #fbbf24; --accent-soft: #3a2b12; --shadow: 0 4px 20px rgba(0, 0, 0, .35); }
+.rd-main { padding-top: 22px; padding-bottom: 32px; }
+.rd-card { padding: 22px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); margin-bottom: 16px; }
+.rd-card h1 { margin: 0 0 4px; font-size: clamp(1.4rem, 3.5vw, 1.85rem); letter-spacing: -0.025em; }
+.rd-sub { margin: 0 0 16px; color: var(--muted); font-size: .9rem; }
+.rd-form { display: flex; flex-wrap: wrap; gap: 8px; }
+.rd-form input, .rd-form select { flex: 1; min-width: 140px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; font-size: .9rem; }
+.rd-form input.wide-in { flex: 2; min-width: 200px; }
+.rd-btn { padding: 9px 15px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-weight: 700; font-size: .86rem; }
+.rd-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.rd-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
+.rd-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.rd-chips button { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: .82rem; font-weight: 700; color: var(--muted); }
+.rd-chips button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.rd-io { display: flex; gap: 6px; }
+.rd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.rd-book { padding: 16px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px; }
+.rd-book-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.rd-book h2 { margin: 0; font-size: 1rem; }
+.rd-star { color: var(--accent); font-size: .86rem; letter-spacing: 1px; }
+.rd-meta { font-size: .78rem; color: var(--muted); }
+.rd-note { margin: 0; font-size: .88rem; line-height: 1.5; }
+.rd-del { margin-left: auto; border: 0; background: transparent; color: var(--muted); font-size: .82rem; }
+@media (max-width: 560px) { .rd-card { padding: 16px; } .rd-form input, .rd-form select, .rd-form input.wide-in { flex: 1 1 100%; } }

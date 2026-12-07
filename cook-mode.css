@@ -1,0 +1,70 @@
+/* 주방 쿠킹 모드 전용 스타일 (2026-12-07) */
+.cm-launch {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font-weight: 800;
+  font-size: .88rem;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 28%, transparent);
+  transition: transform .15s ease, filter .15s ease;
+}
+.cm-launch:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+.cook-mode {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+.cook-mode::backdrop { background: var(--bg); }
+
+.cm-wrap { display: flex; flex-direction: column; height: 100%; max-width: 820px; margin: 0 auto; }
+.cm-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.cm-title { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; min-width: 0; }
+.cm-title strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cm-head-acts { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.cm-wake { font-size: .74rem; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--muted); }
+.cm-wake.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.cm-btn { padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-weight: 700; font-size: .84rem; }
+.cm-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.cm-close { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); font-size: 1rem; }
+
+.cm-progress { height: 4px; background: var(--line); }
+.cm-progress i { display: block; height: 100%; background: var(--accent); transition: width .25s ease; }
+
+.cm-body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 28px 24px; overflow-y: auto; }
+.cm-step-num { margin: 0 0 12px; font-size: .86rem; font-weight: 800; letter-spacing: .08em; color: var(--accent); }
+.cm-step-text { margin: 0; font-size: clamp(1.45rem, 4.5vw, 2.25rem); font-weight: 800; line-height: 1.48; letter-spacing: -0.025em; word-break: keep-all; }
+
+.cm-timer-box { margin-top: 28px; padding: 18px 20px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.cm-timer-val { font-size: 2.1rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--accent); }
+.cm-timer-acts { display: flex; gap: 8px; }
+.cm-tip { margin-top: 24px; padding: 14px 18px; border-radius: 14px; background: var(--accent-soft); font-size: .96rem; line-height: 1.55; }
+
+.cm-ing-box h3 { margin: 0 0 14px; font-size: 1.1rem; }
+.cm-ing-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px 20px; }
+.cm-ing-list li { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: 1rem; }
+.cm-ing-list b { color: var(--accent); }
+
+.cm-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px 20px; border-top: 1px solid var(--line); background: var(--surface); }
+.cm-nav { flex: 1; max-width: 220px; padding: 14px 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); font-size: 1rem; font-weight: 800; }
+.cm-nav.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.cm-nav:disabled { opacity: .4; cursor: not-allowed; }
+.cm-dots { font-size: .9rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 560px) {
+  .cm-wake { display: none; }
+  .cm-body { padding: 20px 18px; }
+  .cm-foot { padding: 12px 14px 18px; }
+}

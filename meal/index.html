@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko" class="meal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>이번 주 식단 · 장보기</title>
+  <meta name="description" content="7일 아침·저녁 식단표, 인분별 재료 자동 합산 장보기 목록, 시세 참고 비용, 인쇄·공유">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗓</text></svg>">
+  <link rel="stylesheet" href="../style.css?v=20261207">
+  <link rel="stylesheet" href="meal.css?v=20261207">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#plan">🗓 <span>이번 주 식단</span></a>
+      <nav class="site-switch" aria-label="사이트 섹션"></nav>
+      <div class="header-actions">
+        <button id="themeBtn" class="ghost icon" aria-label="다크 모드 전환">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="meal-tabs" aria-label="식단 메뉴">
+    <div class="wrap meal-tabs-row">
+      <a href="#plan" data-view="plan" aria-current="page"><b>🗓</b><span>식단표</span></a>
+      <a href="#shop" data-view="shop"><b>🛒</b><span>장보기</span><i id="shopBadge" hidden></i></a>
+      <a href="#print" data-view="print"><b>🖨</b><span>인쇄·공유</span></a>
+    </div>
+  </nav>
+
+  <main id="view" class="wrap meal-main"></main>
+
+  <dialog id="pickerDlg" class="meal-picker" aria-label="레시피 선택">
+    <div class="picker-head">
+      <div>
+        <strong id="pickerTitle">레시피 고르기</strong>
+        <p id="pickerSub" class="picker-sub"></p>
+      </div>
+      <button type="button" id="pickerClose" class="ghost icon" aria-label="닫기">✕</button>
+    </div>
+    <div class="picker-controls">
+      <input id="pickerSearch" type="search" placeholder="요리 이름 또는 재료 검색" autocomplete="off" aria-label="레시피 검색">
+      <div id="pickerFilters" class="chips"></div>
+    </div>
+    <div id="pickerList" class="picker-list"></div>
+  </dialog>
+
+  <div id="toast" class="meal-toast" role="status" hidden></div>
+
+  <footer class="site-footer wrap">식단·장보기 기록은 이 브라우저에만 저장됩니다 · 시세는 KAMIS 대표 소매 단위 참고가입니다.</footer>
+
+  <script src="../nav.js?v=20261207"></script>
+  <script src="../recipes.js?v=20261205"></script>
+  <script src="../prices.js?v=20261004"></script>
+  <script src="app.js?v=20261207"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko" class="reading">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>가족 독서 기록장</title>
+  <meta name="description" content="가족 구성원별 읽은 책 기록, 별점, 한 줄 감상, 백업">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+  <link rel="stylesheet" href="../style.css?v=20261207">
+  <link rel="stylesheet" href="reading.css?v=20261207">
+</head>
+<body>
+  <header class="site-header"><div class="wrap header-row"><a class="brand" href="#list">📖 <span>가족 독서장</span></a><nav class="site-switch" aria-label="사이트 섹션"></nav><div class="header-actions"><button id="themeBtn" class="ghost icon" aria-label="다크 모드 전환">🌙</button></div></div></header>
+  <main class="wrap rd-main">
+    <section class="rd-card"><h1>📖 우리 가족 책장</h1><p class="rd-sub">읽은 책과 한 줄 감상을 남기고 JSON 파일로 백업할 수 있어요.</p>
+      <form id="bookForm" class="rd-form"><input name="title" type="text" placeholder="책 제목" required autocomplete="off"><input name="reader" type="text" placeholder="읽은 사람 (예: 아빠, 아이)" autocomplete="off"><select name="rating" aria-label="별점"><option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option></select><input name="note" class="wide-in" type="text" placeholder="한 줄 감상 (선택)" autocomplete="off"><button type="submit" class="rd-btn primary">+ 책 기록</button></form>
+    </section>
+    <div class="rd-toolbar"><div id="monthChips" class="rd-chips"></div><div class="rd-io"><button type="button" id="exportBtn" class="rd-btn">⬇ 백업</button><button type="button" id="importBtn" class="rd-btn">⬆ 복원</button><input id="importInput" type="file" accept="application/json" hidden></div></div>
+    <section id="bookList" class="rd-grid" aria-label="독서 기록 목록"></section>
+  </main>
+  <footer class="site-footer wrap">독서 기록은 이 브라우저(reading.books)에만 저장됩니다.</footer>
+  <script src="../nav.js?v=20261207"></script>
+  <script src="app.js?v=20261207"></script>
+</body>
+</html>
