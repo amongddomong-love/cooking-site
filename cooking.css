@@ -239,3 +239,18 @@ table.ptbl { width: 100%; border-collapse: collapse; font-size: .84rem; font-var
   .q-level { padding: 14px 16px; }
   .q-badge { width: 52px; height: 52px; font-size: 26px; }
 }
+
+/* 🛒 간편식 (2026-12-13) */
+.easy h2 { font-size: 1.15rem; margin: 26px 0 10px; }
+.easy-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+.easy-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+.easy-card h3 { margin: 0 0 6px; font-size: 1.02rem; }
+.easy-card .what { margin: 0 0 10px; color: var(--muted); font-size: .9rem; }
+.easy-card dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 5px 10px; font-size: .86rem; }
+.easy-card dt { font-weight: 800; white-space: nowrap; }
+.easy-card dd { margin: 0; }
+.easy-shop { margin-top: 12px; align-self: flex-start; font-size: .82rem; font-weight: 700; color: var(--accent); }
+.easy-tips { margin: 0; padding-left: 22px; }
+.easy-tips li { margin: 5px 0; }
+.mode { flex-wrap: wrap; max-width: 100%; }
+@media (max-width: 560px) { .mode button { padding: 9px 12px; } }

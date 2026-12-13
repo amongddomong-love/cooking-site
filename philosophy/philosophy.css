@@ -268,3 +268,19 @@ button.seat:hover { transform: translateY(-2px); border-color: var(--accent); }
 .banner:not(:has(img)) { display: none; }
 .cs-hero { overflow: hidden; }
 .cs-hero .cs-bg { display: block; width: calc(100% + 44px); margin: -22px -22px 16px; height: clamp(170px, 30vw, 260px); object-fit: cover; }
+
+/* 🪷 보만 스님 탭 (2026-12-13) */
+.bm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 10px; align-items: start; }
+.bm-card summary { cursor: pointer; font-weight: 800; list-style: none; }
+.bm-card summary::-webkit-details-marker { display: none; }
+.bm-card summary::after { content: " ＋"; color: var(--muted); font-weight: 400; }
+.bm-card[open] summary::after { content: " －"; }
+.bm-card p { margin: 10px 0 0; font-size: .93rem; }
+.bm-book h3 { margin-bottom: 4px; }
+.bm-meta { font-size: .82rem; color: var(--muted); margin: 0 0 8px; }
+.bm-book details { margin: 10px 0; }
+.bm-book details summary { cursor: pointer; font-weight: 700; color: var(--accent); }
+.bm-toc { margin: 8px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: .88rem; }
+.bm-toc dt { font-weight: 700; white-space: nowrap; }
+.bm-toc dd { margin: 0; color: var(--muted); }
+@media (max-width: 560px) { .bm-toc { grid-template-columns: 1fr; } .bm-toc dd { margin-bottom: 6px; } }

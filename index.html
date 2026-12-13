@@ -8,7 +8,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍳</text></svg>">
   <link rel="stylesheet" href="style.css?v=20261207">
-  <link rel="stylesheet" href="cooking.css?v=20261205">
+  <link rel="stylesheet" href="cooking.css?v=20261213">
   <link rel="stylesheet" href="cook-mode.css?v=20261207">
 </head>
 <body>
@@ -49,6 +49,7 @@
       <button data-mode="recipes" aria-pressed="true">레시피</button>
       <button data-mode="skills" aria-pressed="false">기초 미션</button>
       <button data-mode="market" aria-pressed="false">장보기</button>
+      <button data-mode="easy" aria-pressed="false">🛒 간편식</button>
     </nav>
 
     <div id="recipesView">
@@ -62,6 +63,7 @@
 
     <div id="skillsView" hidden></div>
     <div id="marketView" hidden></div>
+    <div id="easyView" hidden></div>
   </main>
 
   <dialog id="detail" class="detail">
@@ -75,7 +77,8 @@
   <script src="saladmaster.js?v=20261205"></script>
   <script src="skills.js?v=20261005-2"></script>
   <script src="prices.js?v=20261004"></script>
-  <script src="app.js?v=20261205"></script>
+  <script src="easyfood.js?v=20261213"></script>
+  <script src="app.js?v=20261213"></script>
   <script src="cook-mode.js?v=20261207"></script>
   <script src="pwa.js?v=20261207"></script>
 </body>

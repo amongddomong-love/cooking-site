@@ -443,6 +443,40 @@
       <p class="srcline">출처: <a href="${escapeHtml(P.kamis.url)}" target="_blank" rel="noopener">${escapeHtml(P.kamis.source)}</a> · <a href="${escapeHtml(P.kca.url)}" target="_blank" rel="noopener">${escapeHtml(P.kca.source)}</a> · 마트 정보는 각 사 점포 안내·카카오맵 · 갱신 ${escapeHtml(P.built)}</p>
     </div>`;
   }
+  // ---------- 🛒 간편식 (easyfood.js · 2026-12-13) ----------
+  let easyCat = "전체";
+  function renderEasy() {
+    const box = $("#easyView");
+    if (typeof EASY === "undefined") { box.innerHTML = `<p class="empty">간편식 데이터가 없어요.</p>`; return; }
+    const q = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const list = EASY.filter(x => (easyCat === "전체" || x.group === easyCat) &&
+      q.every(w => (x.title + x.what + x.plus + x.group).toLowerCase().includes(w)));
+    const shop = t => "https://search.shopping.naver.com/search/all?query=" + encodeURIComponent(t.replace(/\s*\(.*\)/, ""));
+    box.innerHTML = `<div class="easy">
+      <p class="lead">홈쇼핑·새벽배송으로 집에서 주문해 <b>가볍게</b> 먹는 것들 — 조리법·곁들이·보관·주문 전 확인할 것. 브랜드·가격은 방송마다 바뀌어 적지 않았어요.</p>
+      <nav class="chips" aria-label="간편식 분류">${["전체", ...EASY_GROUPS].map(g =>
+        `<button class="chip" data-ecat="${escapeHtml(g)}" aria-pressed="${g === easyCat}">${escapeHtml(g)} <span class="n">${g === "전체" ? EASY.length : EASY.filter(x => x.group === g).length}</span></button>`).join("")}</nav>
+      <p class="count">${list.length}개</p>
+      <div class="easy-grid">${list.map(x => `
+        <article class="easy-card">
+          <h3><span>${x.emoji}</span> ${escapeHtml(x.title)}</h3>
+          <p class="what">${escapeHtml(x.what)}</p>
+          <dl>
+            <dt>🔥 조리</dt><dd>${escapeHtml(x.how)}</dd>
+            <dt>🌿 가볍게</dt><dd>${escapeHtml(x.light)}</dd>
+            <dt>🍽 곁들이</dt><dd>${escapeHtml(x.plus)}</dd>
+            <dt>🧊 보관</dt><dd>${escapeHtml(x.keep)}</dd>
+            <dt>✅ 주문 전</dt><dd>${escapeHtml(x.check)}</dd>
+          </dl>
+          <a class="easy-shop" href="${shop(x.title)}" target="_blank" rel="noopener">쇼핑 검색 ↗</a>
+        </article>`).join("")}</div>
+      ${list.length ? "" : `<p class="empty">검색 결과 없음</p>`}
+      <h2>🧾 홈쇼핑 주문 전 체크리스트</h2>
+      <ol class="easy-tips">${EASY_TIPS.map(t => `<li><b>${escapeHtml(t.h)}</b> — ${escapeHtml(t.t)}</li>`).join("")}</ol>
+      <p class="srcline">조리 시간은 일반적인 기준이며 제품 포장 표기가 우선입니다.</p>
+    </div>`;
+  }
+
   let mode = "recipes";
   function setMode(m) {
     mode = m;
@@ -450,13 +484,19 @@
     $("#recipesView").hidden = m !== "recipes";
     $("#marketView").hidden = m !== "market";
     $("#skillsView").hidden = m !== "skills";
-    search.placeholder = { market: "대파, 두부, 돼지", skills: "계량, 달걀, 해동" }[m] || "김치, 계란, 파스타";
+    $("#easyView").hidden = m !== "easy";
+    search.placeholder = { market: "대파, 두부, 돼지", skills: "계량, 달걀, 해동", easy: "만두, 샐러드, 닭가슴살" }[m] || "김치, 계란, 파스타";
+    if (m === "easy") renderEasy();
     if (m === "market") renderMarket();
     if (m === "skills") renderSkills();
   }
   document.querySelector(".mode").addEventListener("click", e => {
     const b = e.target.closest("[data-mode]");
     if (b) { setMode(b.dataset.mode); history.replaceState(null, "", b.dataset.mode === "recipes" ? location.pathname : "#" + b.dataset.mode); }
+  });
+  $("#easyView").addEventListener("click", e => {
+    const b = e.target.closest("[data-ecat]");
+    if (b) { easyCat = b.dataset.ecat; renderEasy(); }
   });
   $("#marketView").addEventListener("click", e => {
     const b = e.target.closest("[data-mcat]");
@@ -486,7 +526,7 @@
     const card = e.target.closest(".card");
     if (card && e.target === card && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openDetail(card.dataset.id); }
   });
-  search.addEventListener("input", () => mode === "market" ? renderMarket() : mode === "skills" ? renderSkills() : renderGrid());
+  search.addEventListener("input", () => mode === "market" ? renderMarket() : mode === "skills" ? renderSkills() : mode === "easy" ? renderEasy() : renderGrid());
   $("#cuisines").addEventListener("click", e => {
     const b = e.target.closest("[data-coll]");
     if (b) setColl(b.dataset.coll);
@@ -543,4 +583,5 @@
   renderGrid();
   if (location.hash === "#market") setMode("market");
   if (location.hash === "#skills") setMode("skills");
+  if (location.hash === "#easy") setMode("easy");
 })();

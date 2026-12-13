@@ -166,6 +166,48 @@
       <div class="vgrid">${VERSES.filter(v => v.schop).map(vcard).join("")}</div>`;
     },
 
+    // 🪷 보만 스님 (2026-12-13) — 데이터 boman.js
+    boman() {
+      if (typeof BOMAN === "undefined") return `<p class="empty">보만 스님 자료를 불러오지 못했습니다</p>`;
+      const B = BOMAN, P = B.profile;
+      return `
+      <section class="ph-hero bm-hero">
+        <p class="eyebrow">불교심리학 · 마음 사용법</p>
+        <blockquote>마음은 고칠 고장품이 아니라<br><em>원리를 알고 잘 쓰는 것</em></blockquote>
+        <cite>— ${esc(P.name)}의 가르침을 요약</cite>
+      </section>
+
+      <h2 class="sec">🪷 ${esc(P.name)} <small>${esc(P.line)}</small></h2>
+      <div class="panel"><ul class="howto">${P.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div>
+
+      <h2 class="sec">💡 좋은 가르침 <small>${B.teachings.length}가지 · 펼치면 오늘 해 볼 연습</small></h2>
+      <div class="bm-grid">${B.teachings.map((t, i) => `
+        <details class="panel bm-card"${i === 0 ? " open" : ""}>
+          <summary><b>${t.emoji}</b> ${esc(t.title)}</summary>
+          <p>${esc(t.body)}</p>
+          <div class="schop-box"><b>오늘의 연습 · </b>${esc(t.try)}</div>
+        </details>`).join("")}</div>
+
+      <h2 class="sec">📚 저서</h2>
+      ${B.books.map(b => `<div class="panel bm-book">
+        <h3>『${esc(b.title)}』</h3>
+        <p class="lead" style="margin:0 0 6px">${esc(b.sub)}</p>
+        <p class="bm-meta">${esc(b.pub)} · ${esc(b.date)}</p>
+        <p>${esc(b.one)}</p>
+        <details><summary>목차 한눈에 (요약)</summary>
+          <dl class="bm-toc">${b.toc.map(([h, d]) => `<dt>${esc(h)}</dt><dd>${esc(d)}</dd>`).join("")}</dl>
+        </details>
+        <div class="row-btns" style="margin-bottom:0"><a class="btn sm" href="${esc(b.url)}" target="_blank" rel="noopener">책 정보 보기 ↗</a></div>
+      </div>`).join("")}
+
+      <h2 class="sec">📖 함께 읽으면 좋은 경전 <small>가르침과 이어지는 고전 · 편집 추천</small></h2>
+      <div class="bm-grid">${B.related.map(r => `<div class="panel"><h3>${esc(r.title)}</h3><p class="lead" style="margin:0">${esc(r.one)}</p></div>`).join("")}</div>
+
+      <h2 class="sec">📺 방송·강의</h2>
+      <ol class="tl">${B.media.map(m => `<li><span class="y">${esc(m.when)}</span><h4>${esc(m.what)}</h4><p>${esc(m.note)} <a href="${esc(m.url)}" target="_blank" rel="noopener">↗</a></p></li>`).join("")}</ol>
+      <p class="lead" style="font-size:.82rem">모든 문장은 저서 소개·방송 기사를 바탕으로 한 요약이며 원문 인용이 아닙니다.</p>`;
+    },
+
 
     notes() {
       const items = PATH.filter(p => (notes[p.id] || "").trim());
