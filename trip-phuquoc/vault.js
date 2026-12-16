@@ -41,7 +41,7 @@
     });
   }
   function devLoad() { // 내 PC 미리보기(localhost?dev)에서만: 잠그지 않은 원본으로 열기(블로그·가족 사진 없음)
-    const list = ["geo.js", "data.js", "family.js", "scenes.js", "trip.js"];
+    const list = ["geo.js", "data.js", "guide_geo.js", "guide.js"]; // 2026-12-16 설명판 (예전 그림판 = family·scenes·trip.js)
     (function next() { const f = list.shift(); if (!f) return; const s = document.createElement("script"); s.src = f + "?" + Date.now(); s.onload = next; document.body.appendChild(s); })();
   }
 
