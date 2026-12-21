@@ -10,6 +10,7 @@
     { key: "english",   icon: "🗣", name: "영어",   path: "english/",    group: "배우기" },
     { key: "reading",   icon: "📖", name: "독서",   path: "reading/",    group: "배우기" },
     { key: "philo",     icon: "🕉", name: "철학",   path: "philosophy/", group: "배우기" },
+    { key: "admission", icon: "🎓", name: "입시",   path: "admission/",  group: "배우기" },
     { key: "startup",   icon: "🏪", name: "창업",   path: "startup/",    group: "일·돈" },
     { key: "money",     icon: "🧮", name: "금융",   path: "money/",      group: "일·돈" },
     { key: "golf",      icon: "⛳", name: "골프",   path: "golf/",       group: "몸·취미" },

@@ -129,6 +129,7 @@
     { icon: "🧮", name: "생활 금융 계산기", group: "일·돈", href: "../money/", desc: "대출 상환표, 예·적금 세후 만기액, 중도상환, 환전", resume: "직접 입력하는 대출·적금·환전 시뮬레이터" },
     { icon: "🏪", name: "창업 지도", group: "일·돈", href: "../startup/", desc: "경매 상가 물건, 업종별 수익·손익분기(BEP) 계산", resume: getStartupResume() },
     { icon: "🗣", name: "Business English Coach", group: "배우기", href: "../english/", desc: "금융·ALM 업무영어 Lesson, 복습, Role Play, 스펠링", resume: getEnglishResume() },
+    { icon: "🎓", name: "입시 모니터", group: "배우기", href: "../admission/", desc: "대입 일정 D-day, 2028 통합수능, 성적 기록·수시/정시 판단, 출처 점검", resume: "다음 일정과 점검할 입시 정보 확인하기" },
     { icon: "📖", name: "가족 독서 기록장", group: "배우기", href: "../reading/", desc: "가족 구성원별 읽은 책, 별점, 한 줄 감상 책장", resume: "읽은 책과 한 줄 감상 기록하기" },
     { icon: "🕉", name: "우파니샤드 · 철학 산책", group: "배우기", href: "../philosophy/", desc: "오늘의 구절, 우파니샤드·스토아·도덕경·니체", resume: getPhiloResume() },
     { icon: "⛳", name: "AI Golf Coach", group: "몸·취미", href: "../golf/", desc: "라운드 스코어·연습 기록과 라운드 전 루틴 체크", resume: getGolfResume() },

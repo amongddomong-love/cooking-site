@@ -353,3 +353,13 @@ textarea:focus, .form input:focus, .form select:focus { border-color: var(--acce
 .sheet-head > :not(.head-bg) { position: relative; }
 .sheet-head .close { position: absolute; }
 @media (max-width: 560px) { .lesson-card .lc-emoji:has(img) { width: 72px; height: 72px; } }
+
+/* JCR ⑦ 빠른 Q&A: 질문을 누르면 답변·한글 독음이 펼쳐진다 (2026-12-21) */
+.say-text { color: var(--accent, #2a6ad8); font-size: .95rem; margin: 0 0 6px; line-height: 1.5; }
+details.qa > summary { cursor: pointer; list-style: none; padding: 10px 12px; border-radius: 12px; background: var(--warn-soft); }
+details.qa > summary::-webkit-details-marker { display: none; }
+details.qa > summary::after { content: " ▼ 눌러서 답변 보기"; font-size: .78rem; color: var(--muted); }
+details.qa[open] > summary::after { content: " ▲ 접기"; }
+details.qa[open] > summary { margin-bottom: 6px; }
+.q-en { display: block; font-weight: 700; font-size: 1.05rem; }
+.q-ko { display: block; color: var(--muted); font-size: .88rem; margin-top: 2px; }

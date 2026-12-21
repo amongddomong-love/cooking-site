@@ -18,7 +18,9 @@
     return r.arrayBuffer();
   }
   // 잠긴 사진·음악 → 이 브라우저 안에서만 쓰는 주소(blob:)
+  let openMode = false; // v.json 에 open:true → 잠금 없음(2026-12-17)
   function url(p, type) {
+    if (openMode) return Promise.resolve(p);
     if (!cache[p]) cache[p] = fetchBin(p).then(open).then(b => URL.createObjectURL(new Blob([b], { type: type || "image/jpeg" })));
     return cache[p];
   }
@@ -95,6 +97,11 @@
 
   (async function boot() {
     if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]dev\b/.test(location.search)) { devLoad(); return; }
+    try { if ((await getV()).open) { // 잠금 해제판: 비밀번호 없이 바로 연다
+      openMode = true; window.PQV.open = true;
+      try { localStorage.removeItem(KEYSTORE); } catch (e) { /* 무시 */ }
+      const s = document.createElement("script"); s.src = "vault/open/app.js?" + Date.now(); document.body.appendChild(s); return;
+    } } catch (e) { /* v.json 못 읽으면 아래 잠금 화면 */ }
     if (!window.crypto || !crypto.subtle) { lockScreen("이 브라우저에서는 열 수 없어요(https 주소로 열어 주세요)."); return; }
     let saved = null; try { saved = localStorage.getItem(KEYSTORE); } catch (e) { /* 무시 */ }
     if (saved) {

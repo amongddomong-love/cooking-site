@@ -14,6 +14,7 @@
     { label: "몸풀기", match: k => k.startsWith("body.") },
     { label: "창업", match: k => k.startsWith("startup.") },
     { label: "철학", match: k => k.startsWith("philo.") },
+    { label: "입시", match: k => k.startsWith("admission.") },
     { label: "골프루틴", match: k => k === "golf.routine" },
   ];
 

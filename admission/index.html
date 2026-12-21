@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko" class="adm">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>입시 모니터</title>
+  <meta name="description" content="대입 일정 D-day, 2028 통합수능 변경점, 성적 기록과 수시·정시 판단, 고교 메모, 입시 정보 출처 점검">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+  <link rel="stylesheet" href="../style.css?v=20261207">
+  <link rel="stylesheet" href="admission.css?v=20261218">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#dash">🎓 <span>입시 모니터</span></a>
+      <nav class="site-switch" aria-label="사이트 섹션"></nav>
+      <div class="header-actions">
+        <button id="themeBtn" class="ghost icon" aria-label="다크 모드 전환">🌙</button>
+      </div>
+    </div>
+  </header>
+  <nav class="ad-tabs" aria-label="입시 모니터 메뉴">
+    <div class="wrap ad-tabs-row">
+      <a href="#dash" data-view="dash"><b>📡</b><span>한눈에</span></a>
+      <a href="#schedule" data-view="schedule"><b>📅</b><span>일정</span></a>
+      <a href="#scores" data-view="scores"><b>📈</b><span>성적 기록</span></a>
+      <a href="#schools" data-view="schools"><b>🏫</b><span>고교 메모</span></a>
+      <a href="#notes" data-view="notes"><b>📝</b><span>전략 노트</span></a>
+      <a href="#watch" data-view="watch"><b>🔎</b><span>정보 점검</span></a>
+    </div>
+  </nav>
+  <main id="view" class="wrap ad-main"></main>
+  <div id="toast" class="ad-toast" role="status" hidden></div>
+  <footer class="site-footer wrap">일정은 교육부·평가원·대교협 발표 기준이며 실제 지원 전 대학 모집요강을 꼭 확인하세요 · 성적·메모는 이 브라우저(admission.*)에만 저장</footer>
+  <script src="../nav.js?v=20261218"></script>
+  <script src="data.js?v=20261218"></script>
+  <script src="app.js?v=20261218"></script>
+</body>
+</html>

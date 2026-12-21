@@ -341,11 +341,13 @@
         <div class="sent-card">
           <div class="sent-top"><small>문장 ${i + 1}</small>${statusBadge(c.status)}
             <button class="fav-btn" data-fav="${id}" aria-label="즐겨찾기">${c.fav ? "⭐" : "☆"}</button></div>
-          <p class="en-text">${esc(s.en)}</p>
+          ${(() => { const ans = `<p class="en-text">${esc(s.en)}</p>
+          ${s.say ? `<p class="say-text">🗣 ${esc(s.say)}</p>` : ""}
           <p class="ko-text" ${L.showKo ? "" : "hidden"}>${esc(s.ko)}</p>
           <div class="expr-chips">${(s.expr || []).map(([e, k]) => `<span><b>${esc(e)}</b> ${esc(k)}</span>`).join("")}</div>
           ${s.note ? `<p class="note">💡 ${esc(s.note)}</p>` : ""}
-          <div class="audio-row">${speakBtn(id, "🔊 듣기")}</div>
+          <div class="audio-row">${speakBtn(id, "🔊 듣기")}</div>`;
+            return s.q ? `<details class="qa"><summary><span class="q-en">Q. ${esc(s.q)}</span><span class="q-ko">${esc(s.qko || "")}</span></summary>${ans}</details>` : ans; })()}
         </div>`; }).join("");
     } else if (step === 2) {
       const i = L.idx, s = l.sentences[i], id = ids[i];
@@ -356,7 +358,8 @@
         <div class="shadow-card">
           <p class="eyebrow">${i + 1} / ${ids.length}</p>
           ${prompt}
-          ${showEn ? `<p class="en-text big">${esc(s.en)}</p>` : `<button class="reveal" data-reveal>👀 정답 보기</button>`}
+          ${s.q ? `<p class="q-en">Q. ${esc(s.q)}</p>` : ""}
+          ${showEn ? `<p class="en-text big">${esc(s.en)}</p>${s.say ? `<p class="say-text">🗣 ${esc(s.say)}</p>` : ""}` : `<button class="reveal" data-reveal>👀 정답 보기</button>`}
           <div class="big-btns">
             <button class="bigbtn" data-speak="${id}"><b>🔊</b><span>듣기</span></button>
             <button class="bigbtn rec ${Rec.recording() ? "on" : ""}" data-rec="${id}"><b>${Rec.recording() ? "⏹" : "🎙"}</b><span>${Rec.recording() ? "정지" : "녹음"}</span></button>
