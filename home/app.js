@@ -121,6 +121,12 @@
     return hasAuth ? "잠금 해제 기록 있음 · 라운드·연습 노트 열기" : "라운드·연습 노트 & 티오프 전 루틴";
   }
 
+  function getDiabloResume() {
+    let n = 0;
+    try { n = Object.keys(JSON.parse(localStorage.getItem("d2.route") || "{}")).length; } catch {}
+    return n ? `진행표 ${n}단계 완료 · 이어서 하기` : "직업 고르고 진행표 시작하기";
+  }
+
   const CARDS = [
     { icon: "🍳", name: "오늘 뭐 먹지 (요리)", group: "먹기", href: "../", desc: "한식·양식·이색·샐러드마스터 레시피와 쿠킹 모드", resume: getCookingResume() },
     { icon: "🗓", name: "이번 주 식단", group: "먹기", href: "../meal/", desc: "7일 식단표, 인분별 재료 자동 합산 장보기, 인쇄", resume: getMealResume() },
@@ -134,6 +140,7 @@
     { icon: "🕉", name: "우파니샤드 · 철학 산책", group: "배우기", href: "../philosophy/", desc: "오늘의 구절, 우파니샤드·스토아·도덕경·니체", resume: getPhiloResume() },
     { icon: "⛳", name: "AI Golf Coach", group: "몸·취미", href: "../golf/", desc: "라운드 스코어·연습 기록과 라운드 전 루틴 체크", resume: getGolfResume() },
     { icon: "🧘", name: "하루 10분 몸풀기", group: "몸·취미", href: "../body/", desc: "골프 전·허리·목어깨·취침 전 스트레칭 타이머", resume: "오늘 10분 스트레칭 루틴 시작하기" },
+    { icon: "⚔️", name: "디아블로2 레저렉션 공략", group: "몸·취미", href: "../diablo2/", desc: "직업별 스킬트리, 따라 하는 진행표, 룬워드·파밍·엔드게임", resume: getDiabloResume() },
   ];
 
   const grid = document.getElementById("hubGrid");

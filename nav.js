@@ -15,6 +15,7 @@
     { key: "money",     icon: "🧮", name: "금융",   path: "money/",      group: "일·돈" },
     { key: "golf",      icon: "⛳", name: "골프",   path: "golf/",       group: "몸·취미" },
     { key: "body",      icon: "🧘", name: "몸풀기", path: "body/",       group: "몸·취미" },
+    { key: "diablo2",   icon: "⚔️", name: "디아블로2", path: "diablo2/", group: "몸·취미" },
   ];
 
   const nav = document.querySelector("nav.site-switch");
@@ -82,6 +83,24 @@
 
   const openBtn = nav.querySelector(".nav-more");
   const closeBtn = dlg.querySelector(".nav-sheet-close");
+
+  // PC: 메뉴가 넘칠 때만 '☰ 전체'를 오른쪽 끝에 고정하고, 현재 섹션이 보이게 옮긴다 (2026-12-23)
+  const fitNav = () => {
+    openBtn.style.cssText = "";
+    // 넓은 화면에서는 메뉴만 줄고, 제목·오른쪽 버튼은 눌리지 않게 한다
+    const wide = window.innerWidth > 560;
+    nav.style.minWidth = wide ? "0" : "";
+    nav.style.margin = wide ? "0 10px" : "";
+    [...nav.parentElement.children].forEach(el => {
+      if (el !== nav) { el.style.flex = wide ? "none" : ""; el.style.whiteSpace = wide ? "nowrap" : ""; }
+    });
+    if (window.innerWidth <= 560 || nav.scrollWidth <= nav.clientWidth + 1) return;
+    openBtn.style.cssText = "display:block;flex:none;position:sticky;right:0;background:var(--surface);box-shadow:-6px 0 10px rgba(0,0,0,.12)";
+    const cur = nav.querySelector('[aria-current="page"]');
+    if (cur) nav.scrollLeft = cur.offsetLeft - nav.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2;
+  };
+  fitNav();
+  window.addEventListener("resize", fitNav);
 
   openBtn.addEventListener("click", () => {
     if (typeof dlg.showModal === "function") dlg.showModal();

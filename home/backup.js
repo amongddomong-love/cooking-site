@@ -12,6 +12,7 @@
     { label: "스펠링", match: k => k === "spelling.state" },
     { label: "독서", match: k => k.startsWith("reading.") },
     { label: "몸풀기", match: k => k.startsWith("body.") },
+    { label: "디아블로2", match: k => k.startsWith("d2.") },
     { label: "창업", match: k => k.startsWith("startup.") },
     { label: "철학", match: k => k.startsWith("philo.") },
     { label: "입시", match: k => k.startsWith("admission.") },

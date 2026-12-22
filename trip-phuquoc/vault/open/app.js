@@ -1,4 +1,4 @@
-/* built 2026-12-17T15:24:10.565Z */
+/* built 2026-12-22T07:29:22.894Z */
 
 window.TRIP_PRIVATE = {"blog":{},"faces":{},"album":[],"music":[],"voice":{"s_zoo":"vault/open/f/fd5d0f5670dbc13c9909.mp3","b_hello":"vault/open/f/49216eb0433606006cf5.mp3","b_thanks":"vault/open/f/c95e0fa9b79ee6c0d26a.mp3","b_howmuch":"vault/open/f/280bf6793f4e533fccbf.mp3","b_nospicy":"vault/open/f/a009e13ae9decb80a767.mp3","b_yummy":"vault/open/f/17b560a11f38d68c1b9b.mp3","b_korean":"vault/open/f/48708f21299e4962993f.mp3","b_write":"vault/open/f/b928f3d7d5baba923c1e.mp3","r_breakfast":"vault/open/f/1544d2175fd44eecaf30.mp3","r_taxi_safari":"vault/open/f/dd493325ad0919c65f43.mp3","r_book_lunch":"vault/open/f/f4ff3cc624c436d5145a.mp3","r_book_any":"vault/open/f/9157fd7823bb7bd5bedd.mp3","r_snorkel":"vault/open/f/1b95c835cb0602bbadb8.mp3","r_taxi_camia":"vault/open/f/90ea84d9400acc53c814.mp3","r_book_ask":"vault/open/f/4ab77afe139916b6c3ea.mp3","r_checkout":"vault/open/f/77efe0524b179af2a90c.mp3","t_taxi_here":"vault/open/f/233de97d32aff3e53900.mp3","t_meter":"vault/open/f/5bbea87cd5def3d3a397.mp3","t_wait":"vault/open/f/1c07f6bd0b7d79291f73.mp3","s_parents":"vault/open/f/134d27fe38582e35fb43.mp3","s_tram":"vault/open/f/2b22d245de069aa3525a.mp3","s_giraffe":"vault/open/f/80517e148b56e8ab92ba.mp3","g_boat":"vault/open/f/60b573373ba8a1f94193.mp3","g_boat_buy":"vault/open/f/bcc4dec441f64ab9de79.mp3","g_teddy":"vault/open/f/7e33a8cbecdff051e6a4.mp3","g_bus_melia":"vault/open/f/da40e23c3553af2e4eee.mp3","f_table6":"vault/open/f/d567c383a9e809b7e5eb.mp3","f_nospicy":"vault/open/f/68ef9f9c821b15e85566.mp3","f_price":"vault/open/f/325ea0dad603acfb88ff.mp3","f_toilet":"vault/open/f/7f358ad8c7b7c14f1ab2.mp3","f_bill":"vault/open/f/9f2fdde3fb844e32b1a7.mp3","f_bill_fast":"vault/open/f/2334af946c545ea23129.mp3","c_arrive":"vault/open/f/93d982935000785e7b9d.mp3","c_taxi_back":"vault/open/f/f858fe46c2a01dae6f19.mp3","m_card":"vault/open/f/0eaf41d74328b869eb9b.mp3","m_bag":"vault/open/f/c467451c81924d92ea01.mp3","k_drinks":"vault/open/f/121d5ea03722c178c576.mp3","d4_route":"vault/open/f/009b8fa31dea9961f413.mp3","d4_wait":"vault/open/f/13d55f80b762ab8df896.mp3","d4_drop":"vault/open/f/092b516c4a8f3390b6ff.mp3","b_buggy":"vault/open/f/dcddbe48866e86aee3e2.mp3","b_photo":"vault/open/f/610ac1ac2e6443d76f83.mp3","d4_dinner_book":"vault/open/f/e0c478237620f38b78e6.mp3","a_drop":"vault/open/f/df41be54f48fd119dd69.mp3","a_checkin":"vault/open/f/cc1a99a6dc163b625705.mp3","e_help":"vault/open/f/77604470d035001f963f.mp3","e_lost":"vault/open/f/29a65fa7b0ced355a7fc.mp3","e_pharmacy":"vault/open/f/82e9b7b31f781d074c24.mp3","e_fever":"vault/open/f/e465401a05ab08eed276.mp3","e_police":"vault/open/f/9086f02f9a0f8857e768.mp3","dest_camia":"vault/open/f/fa4807e26655412a0e4c.mp3","dest_dinhcau":"vault/open/f/163d068053db4d34289a.mp3","dest_garden":"vault/open/f/756ec52f6b1d8c77a402.mp3","dest_grandworld":"vault/open/f/4492e39b38ab5850a9e8.mp3","dest_green":"vault/open/f/d40823ea1464af12a9f3.mp3","dest_melia":"vault/open/f/67eef2e4a56b71bde801.mp3","dest_meo":"vault/open/f/caaab31137640bc6d99c.mp3","dest_mista":"vault/open/f/1720c5830ac6021d1a9d.mp3","dest_mite":"vault/open/f/b2bd109a71467c4481cd.mp3","dest_pqc":"vault/open/f/fd4acb9c5bce182e1c5c.mp3","dest_safari":"vault/open/f/99392d860f579a76a77e.mp3","dest_sailing":"vault/open/f/93425e9b0a2d8eb0193a.mp3","dest_sunset":"vault/open/f/9265040b4bfacd3d2e16.mp3","dest_vinwonders":"vault/open/f/cd1c3dc9e9ef3e42c44e.mp3","dest_zo":"vault/open/f/1353b62ee523a9bd052f.mp3"}};
 
@@ -281,7 +281,7 @@ window.TRIP_GEO = {"viewBox": "0 0 1000.0 1778.1", "w": 1000.0, "h": 1778.1, "km
   };
 
   const PACK = [
-    ["서류·돈", ["여권 (입국일 기준 6개월 이상 남았는지)", "항공 e-티켓 (LJ0135 / LJ0136)", "하나투어 예약 확인(호텔 컨펌)", "달러(USD)·동(VND) 환전", "여행자 보험 안내 (상품에 1억원 포함)"]],
+    ["서류·돈", ["여권 (입국일 기준 6개월 이상 남았는지)", "항공 e-티켓 (LJ0135 / LJ0136)", "하나투어 예약 확인(호텔 컨펌)", "달러 환전 (얼마나 = 💰 비용·환전 화면)", "여행자 보험 안내 (상품에 1억원 포함)"]],
     ["물놀이", ["수영복·래시가드", "아쿠아슈즈 (거북섬 스노클링·해변)", "튜브·물안경", "스노클 마스크 (투어에서 기본 장비를 주지만, 아이 얼굴에 맞는 게 있으면 좋아요)", "모래놀이 장난감", "방수팩", "선크림·모자·선글라스"]],
     ["비행기", ["목베개", "색칠놀이·스티커북", "이어폰·태블릿", "간식·물 (기내식 유료)", "두꺼운 겉옷 (1월 1일 새벽 인천 도착)", "얇은 겉옷 (기내 에어컨)"]],
     ["생활", ["상비약·밴드", "할머니·할아버지 드시는 약·편한 신발", "모기 기피제", "충전기·보조배터리", "잠옷 (첫날 밤 늦게 도착)", "사원용 긴 옷 (호국사)"]],
@@ -353,7 +353,7 @@ window.GUIDE_GEO = {"places": {"melia": {"n": "멜리아 빈펄 푸꾸옥 (우�
           { t: "13:30~15:30", p: "melia", leg: "safari-melia", ic: "😴", h: "숙소 낮잠 · 풀빌라", x: "🚌 셔틀 V5.1 (사파리 → 빈원더스 → 멜리아). 더운 시간은 숙소에서.", say: ["g_bus_melia"] },
           { t: "16:00", p: "grandworld", leg: "melia-grandworld", ic: "🧸", h: "그랜드월드 — 테디베어 뮤지엄 · 베니스 수상택시 · 운하 거리", bk: "✅ 수상택시 어른 2 · 아이 2 · 테디베어(패스 포함)", x: "🚌 셔틀 V5.1(~16:00) · V5.2(17:00~). 할머니·할아버지 배 표는 현장에서 사거나 카페에서 쉬기.", say: ["g_boat", "g_boat_buy", "g_teddy"] },
           { t: "18:00", p: "maihuong", walk: "🚶 그랜드월드 안", ic: "🍲", h: "저녁: 마이흐엉 레스토랑 (베트남 음식)", x: "그랜드월드 안 식당 중 리뷰 최다 · 가리비·랍스터. 한식은 JMT, 각자 고르려면 푸드코트.", say: ["f_table6", "f_nospicy", "f_price", "f_bill"] },
-          { t: "20:15", p: "grandworld", ic: "🎭", h: "야외 공연 「베트남의 정수」 (선택)", x: "20:15~21:00 (빈펄 안내 · 바뀔 수 있음). 졸리면 건너뛰기." },
+          { t: "20:15", p: "grandworld", ic: "🎭", h: "야외 공연 「베트남의 정수」 (선택)", x: "20:15~21:00 (빈펄 안내 · 바뀔 수 있음). 표는 따로 사요 — 6명 약 226만동(빈원더스 요금표). 졸리면 건너뛰기." },
           { t: "21:00", p: "melia", leg: "grandworld-melia", ic: "🏠", h: "숙소로", x: "🚌 밤 셔틀 V5.3 (20:30부터 · 30분 간격). 공연 뒤 줄이 길어요 → 일찍 정류장으로.", say: ["g_bus_melia", "t_taxi_here"] },
         ] },
       ] },
@@ -362,9 +362,9 @@ window.GUIDE_GEO = {"places": {"melia": {"n": "멜리아 빈펄 푸꾸옥 (우�
       courses: [
         { id: "A", name: "리조트 휴식 + 까미아 노을 저녁", tag: "우리 일정 · 까미아 밀바우처 예약 완료 · 17:30", star: true, cost: 2, walk: "조금", senior: "아주 편함", steps: [
           { t: "08:00", p: "melia", ic: "🍳", h: "조식 · 풀빌라 · 리조트 해변", x: "느긋하게 쉬는 날. 스노클링(거북섬)은 리조트 액티비티 데스크에 물어보기.", say: ["r_snorkel", "r_taxi_camia"] },
-          { t: "12:00", p: "melia", ic: "🍣", h: "점심: 리조트 「도키도키」 (일식) · 낮잠", x: "아이들이 원하면 「카사 노스트라」 피자. 저녁이 일찍이라 가볍게.", say: ["r_book_lunch"] },
-          { t: "17:00", p: "camia", leg: "melia-camia", ic: "🌅", h: "까미아 레스토랑 — 노을 저녁 (17:30 예약)", bk: "✅ 17:30 · 밀바우처 100만동", x: "16:50 차 출발 · 해넘이 17:53. 넘는 금액은 현장 결제.", say: ["c_arrive", "f_nospicy", "f_bill", "c_taxi_back"] },
-          { t: "19:30", p: "melia", leg: "camia-melia", ic: "🏠", h: "숙소로", x: "돌아올 차는 미리 정해 두기(밤엔 그랩이 잘 안 잡혀요). 일찍 짐 싸기.", say: ["c_taxi_back"] },
+          { t: "12:00", p: "melia", ic: "🍣", h: "점심: 리조트 「도키도키」 (일식) · 낮잠", x: "예약 사이트(부킹닷컴)에는 도키도키가 저녁 영업으로 나와요 → 체크인 때 점심도 여는지 확인. 안 열면 「카사 노스트라」 피자. 저녁이 일찍이라 가볍게.", say: ["r_book_lunch"] },
+          { t: "17:00", p: "camia", leg: "melia-camia", ic: "🌅", h: "까미아 레스토랑 — 노을 저녁 (17:30 예약)", bk: "✅ 17:30 · 밀바우처 100만동", x: "🚐 예약한 차로 16:50 출발(계약금 냄, 잔금은 현장) · 해넘이 17:53. 넘는 금액은 현장 결제.", say: ["c_arrive", "f_nospicy", "f_bill", "c_taxi_back"] },
+          { t: "19:30", p: "melia", leg: "camia-melia", ic: "🏠", h: "숙소로", x: "🚐 돌아올 때도 예약한 차를 타는지 예약한 곳에 확인. 일찍 짐 싸기.", say: ["c_taxi_back"] },
         ] },
         { id: "B", name: "낮엔 리조트 · 저녁 즈엉동 나들이", tag: "망고빙수 · 바닷가 사원 해넘이 · 해산물 · 야시장", cost: 2, walk: "보통 (시내 걷기)", senior: "보통", steps: [
           { t: "오전", p: "melia", ic: "🏖️", h: "리조트 해변 · 풀빌라", x: "" },
@@ -389,7 +389,7 @@ window.GUIDE_GEO = {"places": {"melia": {"n": "멜리아 빈펄 푸꾸옥 (우�
       courses: [
         { id: "A", name: "남부 투어 + 버기 투어", tag: "우리 일정 · 소나시 점심·기념품 → 썬셋타운에서 쉬기 → 15시 버기 투어 → 해넘이", star: true, cost: 2, walk: "보통", senior: "편함 (차 이동 1시간 30분쯤 · 썬셋타운에서 쉬기)", steps: [
           { t: "09:00", p: "melia", ic: "🏊", h: "조식 · 마지막 수영", x: "" },
-          { t: "11:00", p: "melia", ic: "🧳", h: "체크아웃 · 기사 딸린 차에 짐 싣기", x: "렌트 기사님께 오늘 동선 보여 주기.", say: ["r_checkout", "d4_route"] },
+          { t: "11:00", p: "melia", ic: "🧳", h: "체크아웃 · 기사 딸린 차에 짐 싣기", x: "예약한 차(계약금 냄, 잔금은 현장). 기사님께 오늘 동선 보여 주기.", say: ["r_checkout", "d4_route"] },
           { t: "12:00", p: "mista", leg: "melia-mista", ic: "🦞", h: "미스타 씨푸드 점심 (소나시)", x: "소나시 야시장 안 해산물 식당. 무게·값 먼저 확인.", say: ["f_table6", "f_price", "f_nospicy", "f_bill"] },
           { t: "13:15", p: "maison", walk: "🚶 미스타 바로 옆", ic: "🎁", h: "MAISON PQM 선물가게 — 마지막 날 기념품", x: "소품·마그넷·기념품. 영업 8:00~22:00. 산 물건은 기사님 차에. 13:45 썬셋타운으로 출발(차 21분).", say: ["m_card", "m_bag", "d4_wait"] },
           { t: "14:10", p: "sunset", leg: "mista-sunset", ic: "🍹", h: "썬셋타운 도착 · 케이블카역 근처에서 쉬기", x: "그늘·카페에서 음료 한 잔, 화장실 다녀오기. 버기 타는 곳(케이블카역)을 미리 봐 두기 — 15분 넘게 늦으면 추가 요금.", say: ["d4_drop", "k_drinks", "f_toilet", "b_buggy"] },
@@ -465,6 +465,65 @@ window.GUIDE_GEO = {"places": {"melia": {"n": "멜리아 빈펄 푸꾸옥 (우�
     "4D 17:00": { m: "저녁", alt: ["sinchao", "vinsan"] },
   };
   DAYS.forEach(D => D.courses.forEach(c => c.steps.forEach(st => { const m = MEAL[`${D.d}${c.id} ${st.t}`]; if (m) Object.assign(st, { meal: m.m, rs: m.rs, rsAlt: m.rsAlt, alt: m.alt }); })));
+
+  // ---------------- 비용(2026-12-22) — 우리 일정(★) 기준, 6명 합계 ----------------
+  // 환율 = 야후 파이낸스(블룸버그 연결 안 됨). 바꾸면 화면 전체가 다시 계산된다.
+  const FX = { krw: 1341.18, vnd: 26120, asof: "2026-12-22 16:17" };
+  const SPARE = 0.15, CHANGE_LOSS = 0.02, USD_FEE = 0.0175; // 예비비 · 현지에서 달러→동 바꿀 때 손해 가정 · 달러 현찰 살 때 수수료(우대 없음 가정)
+  // 이미 낸 돈(네이버 주문 화면 2026-12-17). k = 날코스 시각
+  const PAID = [
+    { k: "2C 08:30~10:00", n: "주키퍼 일일 체험 · 아이 2", w: 47600 },
+    { k: "2C 10:00~12:00", n: "사파리 패스트 패스(주트램 · 테디베어 포함) · 6명", w: 345400 },
+    { k: "2C 16:00", n: "베니스 수상택시 · 어른 2 · 아이 2", w: 36800 },
+    { k: "3A 17:00", n: "까미아 밀바우처 100만동", w: 62500 },
+    { k: "3A 17:00", n: "3일 차 계약금", w: 10000 },
+    { k: "4A 11:00", n: "4일 차 계약금", w: 10000 },
+    { k: "4A 15:00", n: "썬셋타운 버기 투어 1대", w: 38000 },
+  ];
+  // 현지에서 더 낼 돈. v = 천동 · g = ok 공개된 값으로 계산 / est 비슷한 곳 값으로 어림 / ask 금액 확인 필요 · card = 카드로 낼 수 있을 만한 곳
+  const COST = [
+    { k: "1A 22:30", n: "짐 옮겨 주는 분 팁", v: 100, g: "est", b: "의무 아님 · 소액권" },
+    { k: "2C 10:00~12:00", n: "사파리 안 물 · 간식", v: 300, g: "est", b: "6명 × 5만동" },
+    { k: "2C 12:00", n: "기린 레스토랑 점심", r: "giraffe", v: 1200, g: "ok", card: 1, b: "한 접시 5만~20만동(빈원더스 안내) → 6명 × 20만동" },
+    { k: "2C 12:00", n: "기린 먹이 2바구니", v: 80, g: "ok", b: "1바구니 3만~4만동" },
+    { k: "2C 16:00", n: "할머니 · 할아버지 수상택시 2장", v: 300, g: "ok", b: "60세 이상 15만동(빈원더스 요금표) × 2. 안 타시면 0" },
+    { k: "2C 16:00", n: "그랜드월드 음료 · 간식", v: 400, g: "est", b: "6명 × 약 7만동" },
+    { k: "2C 18:00", n: "마이흐엉 저녁 (해산물)", r: "maihuong", v: 2500, g: "est", card: 1, b: "그랜드월드 해산물 식당 1인 5만~50만동(베트남항공 안내) → 어른 50만 · 아이 25만동" },
+    { k: "2C 21:00", n: "숙소 가는 택시 (셔틀 놓치면)", v: 100, g: "ok", b: "4.2km × 2만동. 셔틀 타면 0" },
+    { k: "3A 08:00", n: "물 · 간식", v: 200, g: "est", b: "" },
+    { k: "3A 12:00", n: "리조트 점심 (도키도키)", r: "rs:doki", v: 2300, g: "est", card: 1, b: "가격표를 못 찾음 → 어른 45만 · 아이 25만동으로 어림. 점심에 여는지 확인" },
+    { k: "3A 17:00", n: "까미아 왕복 차 잔금", v: 1235, g: "ask", b: "7인승 하프 143만동(카페 요금표) − 계약금 1만원(약 19.5만동)으로 어림. 예약한 곳에 잔금 확인" },
+    { k: "3A 17:00", n: "까미아 저녁 — 바우처 넘는 금액", r: "camia", v: 2000, g: "est", card: 1, b: "옹랑 해변 식당 후기 2명 6만원 → 6명 약 300만동 − 바우처 100만동" },
+    { k: "4A 11:00", n: "기사 딸린 차 잔금", v: 1905, g: "ask", b: "16인승 8시간 105,800원(푸꾸옥사랑, 약 210만동) − 계약금 1만원으로 어림. 예약한 곳에 잔금 확인" },
+    { k: "4A 11:00", n: "짐 · 객실 팁", v: 100, g: "est", b: "의무 아님" },
+    { k: "4A 12:00", n: "미스타 해산물 점심", r: "mista", v: 2500, g: "est", card: 1, b: "어른 50만 · 아이 25만동. 랍스터는 더 비싸요 → 무게 · 값 먼저" },
+    { k: "4A 13:15", n: "기념품", v: 2000, g: "est", card: 1, b: "우리가 정하는 돈 · 약 10만원으로 잡음" },
+    { k: "4A 14:10", n: "썬셋타운 카페 음료", v: 500, g: "est", b: "6명 × 약 8만동" },
+    { k: "4A 15:00", n: "버기 기사 팁", v: 100, g: "est", b: "의무 아님" },
+    { k: "4A 17:00", n: "썬셋타운 저녁 (추천 메뉴는 야미 기준)", r: "yummy", v: 2900, g: "est", card: 1, b: "썬셋타운 식당 4명 8만~10만원(트립스토어) → 6명 약 15만원" },
+    { k: "4A 18:15", n: "공항 물 · 간식", v: 300, g: "est", b: "" },
+  ];
+  const COST_OPT = [
+    { n: "2일 밤 공연 「베트남의 정수」", v: 2260, b: "어른 45만 · 60세 이상과 아이 34만동(빈원더스 요금표)" },
+    { n: "3일 거북섬 스노클링", v: 0, b: "가격 미확인 → 리조트 액티비티 데스크에 묻기" },
+  ];
+  const CST = "pq.cost.off";
+  let costOff = []; try { costOff = JSON.parse(localStorage.getItem(CST) || "[]"); } catch (e) { /* 기본 */ }
+  if (!Array.isArray(costOff)) costOff = [];
+  const costId = c => c.k + "|" + c.n;
+  const isOff = c => costOff.includes(costId(c));
+  const won = v => Math.round(v * 1000 / FX.vnd * FX.krw);                    // 천동 → 원
+  const dong = v => `${(v / 10).toLocaleString("ko-KR", { maximumFractionDigits: 1 })}만동`;
+  const wonT = w => w >= 10000 ? `${(w / 10000).toLocaleString("ko-KR", { maximumFractionDigits: 1 })}만원` : `${w.toLocaleString()}원`;
+  const sumV = L => L.reduce((a, c) => a + c.v, 0);
+  const costDay = d => COST.filter(c => +c.k[0] === d);
+  const usdNeed = v => Math.ceil(v * 1000 * (1 + SPARE) / (FX.vnd * (1 - CHANGE_LOSS)) / 100) * 100; // 100달러 단위 올림
+  const usdWon = u => Math.round(u * FX.krw * (1 + USD_FEE));
+  function stepCost(d, cid, t) {
+    const k = `${d}${cid} ${t}`, a = COST.filter(c => c.k === k), p = PAID.filter(c => c.k === k);
+    if (!a.length && !p.length) return "";
+    return `<p class="g-cst">${a.length ? `<b>더 낼 돈 약 ${dong(sumV(a))}</b> (${wonT(won(sumV(a)))}) · ${a.map(c => esc(c.n)).join(" + ")}` : `<b>더 낼 돈 없음</b>`}${p.length ? `<span>이미 냄 ${p.reduce((x, c) => x + c.w, 0).toLocaleString()}원</span>` : ""}</p>`;
+  }
 
   // ---------------- 현지에서 보여 주기·들려주기 (2026-12-17) ----------------
   // g 묶음 · ko 뜻 · vi 베트남어 · en 영어 · pr 한글 발음(짧은 말만)
@@ -556,12 +615,35 @@ window.GUIDE_GEO = {"places": {"melia": {"n": "멜리아 빈펄 푸꾸옥 (우�
     if (P && P.ph) P.ph.forEach(u => out.push({ u: u + "=w900-h600-k-no", cr: "📷 구글 지도에 올라온 사진", link: P.map }));
     return out;
   }
+  // 추천 메뉴(2026-12-22): a 같이 먹을 것 · k 아이들 · b 근거 (rv 리뷰에 많이 나온 음식 / of 식당·관광 안내 / ? 메뉴판을 못 찾음)
+  const REC = {
+    giraffe: { a: "소고기 볶음면 · 분팃느엉(구운 고기 비빔국수, Bún thịt nướng) · 해산물 볶음밥", k: "스파게티 · 치킨 · 감자튀김", b: "of" },
+    maihuong: { a: "가리비구이(Sò điệp nướng) · 맛조개 · 공심채볶음(Rau muống xào tỏi) · 랍스터는 값 보고", k: "볶음밥(Cơm chiên) · 오징어튀김(Mực chiên giòn) · 수박주스", b: "rv" },
+    jmt: { a: "오징어볶음 · 짜글이", k: "돈가스", b: "rv" },
+    gwfood: { a: "반쎄오(Bánh xèo) · 분짜(Bún chả) · 스프링롤", k: "스프링롤 · 코코넛 아이스크림", b: "rv" },
+    bepnha: { a: "주꾸미 · 반쎄오(Bánh xèo)", k: "볶음밥(Cơm chiên) · 죽", b: "rv" },
+    camia: { a: "해산물 피자 · 해산물 구이 1~2가지 · 샐러드", k: "마르게리타 피자 · 파스타", b: "mx" },
+    mista: { a: "해산물 구이 · 맛조개 · 공심채볶음(Rau muống xào tỏi)", k: "볶음밥(Cơm chiên)", b: "rv" },
+    sen: { a: "쌀국수(Phở) · 반쎄오(Bánh xèo) · 크림새우", k: "볶음밥(Cơm chiên) · 크림새우", b: "rv" },
+    okbistro: { a: "소고기 쌀국수(Phở bò) · 분짜(Bún chả)", k: "새우튀김 · 볶음밥(Cơm chiên) · 수박주스", b: "rv" },
+    zo: { a: "분짜(Bún chả) · 쌀국수(Phở) · 맛조개", k: "김치볶음밥 · 코코넛", b: "rv" },
+    ricordo: { a: "화덕 피자 · 김치볶음밥", k: "치킨 · 망고빙수", b: "rv" },
+    yummy: { a: "반쎄오(Bánh xèo) · 분짜(Bún chả) · 오징어볶음", k: "볶음밥(Cơm chiên) · 오징어튀김(Mực chiên giòn)", b: "rv" },
+    sorrento: { a: "해산물 플래터(나눠 먹기) · 해산물 파스타", k: "화덕 피자", b: "of" },
+    mediterran: { a: "후무스 + 피타 · 양고기 · 수블라키", k: "피자 · 파스타", b: "rv" },
+    "rs:doki": { a: "초밥 모둠 · 우동이나 덮밥", k: "우동 · 튀김", b: "?" },
+    "rs:casa": { a: "화덕 피자 2~3판 나눠 먹기 · 샐러드", k: "마르게리타 피자", b: "of" },
+    "rs:jarana": { a: "뷔페 · 베트남 음식부터 조금씩", k: "즉석 코너", b: "of" },
+    "rs:foodmkt": { a: "뷔페 · 그날 메뉴 보고 고르기", k: "입맛대로", b: "of" },
+  };
+  const REC_B = { rv: "구글 리뷰에 많이 나온 음식 위주", mx: "구글 리뷰와 관광 안내에 나온 음식", of: "식당 · 관광 안내에 나온 음식", "?": "메뉴판을 못 찾아 일식당에 흔한 메뉴로 적었어요" };
+  const recHtml = k => { const m = REC[k]; return m ? `<div class="g-rec"><b>추천 메뉴</b><p><i>어른</i>${esc(m.a)}</p><p><i>아이</i>${esc(m.k)}</p><small>${REC_B[m.b]}</small></div>` : ""; };
   // 식당 정보: 메뉴(리뷰에 많이 나온 음식) · 그날 영업시간(구글 지도, 연말엔 바뀔 수 있음)
   const gph = (u, w, h) => `${u}=w${w}-h${h}-k-no`;
   function foodInfo(k, d) {
     const P = PL[k]; if (!P) return "";
     const h = P.hrs && P.hrs[d];
-    return `${P.menu ? `<p class="g-menu">🍴 <b>많이 먹는 메뉴</b> ${esc(P.menu)}</p>` : ""}${h ? `<p class="g-hrs">🕘 ${esc(tDay(d).date)} 영업 ${esc(h)}</p>` : ""}`;
+    return `${REC[k] ? recHtml(k) : P.menu ? `<p class="g-menu">🍴 <b>많이 먹는 메뉴</b> ${esc(P.menu)}</p>` : ""}${h ? `<p class="g-hrs">🕘 ${esc(tDay(d).date)} 영업 ${esc(h)}</p>` : ""}`;
   }
   function thumbs(k, n) {
     const P = PL[k]; if (!P || !P.ph || !P.ph.length) return "";
@@ -680,6 +762,7 @@ window.GUIDE_GEO = {"places": {"melia": {"n": "멜리아 빈펄 푸꾸옥 (우�
     }).join("")}
   </div>
 </div>
+<a class="g-cday home" href="#cost"><span>💰 한국에서 환전해 갈 돈 (6명)</span><b>${usdNeed(sumV(COST.filter(c => !isOff(c)))).toLocaleString()}달러</b><em>현지에서 더 낼 돈 약 ${dong(sumV(COST.filter(c => !isOff(c))))} + 예비비 · 날짜별로 보기 ›</em></a>
 <section class="card-g g-rules">
   <h3>이렇게 짰어요</h3>
   <ul>
@@ -754,8 +837,8 @@ ${tabs}
   </div>
   <div class="g-right">
     <div class="g-cname"><h3>${D.courses.length > 1 ? `<b>${C.id}</b> ` : ""}${esc(C.name)}</h3>${C.tag ? `<p>${esc(C.tag)}</p>` : ""}</div>
-    ${meta}
-    <ol class="g-steps">${C.steps.map((st, i) => stepHtml(st, i, num, D)).join("")}</ol>
+    ${meta}${C.star && costDay(d).length ? `<a class="g-cday" href="#cost"><span>이날 현지에서 더 낼 돈 (6명)</span><b>약 ${dong(sumV(costDay(d).filter(c => !isOff(c))))}</b><em>${wonT(won(sumV(costDay(d).filter(c => !isOff(c)))))} · 자세히 ›</em></a>` : ""}
+    <ol class="g-steps">${C.steps.map((st, i) => stepHtml(st, i, num, D, C)).join("")}</ol>
     ${tipsOf(d, C)}
   </div>
 </div>
@@ -765,7 +848,7 @@ ${foot()}</div>`;
     const first = C.steps.find(st => st.p && pics(st.p).length && st.p !== "melia") || C.steps.find(st => st.p && pics(st.p).length);
     if (first) pick(first.p, $(`.g-step[data-p="${first.p}"]`, view), true);
   }
-  function stepHtml(st, i, num, D) {
+  function stepHtml(st, i, num, D, C) {
     const P = st.p ? PL[st.p] : null;
     const leg = st.leg && LEG[st.leg];
     const move = leg ? `<div class="g-move">🚗 차 <b>${leg.min}분</b> · ${leg.km}km</div>`
@@ -776,9 +859,9 @@ ${foot()}</div>`;
   <div class="g-pinno">${st.p ? `<span style="background:${st.p === "melia" ? "#27ae60" : st.p === "pqc" ? "#2f80ed" : D.color}">${esc(num[st.p])}</span>` : `<span class="none">${st.ic}</span>`}</div>
   <div class="g-sbody">
     <h4><span class="g-ic">${st.ic}</span>${esc(st.h)}</h4>
-    ${st.bk ? `<p class="g-bkd">${esc(st.bk)}</p>` : ""}${st.x ? `<p>${esc(st.x)}</p>` : ""}${st.url ? `<p><a href="${st.url}" target="_blank" rel="noopener">${esc(st.urlText || "예약 안내 ↗")}</a></p>` : ""}
+    ${st.bk ? `<p class="g-bkd">${esc(st.bk)}</p>` : ""}${st.x ? `<p>${esc(st.x)}</p>` : ""}${stepCost(D.d, C.id, st.t)}${st.url ? `<p><a href="${st.url}" target="_blank" rel="noopener">${esc(st.urlText || "예약 안내 ↗")}</a></p>` : ""}
     ${showPlace ? `<p class="g-place">${stars(P.r)}${cnt(P.cnt)}<span class="g-cat">${esc(P.cat)}</span><a href="${P.map}" target="_blank" rel="noopener">구글 지도 ↗</a></p>` : ""}
-    ${st.meal ? `${st.rs ? "" : foodInfo(st.p, D.d)}<div class="g-book"><b>${esc(st.meal)} 예약</b>${bookHtml(st.rs ? "rs:" + st.rs : st.p)}</div>${altHtml(st, D.d)}` : ""}
+    ${st.meal ? `${st.rs ? recHtml("rs:" + st.rs) : foodInfo(st.p, D.d)}<div class="g-book"><b>${esc(st.meal)} 예약</b>${bookHtml(st.rs ? "rs:" + st.rs : st.p)}</div>${altHtml(st, D.d)}` : ""}
     ${st.p || st.say ? `<div class="g-tools">${sayOf(st).length ? `<button type="button" data-sh="say">현지 말 <b>${sayOf(st).length}</b></button>` : ""}<button type="button" data-sh="ai">AI에게 묻기</button></div>` : ""}
   </div></li>`;
   }
@@ -849,9 +932,9 @@ ${ph ? `<div class="g-cr">${ph.link ? `<a href="${ph.link}" target="_blank" rel=
   }
   const altHtml = (st, d) => {
     const a = (st.alt || []).filter(k => PL[k]);
-    const r = (st.rsAlt || []).map(id => RS[id]);
+    const r = (st.rsAlt || []).map(id => [...RS[id], (REC["rs:" + id] || {}).a]);
     if (!a.length && !r.length) return "";
-    return `<div class="g-alts"><b>다른 선택</b>${r.map(x => `<span class="g-altc">🏝️ ${esc(x[0])} <small>${esc(x[1])}</small></span>`).join("")}</div>
+    return `<div class="g-alts"><b>다른 선택</b>${r.map(x => `<span class="g-altc">🏝️ ${esc(x[0])} <small>${esc(x[1])}${x[3] ? " · 추천: " + esc(x[3]) : ""}</small></span>`).join("")}</div>
 ${a.length ? `<div class="g-fcards">${a.map(k => { const P = PL[k]; return `<div class="g-fcard">
   ${P.ph && P.ph[0] ? `<a href="${P.map}" target="_blank" rel="noopener"><img loading="lazy" src="${gph(P.ph[0], 360, 240)}" alt="${esc(P.n)} 사진"></a>` : ""}
   <div class="g-fcb"><b>${esc(P.n)}</b> ${stars(P.r)}${cnt(P.cnt)}<div class="g-cat2">${esc(P.cat)}</div>${foodInfo(k, d)}
@@ -1039,8 +1122,8 @@ ${foot()}</div>`;
     const rows = [
       ["1일", "#2f80ed", "공항 → 리조트", "<b>하나투어 전용차 픽업 (상품 포함)</b>", "따로 예약 없음. 출발 전 하나투어 확정서에서 픽업 안내만 확인.", ["hana"]],
       ["2일", "#27ae60", "리조트 ↔ 그랜드월드 · 빈원더스 · 사파리", "<b>아침 사파리 = 예약한 픽업 차량</b> (7:50 로비, 7인승 편도) · 그 뒤로는 <b>멜리아 앞 무료 셔틀 VinBus</b> (V5.1 사파리·그랜드월드 9:30~16:00 · V5.2 그랜드월드 17:00~19:55 · V5.3 귀가 20:30~, 30분 간격) 또는 리조트 프런트에 택시", "예약 없음. 입장권 QR을 보여 주면 무료. 시간표는 체크인 때 호텔에서 다시 확인. 빈원더스·사파리 <b>입장권</b>은 공식 누리집·여행 앱에서 미리 사 두면 편해요.", ["vinbus", "vinbus2"]],
-      ["3일", "#f2994a", "우리 일정: 리조트 ↔ 까미아 레스토랑(옹랑) 저녁 — ✅ 까미아 17:30 밀바우처 예약 완료", "까미아 왕복 = <b>리조트 프런트 택시</b> 또는 <b>렌트 차량(하프)</b> · 다른 선택(즈엉동 저녁)이면 렌트 하프", "16:50쯤 출발 → 17:30 도착, 19:30쯤 돌아오기. 북쪽 리조트 쪽은 밤에 그랩이 잘 안 잡힐 수 있어요 → <b>돌아올 차를 미리 정하기</b>(택시 기사에게 기다려 달라고 하거나 렌트). 카페 렌트 하프 7인승 143만동(카페 요금표).", ["taxi2", "snorkel_vna"]],
-      ["4일", "#eb5757", "체크아웃 → 남쪽 → 공항", "<b>기사 딸린 차 하루 대절</b> (짐 싣고 다니다 공항까지)", "① 하나투어 선택상품 '체크아웃 투어'(공항 샌딩 포함) ② 리조트 컨시어지에 차량 요청 ③ 현지 차량 대절 업체·여행 앱 — 셋 중 하나. <b>6명 + 캐리어</b>라 7인승은 짐칸이 모자랄 수 있어 <b>승합차(16인승 등)</b>를 물어보기.", ["hana", "taxi2", "grab"]],
+      ["3일", "#f2994a", "우리 일정: 리조트 ↔ 까미아 레스토랑(옹랑) 저녁 — ✅ 까미아 17:30 밀바우처 예약 완료", "<b>예약한 차</b> (계약금 1만원 냄 · 잔금은 현장 결제)", "16:50 출발 → 17:30 도착, 19:30쯤 돌아오기. 예약한 곳에 <b>왕복인지 · 기다려 주는지 · 잔금</b> 확인.", ["taxi2"]],
+      ["4일", "#eb5757", "체크아웃 → 남쪽 → 공항", "<b>예약한 기사 딸린 차</b> (계약금 1만원 냄 · 잔금은 현장 결제, 짐 싣고 다니다 공항까지)", "예약한 곳에 <b>차 크기(6명 + 캐리어) · 이용 시간(11:00~18:45) · 잔금</b> 확인. 7인승이면 짐칸이 모자랄 수 있어요.", ["taxi2"]],
     ];
     const ask = ["날짜 · 픽업 시각 · 픽업 장소(멜리아 빈펄 푸꾸옥)", "인원 6명(어른 4 · 아이 2) · 아이 카시트 필요 여부", "캐리어 개수 · 큰 짐", "들를 곳 순서(이 페이지의 4일 코스 그대로) · 기사 대기 포함", "공항 도착 시각(19:00 전) · 비행편 LJ0136 22:10", "요금에 기름값 · 통행 · 주차 · 대기 포함인지, 현금/카드"];
     const book = [["12월 31일 저녁 식당", "까미아 · 야미 · 미스타 · 똠 하우스 등 — 연말이라 미리. 구글 지도의 전화·예약 버튼이나 리조트 컨시어지에 부탁."],
@@ -1050,9 +1133,43 @@ ${foot()}</div>`;
 <p>날마다 어떻게 움직이고, 무엇을 미리 예약하나 — 요금은 바뀌니 예약할 때 확인해요.</p></div></div>
 <div class="g-mv">${rows.map(([d, c, where, how, note, s]) => `<div class="g-mvrow" style="--dc:${c}"><div class="g-mvd">${d}</div>
   <div><div class="g-mvw">${esc(where)}</div><div class="g-mvh">${how}</div><p>${note}</p><p class="g-src">${s.map(src).join(" · ")}</p></div></div>`).join("")}</div>
-<div class="g-mv2"><div class="card-g"><h3>🚐 4일 차 빌릴 때 말할 것</h3><ol>${ask.map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>
+<div class="g-mv2"><div class="card-g"><h3>🚐 4일 차 예약한 곳에 확인할 것</h3><ol>${ask.map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>
 <div class="card-g"><h3>📅 미리 예약 · 준비</h3><ul>${book.map(([h, x]) => `<li><b>${esc(h)}</b> — ${esc(x)}</li>`).join("")}</ul></div></div>
 ${foot()}</div>`;
+  }
+
+  // ---------------- 화면: 비용 · 환전 ----------------
+  function cost() {
+    const all = sumV(COST), left = COST.filter(c => !isOff(c)), v = sumV(left), usd = usdNeed(v);
+    const cashOnly = left.filter(c => !c.card), usdMin = usdNeed(sumV(cashOnly));
+    const paid = PAID.reduce((a, c) => a + c.w, 0);
+    const G3 = { ok: "공개 요금", est: "어림", ask: "확인 필요" };
+    const spare = Math.round(v * SPARE);
+    view.innerHTML = `<div class="g-wrap"><div class="g-dayhead plain"><div class="g-dtitle"><h2>💰 비용 · 환전</h2>
+<p>'우리 일정' 기준 6명 합계 · 이미 예약하고 낸 돈은 빼고 <b>현지에서 더 낼 돈</b>만 계산했어요.</p></div></div>
+<section class="card-g g-cbig"><div><small>한국에서 환전해 갈 돈</small><b>${usd.toLocaleString()}달러</b><span>약 ${wonT(usdWon(usd))} · 100달러 ${usd / 100}장</span></div>
+<ul><li>현지에서 더 낼 돈 <b>${dong(v)}</b> (${wonT(won(v))})</li><li>예비비 ${SPARE * 100}% <b>${dong(spare)}</b> (${wonT(won(spare))})</li>
+<li>식당 · 기념품을 카드로 내면 현금은 계산상 <b>${usdMin.toLocaleString()}달러</b> (약 ${wonT(usdWon(usdMin))}). 카드가 안 되는 곳이 있으면 모자라요</li></ul></section>
+<section class="g-csec"><h3>날짜별</h3><div class="g-cdays">${DAYS.map(D => { const x = sumV(costDay(D.d).filter(c => !isOff(c))); return `<a href="#day/${D.d}" style="--dc:${D.color}"><small>${D.d}일 · ${esc(tDay(D.d).short)}</small><b>${x ? dong(x) : "0"}</b><span>${x ? wonT(won(x)) : "더 낼 돈 없음"}</span></a>`; }).join("")}</div></section>
+<section class="g-csec"><h3>일정별 더 낼 돈</h3><p class="g-dim2">이미 냈거나 안 쓸 돈은 체크를 끄면 환전할 돈이 다시 계산돼요(이 기기에만 저장).</p>
+${DAYS.filter(D => costDay(D.d).length).map(D => `<div class="card-g g-ctab" style="--dc:${D.color}"><h4><span>${D.d}일</span> ${esc(D.title)}<b>${dong(sumV(costDay(D.d).filter(c => !isOff(c))))}</b></h4>
+${costDay(D.d).map(c => `<label class="g-crow ${isOff(c) ? "off" : ""}"><input type="checkbox" data-c="${COST.indexOf(c)}" ${isOff(c) ? "" : "checked"}>
+<span class="t">${esc(c.k.slice(3))}</span><span class="n"><b>${esc(c.n)}</b> <i class="${c.g}">${G3[c.g]}</i>${c.b ? `<small>${esc(c.b)}</small>` : ""}${c.r ? recHtml(c.r) : ""}</span><span class="v"><b>${dong(c.v)}</b><small>${wonT(won(c.v))}</small></span></label>`).join("")}</div>`).join("")}
+${costOff.length ? `<button type="button" class="g-creset">처음 계산으로 되돌리기 (${dong(all)})</button>` : ""}</section>
+<div class="g-mv2"><div class="card-g"><h3>이미 낸 돈 · ${paid.toLocaleString()}원</h3><ul>${PAID.map(c => `<li>${esc(c.n)} — <b>${c.w.toLocaleString()}원</b></li>`).join("")}</ul>
+<p class="g-dim2">입장권 · 바우처 · 버기 = 2026-12-17 네이버 주문 화면, 차 계약금 = 1만원씩. 하나투어 상품값(항공 · 숙소 · 조식 · 공항 → 리조트 차)은 따로 냈고 여기 넣지 않았어요. 2일 사파리 픽업은 현장에서 낼 잔금이 없어요(낸 금액은 확인이 안 돼 합계에서 뺐어요).</p></div>
+<div class="card-g"><h3>계산에 안 넣은 것</h3><ul>${COST_OPT.map(c => `<li><b>${esc(c.n)}</b>${c.v ? ` — ${dong(c.v)} (${wonT(won(c.v))}) 더` : ""} · ${esc(c.b)}</li>`).join("")}
+<li><b>한국에서 쓰는 원화</b> · 인천공항 저녁, 유료 기내식, 공항 오가는 차비</li></ul></div></div>
+<div class="card-g g-csec"><h3>환전은 이렇게</h3><ul><li>한국에서 <b>100달러 새 지폐</b>로 바꾸고, 푸꾸옥 공항에 내려서 동으로 바꿔요. 숙소가 있는 북쪽은 ATM이 드물다는 후기가 있어요.</li>
+<li>밤 9시에 내려서 환전소가 닫혀 있을 수 있어요 → 호텔 프런트에서 바꾸거나, 한국에서 <b>100만동</b>쯤만 미리 준비.</li>
+<li>3 · 4일 차 잔금, 택시, 팁은 현금으로 준비해요. 식당은 카드가 안 되거나 수수료가 붙는 곳이 있으니 주문 전에 물어보기.</li></ul></div>
+<p class="g-note">환율: 1달러 = ${FX.krw.toLocaleString()}원 = ${FX.vnd.toLocaleString()}동 (야후 파이낸스 ${FX.asof}) → 10만동 = ${won(100).toLocaleString()}원. 환전할 원화는 달러 현찰 수수료 ${(USD_FEE * 100).toFixed(2)}%(우대 없음), 동으로 바꿀 때 손해 ${CHANGE_LOSS * 100}%를 가정했어요.
+'어림'은 그 식당 메뉴판이 아니라 비슷한 곳의 값으로 잡은 돈이에요. 식당은 메뉴 값에 세금 8~10%가 더 붙을 수 있고, 12월 31일은 연말 요금이 붙을 수 있어요.<br>
+출처: ${[["그랜드월드 요금표(빈원더스)", "https://vinwonders.com/ko/wonderpedia/news/그랜드-월드-푸꾸옥-티켓-가격-phu-quoc/"], ["사파리 안 음식값(빈원더스)", "https://vinwonders.com/vi/wonderpedia/news/an-gi-o-safari-phu-quoc/"], ["택시 km당 요금(빈원더스)", "https://vinwonders.com/en/wonderpedia/news/phu-quoc-taxis/"], ["기사 딸린 차(푸꾸옥사랑)", "https://www.phuquoclove.com/post/푸꾸옥-렌트카는-기사님이-운전하고-8시간에-79-900원부터입니다"], ["해산물 식당(베트남항공)", "https://www.vietnamairlines.com/at/vi/plan-book/travel/travel-guide/hai-san-phu-quoc"], ["옹랑 해변 식당 후기", "https://polle.com/carbohydrate_holic/posts/384"], ["썬셋타운 식당(트립스토어)", "https://www.tripstore.kr/blog/부모님-푸꾸옥-선셋타운-맛집-위생-예산-비교"]].map(([n, u]) => `<a href="${encodeURI(u)}" target="_blank" rel="noopener">${n} ↗</a>`).join(" · ")}</p>
+${foot()}</div>`;
+    const save = () => { try { localStorage.setItem(CST, JSON.stringify(costOff)); } catch (e) { /* 이번 화면만 */ } const y = window.scrollY; cost(); window.scrollTo(0, y); };
+    $$("[data-c]", view).forEach(i => i.addEventListener("change", () => { const n = +i.dataset.c, id = costId(COST[n]); costOff = i.checked ? costOff.filter(x => x !== id) : [...costOff, id]; save(); const el = $(`[data-c="${n}"]`, view); if (el) el.focus({ preventScroll: true }); }));
+    const rs = $(".g-creset", view); if (rs) rs.addEventListener("click", () => { costOff = []; save(); });
   }
 
   // ---------------- 화면: 식사 일정표 ----------------
@@ -1072,7 +1189,7 @@ ${foot()}</div>`;
           const P = PL[st.p];
           return `<div class="g-mo"><div class="g-mot"><a class="g-mc" href="#day/${D.d}/${c.id}" style="background:${D.color}">${c.id}</a><span class="g-mtime">${esc(st.t)}</span><b>${esc(nameOf(st))}</b>
   ${st.rs ? `<span class="g-cat">${esc(RS[st.rs][1])}</span>` : P && st.p !== "melia" ? `${stars(P.r)}<span class="g-cat">${esc(P.cat)}</span>` : ""}${c.star ? `<i class="g-star">추천</i>` : ""}</div>
-  ${st.rs ? `<p class="g-menu">🍴 ${esc(RS[st.rs][2])}</p>` : `${thumbs(st.p, 3)}${foodInfo(st.p, D.d)}`}
+  ${st.rs ? `<p class="g-menu">🍴 ${esc(RS[st.rs][2])}</p>${recHtml("rs:" + st.rs)}` : `${thumbs(st.p, 3)}${foodInfo(st.p, D.d)}`}
   <div class="g-book">${bookHtml(st.rs ? "rs:" + st.rs : st.p)}</div>${altHtml(st, D.d)}</div>`;
         }).join("")}</div></div>`;
       });
@@ -1108,6 +1225,7 @@ ${window.PQV && !window.PQV.open ? ` · <button type="button" class="g-lock">�
   const tabs = $(".tabs");
   if (tabs) tabs.innerHTML = `<a href="#home" data-v="home"><i>🏠</i><span>한눈에</span></a>
 ${DAYS.map(D => `<a href="#day/${D.d}" data-v="day${D.d}"><i>${D.d}</i><span>${D.d}일 ${esc(tDay(D.d).short)}</span></a>`).join("")}
+<a href="#cost" data-v="cost"><i>💰</i><span>비용·환전</span></a>
 <a href="#places" data-v="places"><i>📍</i><span>저장한 곳</span></a>
 <a href="#meals" data-v="meals"><i>🍽️</i><span>식사</span></a>
 <a href="#talk" data-v="talk"><i>💬</i><span>현지 말·AI</span></a>
@@ -1133,6 +1251,7 @@ ${DAYS.map(D => `<a href="#day/${D.d}" data-v="day${D.d}"><i>${D.d}</i><span>${D
     else if (v === "pack") pack();
     else if (v === "move") move();
     else if (v === "meals") meals();
+    else if (v === "cost") cost();
     else if (v === "talk") talk();
     else { home(); v = "home"; }
     $$(".tabs a").forEach(a => { const on = a.dataset.v === v; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
@@ -1258,6 +1377,17 @@ a.g-bk:hover{background:#dcebff}
 .g-mc{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;color:#fff;font-weight:800;text-decoration:none}
 .g-mtime{color:#5b6b73;font-size:.88rem}.g-star{font-style:normal;font-size:.78rem;background:#ffe9a8;border-radius:6px;padding:0 6px}
 @media (max-width:900px){.g-mrow{grid-template-columns:1fr}}
+.g-cbig{display:grid;grid-template-columns:auto 1fr;gap:12px 32px;align-items:center;background:#0e7c86;color:#fff}.g-cbig small,.g-cbig span{display:block}.g-cbig div>b{font-size:2.6rem;line-height:1.2}.g-cbig ul{margin:0;padding-left:1.1em}.g-cbig li{margin:.35em 0;line-height:1.55}
+.g-csec{margin-top:18px}.g-csec h3{margin:.2em 0 .5em}.g-csec li{margin:.4em 0;line-height:1.6}
+.g-cdays{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.g-cdays a{background:#fff;border-radius:12px;padding:10px 12px;text-decoration:none;color:inherit;border-top:5px solid var(--dc)}.g-cdays small,.g-cdays span{display:block;color:#5b6b73;font-size:.88rem}.g-cdays b{font-size:1.2rem}
+.g-ctab{margin:10px 0}.g-ctab h4{display:flex;gap:8px;margin:0 0 4px;font-size:1.1rem}.g-ctab h4 span{color:var(--dc);white-space:nowrap}.g-ctab h4 b{margin-left:auto;white-space:nowrap}
+.g-crow{display:grid;grid-template-columns:22px 92px minmax(0,1fr) auto;gap:10px;align-items:start;border-top:1px solid #edf1f3;padding:9px 0;cursor:pointer}.g-crow input{width:18px;height:18px;margin:3px 0 0}.g-crow .t{color:#5b6b73;font-size:.9rem}.g-crow small{display:block;color:#5b6b73;font-size:.86rem;line-height:1.5}.g-crow .v{text-align:right;white-space:nowrap}.g-crow.off .n,.g-crow.off .v{opacity:.45;text-decoration:line-through}
+.g-crow i{font-style:normal;font-size:.76rem;border-radius:6px;padding:1px 6px;white-space:nowrap;background:#eef3f5;color:#455}.g-crow i.ok{background:#e5f6ea;color:#1c6b37}.g-crow i.ask{background:#fde8e4;color:#a3341f}
+.g-creset{border:1px solid #cfd9dd;background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer}
+.g-cday{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;background:#fff;border-radius:12px;padding:10px 14px;margin-bottom:10px;text-decoration:none;color:#1d2b33;box-shadow:0 1px 6px rgba(0,0,0,.06)}.g-cday b{font-size:1.2rem}.g-cday em{font-style:normal;color:#5b6b73}.g-cday.home{margin:16px 0 0;padding:14px 16px}
+.g-sbody .g-cst{font-size:.92rem;color:#455}.g-cst span{display:inline-block;margin-left:8px;color:#1c6b37}
+@media (max-width:900px){.g-cbig{grid-template-columns:1fr}.g-cdays{grid-template-columns:repeat(2,1fr)}.g-crow{grid-template-columns:22px minmax(0,1fr) auto}.g-crow .t{grid-column:2/4}.g-crow .n{grid-column:2}}
+.g-rec{background:#fff8e6;border-radius:10px;padding:8px 12px;margin:8px 0 0;font-size:.95rem;line-height:1.55;text-decoration:none}.g-rec>b{color:#8a5a00}.g-rec p{margin:.15em 0!important;color:#33444c}.g-rec p i,.g-crow .g-rec p i{font-style:normal;background:none;padding:0;font-size:.85rem;color:#5b6b73;margin-right:8px}.g-rec small{display:block;color:#5b6b73;font-size:.8rem}
 .g-packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.g-packs li{margin:.35em 0}
 .g-foot{margin-top:28px;font-size:.8rem;color:#7a8a92;line-height:1.6}.g-lock{border:0;background:none;color:inherit;text-decoration:underline;cursor:pointer;font-size:inherit}
 .g-zoom{border:0;background:rgba(255,255,255,.9);border-radius:10px;padding:6px 10px;font-weight:800;cursor:pointer;margin-left:6px;font-size:.95rem}
