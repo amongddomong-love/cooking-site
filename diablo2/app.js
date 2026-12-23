@@ -1,10 +1,11 @@
 // 디아블로2 레저렉션 공략 화면 (2026-12-23)
 (() => {
-  const THEME_KEY = "cooking.theme", DONE_KEY = "d2.route", RUNE_KEY = "d2.runes";
+  const THEME_KEY = "cooking.theme", DONE_KEY = "d2.route", RUNE_KEY = "d2.runes", PAD_KEY = "d2.pad";
   const $ = s => document.querySelector(s);
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
   let done = load(DONE_KEY, {}), mine = load(RUNE_KEY, []);
+  let pad = load(PAD_KEY, "pc");
   let pick = "all", stage = "전체", word = "";
 
   /* 테마 (다른 섹션과 같은 키) */
@@ -22,7 +23,7 @@
     applyTheme(theme);
   });
 
-  const TABS = [["start", "시작하기"], ["class", "직업·스킬트리"], ["route", "따라 하기"], ["rune", "룬워드"], ["farm", "파밍"], ["end", "엔드게임"], ["cube", "용병·큐브"], ["help", "용어·실수"]];
+  const TABS = [["start", "시작하기"], ["controls", "조작법"], ["class", "직업·스킬트리"], ["route", "따라 하기"], ["rune", "룬워드"], ["farm", "파밍"], ["end", "엔드게임"], ["cube", "용병·큐브"], ["help", "용어·실수"]];
 
   const head = (t, p) => `<div class="d2-head"><h1>${t}</h1>${p ? `<p>${p}</p>` : ""}</div>`;
   const table = (cols, rows, cls = "") => `<div class="d2-scroll" tabindex="0"><table class="${cls}"><thead><tr>${cols.map(c => `<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`;
@@ -35,13 +36,25 @@
     return { all, ok, pct: Math.round(ok / all * 100) };
   };
 
+  /* 스위치 휴대 모드 버튼 위치 그림 (직접 그린 도형) */
+  const btn = (x, y, t, on) => `<circle cx="${x}" cy="${y}" r="10" class="${on ? "on" : "b"}"/><text x="${x}" y="${y + 4}" class="${on ? "ont" : ""}">${t}</text>`;
+  const SWITCH_SVG = `<svg class="d2-switch" viewBox="0 0 360 190" role="img" aria-label="닌텐도 스위치 버튼 위치. 왼쪽에 L, ZL, 왼쪽 스틱, 방향 버튼, 빼기 버튼. 오른쪽에 R, ZR, X, Y, A, B, 오른쪽 스틱, 더하기 버튼">
+    <rect x="8" y="3" width="36" height="18" rx="5" class="b"/><text x="26" y="16">ZL</text><rect x="48" y="7" width="30" height="16" rx="5" class="b"/><text x="63" y="19">L</text>
+    <rect x="316" y="3" width="36" height="18" rx="5" class="b"/><text x="334" y="16">ZR</text><rect x="282" y="7" width="30" height="16" rx="5" class="b"/><text x="297" y="19">R</text>
+    <path d="M84 26H40Q8 26 8 58V154Q8 186 40 186H84Z" class="j"/><path d="M276 26H320Q352 26 352 58V154Q352 186 320 186H276Z" class="j"/>
+    <rect x="84" y="26" width="192" height="160" class="j"/><rect x="94" y="36" width="172" height="140" rx="3" class="s"/>
+    <text x="180" y="82" class="t">B 공격·대화·줍기</text><text x="180" y="106" class="t">ZL 누르면 두 번째 기술</text><text x="180" y="130" class="t">방향 버튼 = 물약</text>
+    <text x="74" y="42">−</text><text x="286" y="42">+</text>
+    <circle cx="46" cy="70" r="17" class="b"/><circle cx="46" cy="70" r="9" class="s2"/>${btn(46, 111, "↑")}${btn(26, 131, "←")}${btn(66, 131, "→")}${btn(46, 151, "↓")}
+    ${btn(314, 50, "X")}${btn(294, 70, "Y")}${btn(334, 70, "A")}${btn(314, 90, "B", 1)}<circle cx="314" cy="138" r="17" class="b"/><circle cx="314" cy="138" r="9" class="s2"/></svg>`;
+
   /* ── 화면 ── */
   const VIEWS = {
     start() {
       const g = progress();
       return `<section class="d2-hero"><p class="d2-asof">${D2.asof}</p><h1>다시, 성역으로</h1>
         <p>오랜만에 돌아온 분이 고민 없이 지옥까지 가도록 정리했습니다. 직업을 고르고 진행표를 순서대로 체크하면 됩니다.</p>
-        <div class="d2-cta"><a class="d2-btn primary" href="#route">${g.ok ? `이어서 하기 (${g.pct}%)` : "진행표 따라 하기"}</a><a class="d2-btn" href="#class">직업 고르기</a></div></section>
+        <div class="d2-cta"><a class="d2-btn primary" href="#route">${g.ok ? `이어서 하기 (${g.pct}%)` : "진행표 따라 하기"}</a><a class="d2-btn" href="#class">직업 고르기</a><a class="d2-btn" href="#controls">조작법 보기</a></div></section>
         <section><h2>이것만 지켜도 지옥까지 갑니다</h2><ol class="d2-quick">${D2.quick.map(([a, b]) => `<li><b>${a}</b><p>${b}</p></li>`).join("")}</ol></section>
         <section><h2>전체 흐름</h2>${table(["단계", "레벨", "할 일", "넘어가는 기준"], [
           ["보통", "1 → 28", "잠행 갑옷, 고대인의 서약 방패, 2막 용병", "바알 처치 · 저항 40 이상"],
@@ -51,6 +64,19 @@
         <section><h2>예전과 달라진 점</h2>${pairs(D2.changes)}</section>
         <section><h2>출처</h2><ul class="d2-src">${D2.sources.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a></li>`).join("")}</ul>
         <p class="d2-note">기술 배분과 티어는 위 자료를 바탕으로 요약했습니다. 한글 기술·장비 이름은 게임 표기와 다를 수 있어 영문을 함께 적었습니다. 새 시즌이 시작되면 수치가 바뀔 수 있습니다.</p></section>`;
+    },
+
+    controls() {
+      const ns = pad === "ns", list = ns ? D2.ns : D2.pc;
+      const kbd = k => ns ? `<kbd>${k}</kbd>` : k.split(" + ").map(x => `<kbd>${x}</kbd>`).join(" + ");
+      return head("조작법", "쓰는 기기를 고르세요. 처음 설치한 상태의 기본 배치이며, 게임 설정에서 바꿀 수 있습니다.")
+        + `<div class="chips" role="group" aria-label="기기"><button class="chip" data-pad="pc" aria-pressed="${!ns}">PC 키보드·마우스</button><button class="chip" data-pad="ns" aria-pressed="${ns}">닌텐도 스위치</button></div>
+        ${ns ? SWITCH_SVG : ""}
+        <div class="d2-keys">${list.map(([t, l]) => `<section><h2>${t}</h2><dl>${l.map(([k, d, n]) => `<div><dt>${kbd(k)}</dt><dd>${d}${n ? `<sup>${n}</sup>` : ""}</dd></div>`).join("")}</dl></section>`).join("")}</div>
+        ${ns ? `<p class="d2-note">1) 자료가 하나뿐이라 게임의 조작 설정에서 한 번 확인하세요. 2) 어느 방향이 몇 번째 칸인지는 자료마다 달라, 화면 아래 허리띠에 표시된 방향을 따르세요.</p>` : ""}
+        <section><h2>${ns ? "스위치에서" : "PC에서"} 편하게 하는 법</h2>${pairs(ns ? D2.nsTips : D2.pcTips)}</section>
+        <section><h2>기술 버튼 추천 배치</h2><p>직업이 달라도 역할별 자리를 고정해 두면 손이 헷갈리지 않습니다.</p>${table(["역할", "예", "PC", "스위치"], D2.slots)}</section>
+        <section><h2>화면 읽는 법</h2>${pairs(D2.hud)}</section>`;
     },
 
     class(id) {
@@ -157,6 +183,7 @@
   $("#view").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.pick) { pick = b.dataset.pick; render(); $(`[data-pick="${pick}"]`)?.focus(); }
+    else if (b.dataset.pad) { pad = b.dataset.pad; save(PAD_KEY, pad); render(); $(`[data-pad="${pad}"]`)?.focus(); }
     else if (b.dataset.stage) {
       stage = b.dataset.stage;
       document.querySelectorAll("[data-stage]").forEach(x => x.setAttribute("aria-pressed", x.dataset.stage === stage));
