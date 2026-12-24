@@ -209,6 +209,43 @@
     },
 
 
+    // 🩺 장기려 박사 (2026-12-24) — 데이터 jang.js
+    jang() {
+      if (typeof JANG === "undefined") return `<p class="empty">장기려 박사 자료를 불러오지 못했습니다</p>`;
+      const J = JANG, P = J.profile;
+      return `
+      <section class="ph-hero bm-hero">
+        <p class="eyebrow">본받고 싶은 사람 · 일과 사랑</p>
+        <blockquote>${J.quote.text}</blockquote>
+        <cite>— ${esc(J.quote.cite)}</cite>
+      </section>
+
+      <h2 class="sec">🩺 ${esc(P.name)} <small>${esc(P.years)} · ${esc(P.line)}</small></h2>
+      <div class="panel"><ul class="howto">${P.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div>
+
+      <h2 class="sec">🌱 우리가 본받을 두 가지</h2>
+      <div class="bm-grid">${J.learn.map(l => `<div class="panel"><h3>${l.emoji} ${esc(l.title)}</h3><p>${esc(l.body)}</p>
+        <div class="schop-box"><b>나에게 묻기 · </b>${esc(l.q)}</div></div>`).join("")}</div>
+
+      <h2 class="sec">💼 일을 사랑한 의사 <small>펼치면 오늘 해 볼 연습</small></h2>
+      <div class="bm-grid">${J.work.map((t, i) => `
+        <details class="panel bm-card"${i === 0 ? " open" : ""}>
+          <summary><b>${t.emoji}</b> ${esc(t.title)}</summary>
+          <p>${esc(t.body)}</p>
+          <div class="schop-box"><b>오늘의 연습 · </b>${esc(t.try)}</div>
+        </details>`).join("")}</div>
+
+      <h2 class="sec">💞 아내를 기다린 45년</h2>
+      <ol class="tl">${J.love.map(m => `<li><span class="y">${esc(m.y)}</span><h4>${esc(m.t)}</h4><p>${esc(m.d)}</p></li>`).join("")}</ol>
+
+      <h2 class="sec">📚 함께 읽기</h2>
+      <div class="panel bm-book"><h3>『${esc(J.book.title)}』</h3>
+        <p class="bm-meta">${esc(J.book.by)}</p><p>${esc(J.book.one)}</p>
+        <div class="row-btns" style="margin-bottom:0"><a class="btn sm" href="${esc(J.book.url)}" target="_blank" rel="noopener">책 정보 보기 ↗</a></div>
+      </div>
+      <p class="lead" style="font-size:.82rem;margin-top:14px">아래 자료를 요약해 새로 쓴 글입니다. 월남 시기는 자료마다 1950년 말과 1951년 1·4후퇴로 다릅니다.<br>출처: ${J.sources.map(([n, u]) => `<a style="color:var(--accent)" href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(" · ")}</p>`;
+    },
+
     notes() {
       const items = PATH.filter(p => (notes[p.id] || "").trim());
       return `
