@@ -246,6 +246,34 @@
       <p class="lead" style="font-size:.82rem;margin-top:14px">아래 자료를 요약해 새로 쓴 글입니다. 월남 시기는 자료마다 1950년 말과 1951년 1·4후퇴로 다릅니다.<br>출처: ${J.sources.map(([n, u]) => `<a style="color:var(--accent)" href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(" · ")}</p>`;
     },
 
+    // 🚑 임경수 소장 (2026-12-25) — 데이터 im.js
+    im() {
+      if (typeof IMKS === "undefined") return `<p class="empty">임경수 소장 자료를 불러오지 못했습니다</p>`;
+      const J = IMKS, P = J.profile;
+      return `
+      <section class="ph-hero bm-hero">
+        <p class="eyebrow">본받고 싶은 사람 · 일과 쓰임</p>
+        <blockquote>높은 자리가 아니라<br><em>필요한 자리로</em></blockquote>
+        <cite>— ${esc(P.name)}의 선택을 요약</cite>
+      </section>
+
+      <h2 class="sec">🚑 ${esc(P.name)} <small>${esc(P.line)}</small></h2>
+      <div class="panel"><ul class="howto">${P.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div>
+
+      <h2 class="sec">🌱 우리가 본받을 두 가지</h2>
+      <div class="bm-grid">${J.learn.map(l => `<div class="panel"><h3>${l.emoji} ${esc(l.title)}</h3><p>${esc(l.body)}</p>
+        <div class="schop-box"><b>나에게 묻기 · </b>${esc(l.q)}</div></div>`).join("")}</div>
+
+      <h2 class="sec">💼 일하는 마음 <small>펼치면 오늘 해 볼 연습</small></h2>
+      <div class="bm-grid">${J.work.map((t, i) => `
+        <details class="panel bm-card"${i === 0 ? " open" : ""}>
+          <summary><b>${t.emoji}</b> ${esc(t.title)}</summary>
+          <p>${esc(t.body)}</p>
+          <div class="schop-box"><b>오늘의 연습 · </b>${esc(t.try)}</div>
+        </details>`).join("")}</div>
+      <p class="lead" style="font-size:.82rem;margin-top:14px">방송·신문 기사를 요약해 새로 쓴 글이며 본인의 말을 그대로 옮긴 것이 아닙니다.<br>출처: ${J.sources.map(([n, u]) => `<a style="color:var(--accent)" href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(" · ")}</p>`;
+    },
+
     notes() {
       const items = PATH.filter(p => (notes[p.id] || "").trim());
       return `
