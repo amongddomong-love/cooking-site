@@ -13,6 +13,7 @@
     { key: "admission", icon: "🎓", name: "입시",   path: "admission/",  group: "배우기" },
     { key: "startup",   icon: "🏪", name: "창업",   path: "startup/",    group: "일·돈" },
     { key: "money",     icon: "🧮", name: "금융",   path: "money/",      group: "일·돈" },
+    { key: "webtoon",   icon: "📱", name: "웹툰",   path: "webtoon/",    group: "몸·취미" },
     { key: "golf",      icon: "⛳", name: "골프",   path: "golf/",       group: "몸·취미" },
     { key: "body",      icon: "🧘", name: "몸풀기", path: "body/",       group: "몸·취미" },
     { key: "diablo2",   icon: "⚔️", name: "디아블로2", path: "diablo2/", group: "몸·취미" },

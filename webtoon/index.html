@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="세로로 내려 읽는 창작 웹툰 연재">
+<title>웹툰</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2316a34a'/><path d='M7 9l4 14 5-11 5 11 4-14' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<!--
+  차트업 ETC/WEBTOON/index.html 과 같은 화면(2026-12-27). 여기는 서버가 없어서 차트업(Netlify)을 거치지 않고 구글을 바로 읽는다.
+  그림 = 구글 드라이브 chartup_webtoon(링크 공개) · 목록 = 같은 폴더의 구글시트(source.js 의 번호). 새 회차는 커밋 없이 보인다.
+  시트를 채우는 쪽 = local_ai/wt_mirror.py. data/backup.json 은 시트를 못 읽을 때만 쓰는 사본. 관심·이어보기는 이 브라우저에만 남는다.
+-->
+<link rel="stylesheet" href="../style.css?v=20261207">
+<style>
+:root{ --bg:#fff; --soft:#f5f6f7; --ink:#1b1d1f; --sub:#5f666d; --dim:#70767c; --line:#e7e9eb; --key:#15803d; --key-soft:#e8f7ee; --btn:#15803d; color-scheme:light }
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){ --bg:#151719; --soft:#202326; --ink:#f0f2f3; --sub:#b4babf; --dim:#979da3; --line:#2d3135; --key:#4ade80; --key-soft:#17301f; color-scheme:dark } }
+:root[data-theme="dark"]{ --bg:#151719; --soft:#202326; --ink:#f0f2f3; --sub:#b4babf; --dim:#979da3; --line:#2d3135; --key:#4ade80; --key-soft:#17301f; color-scheme:dark }
+:root{ --accent:var(--key); --accent-soft:var(--key-soft) }
+.site-header .ghost{text-decoration:none;font-size:14px;white-space:nowrap} body.view .site-header{display:none}
+@media(max-width:560px){ .site-header .long{display:none} }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Pretendard Variable','Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;letter-spacing:-.015em;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none} button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3{word-break:keep-all} img{display:block}
+:focus-visible{outline:2px solid var(--key);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+.days{position:sticky;top:60px;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.days .wrap{display:flex;overflow-x:auto;scrollbar-width:none}
+.days button{flex:1 0 auto;min-width:44px;height:46px;padding:0 10px;font-size:15px;font-weight:600;color:var(--sub);border-bottom:3px solid transparent}
+.days button[aria-pressed=true]{color:var(--key);border-color:var(--key);font-weight:800}
+main.wrap{padding-top:24px;padding-bottom:70px;min-height:70vh}
+h2.sec{font-size:18px;font-weight:800;margin:0 0 14px} section+section{margin-top:38px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 14px}
+.toon .pic{position:relative;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:var(--soft)}
+.toon img{width:100%;height:100%;object-fit:cover;transition:transform .3s} a.toon:hover img{transform:scale(1.03)}
+.toon h3{font-size:15px;font-weight:700;line-height:1.35;margin-top:9px} a.toon:hover h3{text-decoration:underline}
+.toon p{font-size:13px;color:var(--dim);margin-top:2px}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;border-radius:4px;padding:1px 6px;background:var(--btn);color:#fff}
+.pic .badge{position:absolute;left:8px;top:8px} .badge.gray{background:#4b5258}
+.none{width:100%;height:100%;display:grid;place-items:center;text-align:center;padding:14px;font-weight:700;color:var(--sub);font-size:15px;word-break:keep-all}
+.cont{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px}
+.cont a{flex:0 0 260px;display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:10px;padding:10px}
+.cont img{width:84px;height:50px;object-fit:cover;border-radius:6px} .cont b{display:block;font-size:14px} .cont span{font-size:12.5px;color:var(--sub)}
+.empty{padding:60px 0;text-align:center;color:var(--dim);font-size:14.5px}
+/* 작품 */
+.info{display:flex;gap:26px;align-items:flex-start} .info .cv{width:200px;flex:none;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:var(--soft)} .info .cv img{width:100%;height:100%;object-fit:cover}
+.info h1{font-size:27px;font-weight:850;line-height:1.25;letter-spacing:-.04em} .info .m{color:var(--sub);font-size:14px;margin-top:6px} .info .b{margin-top:14px;font-size:15px;max-width:60ch;word-break:keep-all}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);font-size:14.5px;font-weight:700;background:var(--bg)}
+.btn.key{background:var(--btn);border-color:var(--btn);color:#fff} .btn[aria-pressed=true]{background:var(--key-soft);border-color:var(--key);color:var(--key)}
+.lh{display:flex;align-items:center;margin-top:36px;padding-bottom:10px;border-bottom:1px solid var(--line);font-size:14.5px} .lh b{font-weight:800} .lh button{margin-left:auto;color:var(--sub);padding:8px 0 8px 12px}
+.eps{list-style:none} .eps a{display:flex;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)} .eps a:hover{background:var(--soft)}
+.eps img{width:126px;aspect-ratio:404/240;object-fit:cover;border-radius:6px;flex:none;background:var(--soft)} .eps h3{font-size:15.5px;font-weight:600;line-height:1.4} .eps span.d{font-size:13px;color:var(--dim)}
+.eps .read h3{color:var(--dim);font-weight:500} .eps .read img{opacity:.55}
+.foot{word-break:keep-all;border-top:1px solid var(--line);padding:20px 0 34px;font-size:12.5px;color:var(--dim)}
+/* 보기 — 컷 그림에 흰 여백이 들어 있어 늘 흰 바탕 */
+body.view{background:#fff;color:#1b1d1f;--bg:#fff;--soft:#f5f6f7;--ink:#1b1d1f;--sub:#5f666d;--dim:#70767c;--line:#e7e9eb;--key:#15803d;--key-soft:#e8f7ee;color-scheme:light}
+.bar{position:fixed;left:0;right:0;z-index:10;background:#fffffff5;transition:transform .25s;display:flex;align-items:center}
+.bar.t{top:0;height:54px;border-bottom:1px solid var(--line);padding:0 8px} .bar.b{bottom:0;border-top:1px solid var(--line);justify-content:center;gap:6px;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+.off .bar.t{transform:translateY(-100%)} .off .bar.b{transform:translateY(100%)}
+.bar .ic{width:44px;height:44px;display:grid;place-items:center;font-size:24px;flex:none} .bar .tt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;font-weight:700} .bar .tt span{font-weight:500;color:var(--sub);margin-left:6px}
+.bar.b a,.bar.b button,.bar.b i{min-width:92px;height:44px;display:grid;place-items:center;font-size:14.5px;font-weight:700;font-style:normal;border-radius:8px} .bar.b i{color:#a3a9ae} .bar.b a:hover{background:var(--soft)}
+.pg{position:fixed;left:0;top:0;height:3px;background:#16a34a;z-index:11;width:0}
+.strip{max-width:690px;margin:0 auto;padding-top:54px;cursor:pointer} .strip img{width:100%;height:auto;margin-bottom:7.8%;background:#f5f6f7} .strip.flush img{margin:0}
+.end{max-width:690px;margin:0 auto;padding:34px 16px 110px;text-align:center} .end h2{font-size:19px;font-weight:800} .end .d{margin-top:4px;font-size:13px;color:var(--dim)} .end .acts{justify-content:center}
+.recap{max-width:690px;margin:0 auto;padding:76px 20px 26px;word-break:keep-all} .recap b{display:block;font-size:13px;color:var(--key)} .recap p{margin-top:4px;font-size:15px;color:var(--sub)} .recap+.strip{padding-top:0}
+.tease{margin:20px auto 0;max-width:46ch;font-size:15px;color:var(--sub);word-break:keep-all}
+.next{display:flex;gap:14px;align-items:center;text-align:left;margin-top:26px;border:1px solid var(--line);border-radius:10px;padding:12px} .next img{width:126px;border-radius:6px} .next small{color:var(--key);font-weight:800;font-size:13px} .next b{display:block;font-size:15.5px}
+@media(max-width:760px){ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 9px} .toon h3{font-size:14px} .info{gap:16px} .info .cv{width:112px} .info h1{font-size:21px} .info .b{font-size:14px} .eps img{width:104px} .eps a{gap:12px} .days button{min-width:38px;padding:0 6px} }
+@media(prefers-reduced-motion:reduce){ *{transition:none!important} }
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap header-row"><a class="brand" href="#/">📱 <span>웹툰</span></a><nav class="site-switch" aria-label="사이트 섹션"></nav><div class="header-actions"><a class="ghost" href="progress.html"><span class="long">진행 </span>현황</a><button id="themeBtn" class="ghost icon" aria-label="다크 모드 전환">🌙</button></div></div></header>
+<div id="app"><p class="empty">불러오는 중…</p></div>
+<script src="../nav.js?v=20261227"></script>
+<script src="source.js?v=20261227"></script>
+<script src="drive.js?v=20261227"></script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), app=$('#app'), DAYS=[...'월화수목금토일'], KEY='webtoon.v1';
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+let DB=null, off=null, turn=0, me={fav:[],read:{},last:{},asc:false};
+try{ me=Object.assign(me,JSON.parse(localStorage.getItem(KEY)||'{}')); }catch(_){}
+const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(me)); }catch(_){} };
+const date=s=>`${s.replaceAll('-','.')} (${'일월화수목금토'[new Date(s+'T00:00:00Z').getUTCDay()]})`;   // 처음 올린 날(다시 올려도 그대로)
+const fresh=w=>{ const e=w.episodes.at(-1); return !!e && Date.now()-new Date(e.date+'T00:00:00+09:00')<3*864e5; };   // 올린 지 3일 안
+const TODAY=DAYS[(new Date(Date.now()+9*36e5).getUTCDay()+6)%7];   // 한국 시각 오늘 요일 — 처음 열면 이 탭
+let day=TODAY;
+
+const shell=(body,cls='')=>{ const was=document.body.className; document.body.className=cls; app.innerHTML=body; if(was!==cls) dispatchEvent(new Event('resize')); };   // 보기에서 나오면 상단 메뉴 폭을 다시 맞춘다
+const top_='';
+const foot=`<footer class="foot"><div class="wrap">그림은 AI 로 만들었습니다. 관심 작품과 이어보기는 이 기기에만 저장됩니다.</div></footer>`;
+const meta=w=>[w.author,w.genre].filter(Boolean).map(esc).join(' · ');
+
+function card(w){
+  const n=w.episodes.length, soon=!n;
+  const cv=w.cover?`<img src="${esc(pic(w.cover,480))}" alt="" loading="lazy">`:`<div class="none">${esc(w.title)}</div>`;
+  const bd=soon?'<span class="badge gray">준비 중</span>':w.status==='end'?'<span class="badge gray">완결</span>':fresh(w)?'<span class="badge">UP</span>':'';
+  return `<a class="toon" href="#/${esc(w.id)}"><div class="pic">${cv}${bd}</div><h3>${esc(w.title)}</h3><p>${meta(w)||(soon?'공개 예정':n+'화')}</p>${soon?'':`<p>${n}화 · ${date(w.episodes.at(-1).date).slice(5,10)} 업로드</p>`}</a>`;
+}
+function home(){
+  document.title='웹툰';
+  const show=DB.works.filter(w=>day==='all'?true:day==='end'?w.status==='end':day==='fav'?me.fav.includes(w.id):w.status!=='end'&&w.day.includes(day));
+  const on=show.filter(w=>w.episodes.length), soon=show.filter(w=>!w.episodes.length);
+  const cont=Object.entries(me.last).map(([id,l])=>{ const w=DB.works.find(x=>x.id===id), e=w&&w.episodes.find(x=>x.no===l.no); return e&&{w,e,l}; }).filter(Boolean).sort((a,b)=>b.l.at-a.l.at).slice(0,6);
+  const tab=(k,t)=>`<button data-day="${k}" aria-pressed="${day===k}">${t}</button>`;
+  shell(`${top_}<nav class="days" aria-label="요일"><div class="wrap">${tab('all','전체')}${DAYS.map(d=>tab(d,d)).join('')}${tab('end','완결')}${tab('fav','관심')}</div></nav>
+  <main class="wrap">
+    ${cont.length&&(day==='all'||day===TODAY)?`<section><h2 class="sec">이어보기</h2><div class="cont">${cont.map(({w,e})=>`<a href="#/${esc(w.id)}/${e.no}"><img src="${esc(pic(e.thumb,404))}" alt=""><div><b>${esc(w.title)}</b><span>${e.no}화</span></div></a>`).join('')}</div></section>`:''}
+    ${on.length?`<section><h2 class="sec">${day==='all'?'전체 웹툰':day==='end'?'완결 웹툰':day==='fav'?'관심 웹툰':day+'요 웹툰'}</h2><div class="grid">${on.map(card).join('')}</div></section>`:''}
+    ${soon.length?`<section><h2 class="sec">공개 예정</h2><div class="grid">${soon.map(card).join('')}</div></section>`:''}
+    ${show.length?'':`<p class="empty">${day==='fav'?'관심 등록한 작품이 없습니다. 작품 화면에서 관심을 눌러 보세요.':'아직 작품이 없습니다.'}</p>`}
+  </main>${foot}`);
+}
+function work(w){
+  document.title=`${w.title} — 웹툰`;
+  const eps=[...w.episodes], l=me.last[w.id], cur=l&&eps.find(e=>e.no===l.no), rd=me.read[w.id]||[], fav=me.fav.includes(w.id);
+  if(!me.asc) eps.reverse();
+  const when=w.status==='end'?'완결':w.day?[...w.day].join('·')+'요 연재':'';
+  shell(`${top_}<main class="wrap"><div class="info"><div class="cv">${w.cover?`<img src="${esc(pic(w.cover,480))}" alt="">`:`<div class="none">${esc(w.title)}</div>`}</div>
+    <div><h1>${esc(w.title)}</h1><p class="m">${[meta(w),esc(when)].filter(Boolean).join(' · ')}</p><p class="b">${esc(w.blurb)}</p></div></div>
+    <div class="acts">${cur?`<a class="btn key" href="#/${esc(w.id)}/${cur.no}">${cur.no}화 이어보기</a>`:w.episodes[0]?`<a class="btn key" href="#/${esc(w.id)}/${w.episodes[0].no}">첫 화 보기</a>`:''}
+      <button class="btn" data-fav="${esc(w.id)}" aria-pressed="${fav}">${fav?'관심 등록됨':'관심 등록'}</button></div>
+    ${eps.length?`<div class="lh"><b>총 ${eps.length}화</b><button data-sort>${me.asc?'첫 화부터':'최신 화부터'}</button></div>
+    <ol class="eps">${eps.map(e=>`<li><a class="${rd.includes(e.no)?'read':''}" href="#/${esc(w.id)}/${e.no}"><img src="${esc(pic(e.thumb,404))}" alt="" loading="lazy"><div><h3>${e.no}화 ${esc(e.title)}</h3><span class="d">${e.when?`${esc(e.when)} 이야기<br>`:''}${date(e.date)} 업로드</span></div></a></li>`).join('')}</ol>`:`<p class="empty">첫 화를 준비하고 있습니다.</p>`}
+  </main>${foot}`);
+}
+const cutsOf=async(w,e)=>{ if(!e.cuts) e.cuts=await WT.cuts(w.id,e.no); return e.cuts; };
+async function view(w,e){
+  const my=turn;
+  if(!e.cuts){
+    shell(`${top_}<p class="empty">${e.no}화를 불러오는 중…</p>`);
+    try{ await cutsOf(w,e); }catch(_){ if(my===turn) shell(`${top_}<div class="empty"><p>이 화를 불러오지 못했습니다.</p><div class="acts" style="justify-content:center"><button class="btn" data-again>다시 시도</button><a class="btn" href="#/${esc(w.id)}">회차 목록</a></div></div>`); return; }
+    if(my!==turn) return;
+  }
+  document.title=`${w.title} ${e.no}화 — 웹툰`;
+  const i=w.episodes.indexOf(e), p=w.episodes[i-1], n=w.episodes[i+1], u=x=>`#/${esc(w.id)}/${x.no}`, fav=me.fav.includes(w.id);
+  const saved=me.last[w.id], from=saved&&saved.no===e.no&&saved.r<.97?saved.r:0;
+  shell(`<div class="pg"></div><header class="bar t"><a class="ic" href="#/${esc(w.id)}" aria-label="회차 목록으로">‹</a><div class="tt">${esc(w.title)}<span>${e.no}화 ${esc(e.title)}</span></div></header>
+  <main>${e.recap?`<div class="recap"><b>지난 이야기</b><p>${esc(e.recap)}</p></div>`:''}<div class="strip${e.flush?' flush':''}">${e.cuts.map((c,k)=>`<img src="${esc(pic(c.f,900))}" width="${c.w}" height="${c.h}" alt="${esc(c.alt||`${k+1}번째 컷`)}" ${k>2?'loading="lazy"':''} decoding="async">`).join('')}</div>
+  <div class="end"><h2>${e.no}화를 다 읽었습니다</h2><p class="d">${date(e.date)} 업로드</p>${e.teaser&&!n?`<p class="tease">다음 화 예고 — ${esc(e.teaser)}</p>`:''}<div class="acts"><button class="btn" data-fav="${esc(w.id)}" aria-pressed="${fav}">${fav?'관심 등록됨':'관심 등록'}</button><button class="btn" data-top>처음부터</button></div>
+    ${n?`<a class="next" href="${u(n)}"><img src="${esc(pic(n.thumb,404))}" alt=""><div><small>다음 화</small><b>${n.no}화 ${esc(n.title)}</b></div></a>`:`<p class="empty" style="padding:26px 0 0">${w.status==='end'?'마지막 화입니다.':'다음 화를 준비하고 있습니다.'}</p>`}</div></main>
+  <nav class="bar b" aria-label="회차 이동">${p?`<a href="${u(p)}">이전 화</a>`:'<i>이전 화</i>'}<a href="#/${esc(w.id)}">목록</a>${n?`<a href="${u(n)}">다음 화</a>`:'<i>다음 화</i>'}</nav>`,'view');
+  // 그림 높이는 width·height 로 미리 잡혀 있어, 그림이 늦게 떠도 읽던 자리가 맞는다
+  const strip=$('.strip'), len=()=>Math.max(1,strip.offsetTop+strip.offsetHeight-innerHeight);
+  scrollTo(0,from*len());
+  let y=scrollY, tick=0;
+  const on=()=>{ if(tick) return; tick=requestAnimationFrame(()=>{ tick=0; const d=scrollY-y, r=Math.min(1,scrollY/len());
+      $('.pg').style.width=r*100+'%';
+      if(scrollY<60||r>=1) document.body.classList.remove('off'); else if(Math.abs(d)>6) document.body.classList.toggle('off',d>0);
+      y=scrollY; keep(r); }); };
+  const keep=r=>{ me.last[w.id]={no:e.no,r,at:Date.now()}; if(r>=.97){ const a=me.read[w.id]||=[]; if(!a.includes(e.no)) a.push(e.no); } clearTimeout(keep.t); keep.t=setTimeout(save,250); };
+  const key=ev=>{ if(ev.altKey||ev.ctrlKey||ev.metaKey) return; if(ev.key==='ArrowLeft'&&p) location.hash=u(p); if(ev.key==='ArrowRight'&&n) location.hash=u(n); };
+  strip.onclick=()=>document.body.classList.toggle('off');
+  addEventListener('scroll',on,{passive:true}); addEventListener('keydown',key); keep(from);
+  off=()=>{ removeEventListener('scroll',on); removeEventListener('keydown',key); cancelAnimationFrame(tick); clearTimeout(keep.t); save(); };
+}
+function route(){
+  turn++;
+  if(off){ off(); off=null; }
+  const [,id,no]=location.hash.split('/'), w=DB.works.find(x=>x.id===id), e=w&&w.episodes.find(x=>x.no===+no);
+  if(e) return view(w,e);
+  if(w) work(w); else home();
+  scrollTo(0,0);
+}
+app.addEventListener('click',ev=>{
+  const b=ev.target.closest('button'); if(!b) return;
+  if(b.dataset.day){ day=b.dataset.day; return home(); }
+  if('sort' in b.dataset){ me.asc=!me.asc; save(); return route(); }
+  if('top' in b.dataset) return scrollTo(0,0);
+  if('again' in b.dataset) return route();
+  if(b.dataset.fav){ const id=b.dataset.fav, on=!me.fav.includes(id); me.fav=on?[...me.fav,id]:me.fav.filter(x=>x!==id); save(); b.setAttribute('aria-pressed',on); b.textContent=on?'관심 등록됨':'관심 등록'; }
+});
+addEventListener('hashchange',route);
+addEventListener('pagehide',()=>{ if(off) save(); });
+history.scrollRestoration='manual';
+{ // 다크 모드 — 사이트 공통 값(cooking.theme)
+  const r=document.documentElement, b=$('#themeBtn'); let t=null; try{ t=localStorage.getItem('cooking.theme'); }catch(_){}
+  if(t) r.dataset.theme=t;
+  const dark=()=>r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches, ic=()=>b.textContent=dark()?'☀️':'🌙';
+  ic(); b.onclick=()=>{ r.dataset.theme=dark()?'light':'dark'; try{ localStorage.setItem('cooking.theme',r.dataset.theme); }catch(_){} ic(); };
+}
+WT.list().then(d=>{ DB=d; route(); })
+  .catch(()=>shell(`<p class="empty">웹툰 목록을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</p>`));
+</script>
+</body>
+</html>

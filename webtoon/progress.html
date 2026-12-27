@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>웹툰 진행 현황</title>
+<!-- 원본 = local_ai/webtoon_status.html · 이 파일은 요리 사이트용 사본(2026-12-27). 구글시트(source.js 의 progress)를 읽는다. -->
+<style>
+:root {
+  --bg: #fbf7f2; --surface: #fff; --text: #2b2420; --muted: #6f635b; --line: #eadfd4; --accent: #c94f1e; --on-accent: #fff;
+  --track: #f1e4d9; --soft: #fdeee4; --bad: #b3261e; color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1b1714; --surface: #26201c; --text: #f2ebe5; --muted: #b8aca2; --line: #3d342e; --accent: #ff8a55; --on-accent: #1b1714;
+    --track: #3d322b; --soft: #3a271c; --bad: #ffb4ab; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1b1714; --surface: #26201c; --text: #f2ebe5; --muted: #b8aca2; --line: #3d342e; --accent: #ff8a55; --on-accent: #1b1714;
+  --track: #3d322b; --soft: #3a271c; --bad: #ffb4ab; color-scheme: dark;
+}
+/* 연재 화면과 같은 초록 */
+:root.site { --bg: #fff; --text: #1b1d1f; --muted: #5f666d; --line: #e2e5e7; --accent: #15803d; --track: #e6eae7; --soft: #e8f7ee; }
+@media (prefers-color-scheme: dark) { :root.site:not([data-theme="light"]) { --bg: #151719; --surface: #202326; --text: #f0f2f3; --muted: #b4babf; --line: #34393d; --accent: #4ade80; --on-accent: #10291a; --track: #30363a; --soft: #17301f; } }
+:root.site[data-theme="dark"] { --bg: #151719; --surface: #202326; --text: #f0f2f3; --muted: #b4babf; --line: #34393d; --accent: #4ade80; --on-accent: #10291a; --track: #30363a; --soft: #17301f; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.6 "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+button, select, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.page { max-width: 1240px; margin: 0 auto; padding: 24px 20px 64px; }
+.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-bottom: 16px; }
+h1 { font-size: 24px; line-height: 1.3; margin: 0; }
+h2 { font-size: 17px; margin: 0 0 12px; }
+.muted { color: var(--muted); font-size: 14px; }
+.top a { color: var(--accent); }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.kpi { padding: 16px 20px; min-width: 0; }
+.kpi + .kpi { border-left: 1px solid var(--line); }
+.kpi .n { font-size: 26px; font-weight: 700; line-height: 1.3; }
+.kpi .meter { margin: 6px 0; }
+.kpi .n small { font-size: 15px; font-weight: 400; color: var(--muted); }
+.meter { height: 8px; border-radius: 4px; background: var(--track); overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+.now { margin: 16px 0 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px; }
+.now p { margin: 0; }
+.now b { display: block; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 32px; align-items: start; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: 13px; font-weight: 600; color: var(--muted); padding: 0 12px 8px 0; border-bottom: 1px solid var(--line); }
+td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
+td.w { width: 27%; }
+td.m { width: 13%; font-variant-numeric: tabular-nums; }
+td.m .meter { margin-top: 4px; }
+tr.sel td { background: var(--soft); }
+tr.sel td:first-child { box-shadow: -8px 0 0 var(--soft); }
+.w button { background: none; border: 0; padding: 0; font-weight: 700; text-align: left; }
+.w button:hover { color: var(--accent); }
+.eps { display: flex; flex-wrap: wrap; gap: 6px; }
+.ep { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 3px 9px; font-size: 13px; line-height: 1.45; text-align: left; min-height: 44px; }
+.ep b { display: block; }
+.ep:hover { border-color: var(--accent); }
+.ep.ok { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.ep.draft { background: var(--soft); border-color: var(--accent); }
+.ep.run { border: 2px solid var(--accent); padding: 2px 8px; }
+.ep.wait { border-style: dashed; color: var(--muted); }
+.ep.fail { border-color: var(--bad); color: var(--bad); }
+.ep.on { outline: 2px solid var(--text); outline-offset: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+.legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; border: 1px solid var(--line); vertical-align: -2px; margin-right: 5px; }
+.legend .ok { background: var(--accent); border-color: var(--accent); } .legend .draft { background: var(--soft); border-color: var(--accent); }
+.legend .run { border: 2px solid var(--accent); } .legend .wait { border-style: dashed; border-color: var(--muted); }
+.ask { position: sticky; top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; max-height: calc(100vh - 32px); overflow: auto; }
+.ask label { display: block; font-size: 13px; color: var(--muted); margin-top: 12px; }
+.ask select, .ask input, .ask textarea { width: 100%; margin-top: 4px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); font-size: 16px; }
+.ask textarea { resize: vertical; display: block; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+#out { background: var(--soft); border-color: var(--accent); min-height: 116px; }
+.copy { width: 100%; margin-top: 12px; min-height: 46px; border: 0; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.copy:disabled { background: var(--track); color: var(--muted); cursor: default; }
+.note { margin: 8px 0 0; min-height: 22px; }
+.quick { list-style: none; margin: 0; padding: 0; }
+.quick li { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--line); }
+.quick li:first-child { border-top: 0; padding-top: 0; }
+.quick button, .go { flex: none; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.quick button:hover { border-color: var(--accent); color: var(--accent); }
+.block { margin-top: 32px; }
+.go { display: none; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+.tabs button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 14px; min-height: 46px; color: var(--muted); font-weight: 600; margin-bottom: -1px; }
+.tabs button[aria-selected="true"] { color: var(--text); border-color: var(--accent); }
+.team + .team { margin-top: 40px; }
+.team h2 { margin-bottom: 2px; font-size: 19px; }
+.turn { margin: 0 0 14px; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.st { display: block; width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-height: 44px; }
+.st:hover { border-color: var(--accent); }
+.st b, .st span { display: block; }
+.st small { display: block; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.st .s { font-size: 14px; }
+.st.ok { background: var(--soft); border-color: var(--accent); }
+.st.review { border: 2px solid var(--accent); padding: 9px 11px; } .st.review .s { color: var(--accent); font-weight: 700; }
+.st.run .s { font-weight: 700; } .st.todo { border-style: dashed; color: var(--muted); }
+.st.error { border-color: var(--bad); } .st.error .s { color: var(--bad); }
+.st.on { outline: 2px solid var(--text); outline-offset: 2px; }
+.ept { display: grid; grid-template-columns: 52px 1fr 1fr 1fr; gap: 10px; align-items: stretch; margin-top: 10px; }
+.ept > b { align-self: center; }
+.roles { margin: 0; padding: 0; list-style: none; }
+.roles li { padding: 8px 0; border-top: 1px solid var(--line); }
+[hidden] { display: none !important; }
+@media (max-width: 1020px) {
+  .cols { grid-template-columns: minmax(0, 1fr); }
+  .ask { position: static; max-height: none; }
+  .go { display: block; position: fixed; right: 16px; bottom: 16px; min-height: 48px; padding: 0 20px; background: var(--text); color: var(--bg); border: 0; border-radius: 24px; font-weight: 700; z-index: 5; }
+}
+@media (max-width: 680px) {
+  .page { padding: 20px 16px 88px; }
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .kpi { padding: 12px 14px; }
+  .kpi:nth-child(3) { border-left: 0; }
+  .kpi:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .kpi .n { font-size: 22px; }
+  .now { grid-template-columns: 1fr; gap: 12px; }
+  .steps { grid-template-columns: 1fr; }
+  .ept { grid-template-columns: 1fr; gap: 8px; margin-top: 18px; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  table, tbody { display: block; }
+  tr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  td, td.w, td.m { display: block; width: auto; padding: 0; border: 0; }
+  td.w, td.e { grid-column: 1 / -1; }
+  td.m::before { content: attr(data-l) " "; color: var(--muted); font-size: 13px; }
+  tr.sel { background: var(--soft); box-shadow: 0 0 0 8px var(--soft); }
+  tr.sel td:first-child { box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top"><h1>웹툰 진행 현황</h1><span class="muted" id="at" role="status">불러오는 중</span><a id="back" href="./index.html" hidden>웹툰 연재 보기</a></header>
+  <div class="tabs" role="tablist" aria-label="보기"><button role="tab" id="tab-all" aria-controls="v-all" aria-selected="true">전체 작품</button><button role="tab" id="tab-team" aria-controls="v-team" aria-selected="false" tabindex="-1">팀 작업</button></div>
+  <div id="v-all" role="tabpanel" aria-labelledby="tab-all">
+  <section class="kpis" id="kpis" aria-label="전체 진행"></section>
+  <section class="now" id="now" aria-label="지금 하는 일"></section>
+  <div class="cols">
+    <div>
+      <section aria-labelledby="h-works">
+        <h2 id="h-works">작품별 진행</h2>
+        <table><thead><tr><th>작품</th><th>글(각색, 콘티, 대사)</th><th>인물 그림</th><th>배경 그림</th><th>본문 컷</th></tr></thead><tbody id="rows"></tbody></table>
+        <p class="legend"><span><i class="ok"></i>검토 끝</span><span><i class="draft"></i>초안 완성, 감독 검토 남음</span><span><i class="run"></i>쓰는 중</span><span><i class="wait"></i>아직 안 씀</span></p>
+        <p class="legend" style="margin-top:4px">글과 그림은 제미나이가 만들고, 클로드는 감독으로 검토해요. 검토를 받기 전에는 본문을 그리거나 연재하지 않아요.</p>
+      </section>
+      <section class="block" aria-labelledby="h-quick"><h2 id="h-quick">지금 바로 쓸 수 있는 요청</h2><ul class="quick" id="quick"></ul></section>
+    </div>
+    <section class="ask" id="ask" aria-labelledby="h-ask">
+      <h2 id="h-ask">요청 문구 만들기</h2>
+      <p class="muted" style="margin:0">작품 표에서 화를 누르면 여기에 채워져요.</p>
+      <label>할 일<select id="f-act"></select></label>
+      <label>작품<select id="f-work"></select></label>
+      <div class="two"><label id="l-no">화<select id="f-no"></select></label><label id="l-cut">컷 번호<input id="f-cut" inputmode="numeric" autocomplete="off"></label></div>
+      <label id="l-text"><span id="t-text"></span><textarea id="f-text" rows="3"></textarea></label>
+      <label>보낼 문구 (고쳐 써도 돼요)<textarea id="out" rows="5"></textarea></label>
+      <button class="copy" id="copy">문구 복사하기</button>
+      <p class="note muted" id="note" role="status"></p>
+    </section>
+  </div>
+  <button class="go" id="go">요청 만들기</button>
+  </div>
+  <div id="v-team" role="tabpanel" aria-labelledby="tab-team" hidden>
+  <div class="cols">
+    <div>
+      <div id="teams"></div>
+      <section class="block" aria-labelledby="h-roles"><h2 id="h-roles">역할과 순서</h2><ol class="roles" id="roles"></ol></section>
+    </div>
+    <section class="ask" id="task" aria-labelledby="h-task">
+      <h2 id="h-task">팀에 시킬 말 만들기</h2>
+      <p class="muted" style="margin:0">왼쪽에서 단계를 누르면 여기에 채워져요.</p>
+      <label>할 일<select id="t-act"></select></label>
+      <label id="tl-work">작품<select id="t-work"></select></label>
+      <label id="tl-step">단계<select id="t-step"></select></label>
+      <label id="tl-text"><span id="t-label"></span><textarea id="t-in" rows="3"></textarea></label>
+      <label>보낼 문구 (고쳐 써도 돼요)<textarea id="t-out" rows="4"></textarea></label>
+      <button class="copy" id="t-copy">문구 복사하기</button>
+      <p class="note muted" id="t-note" role="status"></p>
+    </section>
+  </div>
+  </div>
+</main>
+<script src="source.js?v=20261227"></script>
+<script src="drive.js?v=20261227"></script>
+<script id="snap" type="application/json">null</script>
+<script>
+const $ = s => document.querySelector(s), esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const SNAP = JSON.parse($("#snap").textContent), sum = a => a.reduce((x, y) => x + y, 0);
+const SITE = true;      // 요리 사이트: 구글시트에 올라온 현황
+let D = null, S = { act: "read", work: "", no: 0 }, edited = false;
+if (SITE) { document.documentElement.classList.add("site"); $("#back").hidden = false; }
+try { const t = localStorage.getItem("cooking.theme"); if (t) document.documentElement.dataset.theme = t; } catch { /* 저장소를 못 쓰면 기기 설정대로 */ }
+
+const when = s => { const d = new Date(s); return `${d.getMonth() + 1}월 ${d.getDate()}일 ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
+const left = s => { const m = Math.round((new Date(s) - Date.now()) / 6e4); return m <= 0 ? "" : m >= 1440 ? `${Math.floor(m / 1440)}일 ${Math.floor(m % 1440 / 60)}시간 뒤` : m >= 60 ? `${Math.floor(m / 60)}시간 ${m % 60}분 뒤` : `${m}분 뒤`; };
+const meter = (a, b) => `<div class="meter"><i style="width:${b ? Math.round(a / b * 100) : 0}%"></i></div>`;
+const jong = s => { const c = String(s).trim().charCodeAt(String(s).trim().length - 1) - 0xAC00; return c >= 0 && c < 11172 && c % 28 > 0; };
+const eul = t => `「${t}」${jong(t) ? "을" : "를"}`, eun = t => `「${t}」${jong(t) ? "은" : "는"}`;
+
+/* 회차 하나의 글 상태 */
+function state(w, e) {
+  const p = D.next.prep;
+  if (p && p.work === w.work && p.no === e.no) return ["run", "쓰는 중"];
+  if (e.cuts) return e.reviewed ? ["ok", "검토 끝"] : ["draft", "초안"];
+  if (e.fail) return ["fail", "실패"];
+  return ["wait", !w.setup.text ? "쉬는 중" : w.work === "timeradio" && D.next.directorOff ? "감독 대기" : "대기"];
+}
+
+/* 요청 종류 — need: no(화) cut(컷) text(내용) */
+const ACTS = {
+  read: { n: "콘티 읽기", need: ["no"], f: s => `웹툰 「${s.t}」 ${s.no}화 콘티를 보여줘.` },
+  scene: { n: "한 컷 장면 고치기", need: ["no", "cut", "text"], l: "어떻게 바꿀까요?", ex: "비 오는 밤 장면으로, 표정은 더 놀라게", f: s => `웹툰 「${s.t}」 ${s.no}화 ${s.cut}컷 장면을 이렇게 고쳐줘: ${s.x}\n그림은 나중에 그려도 되니 글부터 바로 반영하고, 고치기 전과 후를 보여줘.` },
+  line: { n: "한 컷 대사 바꾸기", need: ["no", "cut", "text"], l: "새 대사", ex: "누나, 나 여기 있어.", f: s => `웹툰 「${s.t}」 ${s.no}화 ${s.cut}컷 대사를 "${s.x}"로 바꿔줘.` },
+  adapt: { n: "한 화 전체 각색", need: ["no", "text"], l: "각색 방향", ex: "대사를 더 짧게, 마지막 세 컷은 긴장감 있게", f: s => `웹툰 「${s.t}」 ${s.no}화 전체를 이렇게 각색해줘: ${s.x}\n다 되면 바뀐 컷을 알려줘.` },
+  undo: { n: "방금 각색 되돌리기", need: ["no"], f: s => `웹툰 「${s.t}」 ${s.no}화에서 방금 각색한 것을 되돌려줘.` },
+  ahead: { n: "글 미리 만들기", need: ["text"], l: "다음 화부터 몇 화 분량을 만들까요? (1~5)", ex: "5", num: 1, f: s => `웹툰 ${eun(s.t)} 다음에 올릴 화부터 ${s.x}화 분량의 글을 미리 만들어줘.` },
+  keep: { n: "늘 지킬 점 정하기", need: ["text"], l: "앞으로 지킬 점", ex: "내레이션은 짧게, 한 화 24컷으로", f: s => `웹툰 ${eun(s.t)} 앞으로 만드는 콘티마다 이 점을 지켜줘: ${s.x}` },
+  turn: { n: "연재 차례에 넣기", need: [], f: s => `웹툰 ${eul(s.t)} 연재 차례에 넣어줘. 차트업에 올리기 전에는 나에게 먼저 보여줘.` },
+  next: { n: "다음 연재 진행", need: [], f: s => `웹툰 「${s.t}」 다음 연재 진행해줘. 올리기 전에 먼저 보여줘.` },
+  img: { n: "그려진 그림 받기", need: ["no"], f: s => `웹툰 「${s.t}」 ${s.no}화에서 지금까지 그려진 그림을 여기로 보내줘.` },
+};
+
+function draw() {
+  const n = D.next, ws = D.setup.works, eps = ws.flatMap(w => w.eps.map(e => ({ w, e, st: state(w, e) })));
+  const art = k => [sum(ws.map(w => w.art[k][0])), sum(ws.map(w => w.art[k][1]))];
+  const cut = [sum(eps.map(x => x.e.drawn)), sum(eps.map(x => x.e.cuts))], done = eps.filter(x => x.e.cuts).length, rev = eps.filter(x => x.st[0] === "ok").length;
+  const k = (name, [a, b], unit, sub) => `<div class="kpi"><div>${name}</div><div class="n">${a}<small> / ${b}${unit}</small></div>${meter(a, b)}<div class="muted">${sub}</div></div>`;
+  const P = art("people"), B = art("places");
+  $("#at").innerHTML = SNAP ? `${when(D.at)} 기준이에요. 새로 보려면 "웹툰 진행 현황 보여줘"라고 하세요.` : SITE ? `${when(D.at)} 기준이에요. ${Date.now() - new Date(D.at) > 18e5 ? "그 뒤로 소식이 없어요. PC의 공방이 꺼져 있을 수 있어요." : "1~2분마다 바뀌어요."}` : D.off ? `공방과 연결이 끊겼어요. ${when(D.at)} 기준이에요.` : `${when(D.at)} 기준, 20초마다 바뀌어요.`;
+  $("#kpis").innerHTML = k("글", [done, eps.length], "화", `검토 끝 ${rev}화`) + k("인물 그림", P, "명", `${P[1] - P[0]}명 남음`) + k("배경 그림", B, "곳", `${B[1] - B[0]}곳 남음`)
+    + k("본문 컷", cut, "컷", n.art.on ? "인물, 배경 다음에 시작" : `${cut[1] - cut[0]}컷 남음`);
+
+  const p = n.prep, rest = eps.filter(x => x.st[1] === "대기" || x.st[0] === "run"), mins = n.ahead.filter(x => x.kind === "story" && x.minutes && !x.error).map(x => x.minutes);
+  const avg = mins.length ? sum(mins) / mins.length : 0, q = n.quota, j = n.job;
+  const text = p ? `${esc(p.title)} ${p.no}화를 쓰고 있어요. ${esc(p.msg)}` : n.textIdle ? esc(n.textIdle) : "다음에 쓸 화를 고르고 있어요.";
+  const pic = q && q.blocked ? `${esc(q.text)} ${left(q.until) ? `(${left(q.until)})` : ""}` : j ? `${esc(j.title)} ${j.no}화. ${esc(j.msg)}` : "지금 그리는 화가 없어요.";
+  $("#now").innerHTML = `<p><b>지금 글</b>${text}${rest.length && avg ? `<br><span class="muted">남은 글 ${rest.length}화. 한 화에 평균 ${Math.round(avg)}분이라 ${Math.round(rest.length * avg)}분쯤 걸릴 것으로 보여요.</span>` : ""}${n.directorOff && !text.includes("감독") ? `<br><span class="muted">${esc(n.directorOff)}</span>` : ""}</p>
+    <p><b>지금 그림</b>${pic}<br><span class="muted">${n.art.on ? `인물과 배경 ${n.art.left}장을 다 그린 뒤 본문을 시작해요.` : "화마다 인물, 배경, 본문 순서로 그려요."}${q ? ` 이번 주 ${q.usedWeek}장 그렸어요.` : ""}</span></p>`;
+
+  $("#rows").innerHTML = ws.map(w => {
+    const c = [sum(w.eps.map(e => e.drawn)), sum(w.eps.map(e => e.cuts))], m = (l, [a, b]) => `<td class="m" data-l="${l}">${a}/${b}${meter(a, b)}</td>`;
+    return `<tr class="${w.work === S.work ? "sel" : ""}"><td class="w"><button data-w="${w.work}">${esc(w.title)}</button><div class="muted">${w.up ? `${w.up}화까지 연재` : "연재 전"}${w.total ? `, 전체 ${w.total}화` : ""}</div></td>
+      <td class="e"><div class="eps">${w.eps.map(e => { const s = state(w, e); return `<button class="ep ${s[0]} ${w.work === S.work && e.no === S.no ? "on" : ""}" data-w="${w.work}" data-no="${e.no}"><b>${e.no}화</b>${s[1]}</button>`; }).join("")}</div></td>${m("인물", w.art.people)}${m("배경", w.art.places)}${m("본문", c)}</tr>`;
+  }).join("");
+
+  /* 지금 상태에서 쓸 만한 요청 */
+  const Q = [], last = n.ahead.find(x => !x.error && x.cuts);
+  if (j && j.status === "hold") Q.push([`${j.title} ${j.no}화가 확인을 기다려요`, j.stage === "site" ? `웹툰 「${j.title}」 ${j.no}화 그림을 보여줘. 보고 나서 올릴지 말할게.` : `웹툰 「${j.title}」 ${j.no}화가 왜 멈췄는지 알려주고 이어서 해줘.`]);
+  n.parked.forEach(x => Q.push([`${x.title} ${x.no}화가 확인을 기다려요`, `웹툰 「${x.title}」 ${x.no}화를 보여줘.`]));
+  if (last) Q.push([`방금 나온 ${last.title} ${last.no}화 읽기`, `웹툰 「${last.title}」 ${last.no}화 콘티를 보여줘.`]);
+  eps.filter(x => x.st[0] === "fail").slice(0, 2).forEach(x => Q.push([`${x.w.title} ${x.e.no}화 글이 안 됐어요`, `웹툰 「${x.w.title}」 ${x.e.no}화 글 작업이 왜 안 됐는지 보고 다시 해줘.`]));
+  Q.push(["글과 그림이 어디까지 됐는지", "웹툰 글 작업과 그림이 어디까지 됐는지 작품별로 알려줘."]);
+  if (n.directorOff) Q.push(["감독 검토가 시작된 뒤 확인", "웹툰 감독 검토가 끝난 화가 어느 화인지, 무엇을 고쳤는지 알려줘."]);
+  Q.push(n.art.on ? ["본문 컷도 인물, 배경과 같이 그리기", "웹툰 본문 컷도 인물, 배경과 같이 그려줘."] : ["인물과 배경을 먼저 다 그리기", "웹툰은 모든 작품의 인물과 배경부터 다 그려줘."]);
+  Q.push(["이 현황 새로 받기", "웹툰 진행 현황 보여줘."]);
+  $("#quick").innerHTML = Q.map(([t, x]) => `<li><span>${esc(t)}<br><span class="muted">${esc(x)}</span></span><button data-copy="${esc(x)}">복사</button></li>`).join("");
+}
+
+function form() {
+  const ws = D.setup.works, w = ws.find(x => x.work === S.work) || ws[0], a = ACTS[S.act];
+  S.work = w.work;
+  if (!$("#f-act").options.length) $("#f-act").innerHTML = Object.entries(ACTS).map(([k, v]) => `<option value="${k}">${v.n}</option>`).join("");
+  $("#f-act").value = S.act;
+  if ($("#f-work").options.length !== ws.length) $("#f-work").innerHTML = ws.map(x => `<option value="${x.work}">${esc(x.title)}</option>`).join("");
+  $("#f-work").value = w.work;
+  const made = w.eps.filter(e => e.cuts), list = made.length ? made : w.eps;
+  if (!list.some(e => e.no === S.no)) S.no = list[0] ? list[0].no : 1;
+  $("#f-no").innerHTML = list.map(e => `<option value="${e.no}">${e.no}화${e.cuts ? ` (${e.cuts}컷)` : ""}</option>`).join("");
+  $("#f-no").value = S.no;
+  $("#l-no").hidden = !a.need.includes("no"); $("#l-cut").hidden = !a.need.includes("cut"); $("#l-text").hidden = !a.need.includes("text");
+  $("#t-text").textContent = a.l || ""; $("#f-text").placeholder = a.ex ? `예: ${a.ex}` : "";
+  compose();
+}
+
+function compose() {
+  if (edited) return;
+  const a = ACTS[S.act], w = D.setup.works.find(x => x.work === S.work), e = w.eps.find(x => x.no === S.no) || {};
+  const cut = $("#f-cut").value.replace(/\D/g, ""), x = $("#f-text").value.trim().replace(/\s+/g, " "), need = a.need;
+  const why = need.includes("no") && !e.cuts ? `${w.title}에는 아직 나온 콘티가 없어요.` : need.includes("cut") && !cut ? "컷 번호를 적어 주세요." : need.includes("cut") && (+cut < 1 || +cut > e.cuts) ? `이 화는 ${e.cuts}컷이에요.`
+    : need.includes("text") && !x ? "내용을 적으면 문구가 완성돼요." : a.num && !/^[1-5]$/.test(x) ? "1부터 5까지 숫자로 적어 주세요." : "";
+  $("#out").value = why ? "" : a.f({ t: w.title, no: S.no, cut: +cut, x });
+  $("#note").textContent = why; $("#copy").disabled = !!why; fit();
+}
+const fit = () => { const o = $("#out"); o.style.height = "auto"; o.style.height = o.scrollHeight + 4 + "px"; };
+
+async function copy(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch { /* 파일로 열면 막힐 수 있다 */ }
+  const o = document.createElement("textarea"); o.value = t; o.style.cssText = "position:fixed;top:0;opacity:0"; document.body.append(o); o.select();
+  let ok = false; try { ok = document.execCommand("copy"); } catch { ok = false; } o.remove(); return ok;
+}
+const told = ok => ok ? "복사했어요. 채팅창에 붙여넣어 보내 주세요." : "복사가 막혀 있어요. 위 문구를 길게 눌러 복사해 주세요.";
+
+const reset = () => { edited = false; };
+$("#f-act").onchange = e => { S.act = e.target.value; $("#f-text").value = ""; reset(); form(); };
+$("#f-work").onchange = e => { S.work = e.target.value; S.no = 0; reset(); form(); draw(); };
+$("#f-no").onchange = e => { S.no = +e.target.value; reset(); compose(); draw(); };
+$("#f-cut").oninput = $("#f-text").oninput = () => { reset(); compose(); };
+new IntersectionObserver(x => { $("#go").hidden = x[0].isIntersecting; }).observe($("#ask"));
+$("#out").oninput = e => { fit(); edited = !!e.target.value.trim(); $("#copy").disabled = !edited; $("#note").textContent = ""; };
+$("#copy").onclick = async () => { const ok = await copy($("#out").value); $("#note").textContent = told(ok); if (!ok) $("#out").select(); };
+$("#go").onclick = () => $("#ask").scrollIntoView({ behavior: "smooth" });
+$("#quick").onclick = async e => {
+  const b = e.target.closest("[data-copy]"); if (!b) return;
+  if (await copy(b.dataset.copy)) { b.textContent = "복사됨"; setTimeout(() => { b.textContent = "복사"; }, 1800); }
+  else { $("#out").value = b.dataset.copy; edited = true; $("#copy").disabled = false; $("#note").textContent = told(false); $("#ask").scrollIntoView(); }
+};
+$("#rows").onclick = e => {
+  const b = e.target.closest("[data-w]"); if (!b) return;
+  const w = D.setup.works.find(x => x.work === b.dataset.w), no = +b.dataset.no || 0, ep = w.eps.find(x => x.no === no);
+  S.work = w.work; S.no = no; reset();
+  if (ep && !ep.cuts) { S.act = "keep"; $("#f-text").value = ""; }
+  form(); draw();
+  if (innerWidth <= 1020) $("#ask").scrollIntoView({ behavior: "smooth" });
+};
+
+/* 팀 작업 — 역할 다섯이 차례로. 여기에는 상태만 오고 내용은 오지 않는다(내용은 채팅방이나 이 PC 에서) */
+const TS = { todo: "차례 전", run: "일하는 중", review: "확인 기다림", ok: "확인함", error: "멈춤" };
+const T = { act: "show", work: "", step: "" };
+const TACT = {
+  show: { n: "결과 보기", f: s => `웹툰 팀 작업 「${s.t}」 ${s.st} 결과를 보여줘.` },
+  ok: { n: "승인하고 다음으로", only: "review", f: s => `웹툰 팀 작업 「${s.t}」 ${s.st} 결과 승인할게. 다음 역할 시작해줘.` },
+  fix: { n: "고치게 하기", l: "어떻게 고칠까요?", ex: "장소를 여의도 말고 지방 소도시로", f: s => `웹툰 팀 작업 「${s.t}」 ${s.st} 결과를 이렇게 고쳐줘: ${s.x}` },
+  run: { n: "일 시키기", f: s => `웹툰 팀 작업 「${s.t}」 ${s.st} 시작해줘.` },
+  guide: { n: "역할에 늘 지킬 점 정하기", all: 1, l: "앞으로 모든 작품에서 지킬 점", ex: "대사에 사투리를 억지로 넣지 않기", f: s => `웹툰 팀 ${s.r}에게 앞으로 이 점을 늘 지키게 해줘: ${s.x}` },
+  add: { n: "작품을 팀에 맡기기", noStep: 1, any: 1, l: "살리고 싶은 점 (비워도 돼요)", ex: "주인공이 덜 똑똑했으면", opt: 1, f: s => `웹툰 「${s.t}」 팀 작업에 맡겨줘.${s.x ? ` 살리고 싶은 점: ${s.x}` : ""}` },
+  neu: { n: "새 작품 시작하기", noStep: 1, noWork: 1, l: "어떤 이야기인가요?", ex: "새벽 첫차를 타는 사람들 이야기", f: s => `웹툰 팀 작업으로 새 작품을 시작해줘. 이야기: ${s.x}` },
+};
+const tw = () => (D && D.team) || { roles: [], works: [] }, role = k => tw().roles.find(r => r.k === k) || { name: k, job: "" };
+const tsteps = w => [...w.stages.map(s => ({ ...s, no: 0 })), ...w.eps.flatMap(e => e.steps.map(s => ({ ...s, no: e.no })))];
+const sid = s => `${s.k}:${s.no}`, sname = s => `${s.no ? `${s.no}화 ` : ""}${role(s.k).name}`;
+let tedit = false;
+
+function tdraw() {
+  const ws = tw().works, wait = ws.reduce((n, w) => n + tsteps(w).filter(s => s.status === "review").length, 0);
+  $("#tab-team").textContent = wait ? `팀 작업 (확인 ${wait})` : "팀 작업";
+  const cell = (w, s) => `<button class="st ${s.status} ${T.work === w.work && T.step === sid(s) ? "on" : ""}" data-tw="${esc(w.work)}" data-ts="${sid(s)}"><b>${esc(role(s.k).name)}</b><small>${esc(role(s.k).job)}</small><span class="s">${TS[s.status] || ""}</span>${s.ver ? `<small>${esc(s.sum)}</small><small>${s.ver}번째 결과, ${when(s.at)}</small>` : ""}</button>`;
+  $("#teams").innerHTML = !D.team ? `<p>팀 작업 소식이 아직 오지 않았어요. PC의 공방을 다시 켜면 보여요.</p>` : !ws.length ? `<h2>아직 팀에 맡긴 작품이 없어요</h2><p>오른쪽에서 '작품을 팀에 맡기기'나 '새 작품 시작하기'를 골라 문구를 만들어 주세요.</p>` : ws.map(w => {
+    const t = w.turn, cur = t && { ...t, no: t.no || 0 };
+    return `<section class="team"><h2>${esc(w.title)}</h2><p class="turn muted">${w.from}화부터 ${w.total}화까지. ${t ? `지금 차례는 ${esc(sname(cur))}, ${TS[t.status]}` : "시즌 끝까지 다 했어요"}</p>
+      <div class="steps">${w.stages.map(s => cell(w, { ...s, no: 0 })).join("")}</div>
+      ${w.eps.map(e => `<div class="ept"><b>${e.no}화</b>${e.steps.map(s => cell(w, { ...s, no: e.no })).join("")}<div class="st ${e.handed ? "ok" : "todo"}"><b>공방</b><small>그림과 연재</small><span class="s">${e.handed ? "넘어감" : "차례 전"}</span></div></div>`).join("")}</section>`;
+  }).join("");
+  $("#roles").innerHTML = tw().roles.map((r, i) => `<li><b>${i + 1}. ${esc(r.name)}</b> ${esc(r.job)}</li>`).join("") + `<li class="muted">단계마다 확인을 받아야 다음으로 넘어가요. 확인받기 전에는 자동 연재가 이 작품을 건드리지 않아요.</li>`;
+}
+
+function tform() {
+  const ws = tw().works, a = TACT[T.act], list = a.any ? D.setup.works.filter(w => !ws.some(x => x.work === w.work)) : ws;
+  const opts = (el, xs, v) => { const h = xs.map(([k, n]) => `<option value="${esc(k)}">${esc(n)}</option>`).join(""); if (el.innerHTML !== h) el.innerHTML = h; if (xs.some(x => x[0] === v)) el.value = v; return el.value; };
+  opts($("#t-act"), Object.entries(TACT).filter(([k]) => ws.length || ["add", "neu", "guide"].includes(k)).map(([k, v]) => [k, v.n]), T.act);
+  const wv = opts($("#t-work"), list.map(w => [w.work, w.title]), T.work); if (!a.noWork && !a.all) T.work = wv;
+  const w = ws.find(x => x.work === T.work), steps = a.all ? tw().roles.map(r => ({ k: r.k, no: 0, name: r.name })) : w && !a.noStep ? tsteps(w).filter(s => a.only ? s.status === a.only : T.act === "run" || s.ver) : [];
+  const cur = !a.all && w && w.turn ? sid({ ...w.turn, no: w.turn.no || 0 }) : "";
+  if (!steps.some(s => sid(s) === T.step)) T.step = steps.some(s => sid(s) === cur) ? cur : steps.length ? sid(steps[steps.length - 1]) : "";
+  opts($("#t-step"), steps.map(s => [sid(s), s.name || sname(s)]), T.step);
+  $("#tl-work").hidden = !!(a.noWork || a.all); $("#tl-step").hidden = !!a.noStep; $("#tl-text").hidden = !a.l;
+  $("#t-label").textContent = a.l || ""; $("#t-in").placeholder = a.ex ? `예: ${a.ex}` : "";
+  if (tedit) return;
+  const s = steps.find(x => sid(x) === T.step), x = $("#t-in").value.trim().replace(/\s+/g, " "), tt = (list.find(q => q.work === T.work) || {}).title;
+  const why = !a.noWork && !a.all && !tt ? "고를 작품이 없어요." : !a.noStep && !s ? (a.only ? "지금 확인을 기다리는 결과가 없어요." : "아직 나온 결과가 없어요.") : a.l && !a.opt && !x ? "내용을 적으면 문구가 완성돼요." : "";
+  $("#t-out").value = why ? "" : a.f({ t: tt, st: s && (s.name || sname(s)), r: s && s.name, x }); $("#t-note").textContent = why; $("#t-copy").disabled = !!why;
+  if (!why && T.act === "show" && !SITE && !SNAP) $("#t-note").innerHTML = `<a href="/api/webtoon/team/doc?work=${encodeURIComponent(T.work)}&k=${s.k}${s.no ? `&no=${s.no}` : ""}" target="_blank" rel="noopener">이 PC에서 바로 읽기</a>`;
+}
+const tnew = () => { tedit = false; tform(); tdraw(); };
+$("#t-act").onchange = e => { T.act = e.target.value; $("#t-in").value = ""; T.step = ""; tnew(); };
+$("#t-work").onchange = e => { T.work = e.target.value; T.step = ""; tnew(); };
+$("#t-step").onchange = e => { T.step = e.target.value; tnew(); };
+$("#t-in").oninput = () => { tedit = false; tform(); };
+$("#t-out").oninput = e => { tedit = !!e.target.value.trim(); $("#t-copy").disabled = !tedit; $("#t-note").textContent = ""; };
+$("#t-copy").onclick = async () => { const ok = await copy($("#t-out").value); $("#t-note").textContent = told(ok); if (!ok) $("#t-out").select(); };
+$("#teams").onclick = e => {
+  const b = e.target.closest("[data-ts]"); if (!b) return;
+  const w = tw().works.find(x => x.work === b.dataset.tw), s = tsteps(w).find(x => sid(x) === b.dataset.ts);
+  T.work = w.work; T.step = b.dataset.ts; T.act = s.status === "review" ? "ok" : s.ver ? "show" : "run"; $("#t-in").value = ""; tnew();
+  if (innerWidth <= 1020) $("#task").scrollIntoView({ behavior: "smooth" });
+};
+function tab(k, push) {
+  const t = k === "team";
+  $("#v-all").hidden = t; $("#v-team").hidden = !t;
+  for (const [id, on] of [["#tab-all", !t], ["#tab-team", t]]) { $(id).setAttribute("aria-selected", on); $(id).tabIndex = on ? 0 : -1; }
+  if (push) history.replaceState(null, "", t ? "#team" : location.pathname + location.search);
+}
+$("#tab-all").onclick = () => tab("all", 1); $("#tab-team").onclick = () => tab("team", 1);
+document.querySelector(".tabs").onkeydown = e => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { const t = $("#v-team").hidden; tab(t ? "team" : "all", 1); $(t ? "#tab-team" : "#tab-all").focus(); } };
+const tstart = () => { if (!tw().works.length && !["add", "neu", "guide"].includes(T.act)) T.act = "add"; tform(); tdraw(); };
+tab(location.hash === "#team" ? "team" : "all");
+
+async function load() {
+  try {
+    D = await WT.progress();
+  } catch { if (!D) { $("#at").textContent = SITE ? "진행 현황을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요." : "공방이 꺼져 있어요. local_ai 를 3번(제미나이)으로 켜 주세요."; return; } D.off = true; }
+  const typing = document.activeElement && document.activeElement.closest && document.activeElement.closest("#ask");
+  draw(); if (!typing) form();
+  tdraw(); if (!(document.activeElement && document.activeElement.closest && document.activeElement.closest("#task"))) tstart();
+}
+if (SNAP) { D = SNAP; draw(); form(); tstart(); } else { $("#ask").hidden = false; load(); setInterval(() => { if (!document.hidden) load(); }, SITE ? 60000 : 20000); document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); }); }
+</script>
+</body>
+</html>

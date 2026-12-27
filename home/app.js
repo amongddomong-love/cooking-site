@@ -121,6 +121,12 @@
     return hasAuth ? "잠금 해제 기록 있음 · 라운드·연습 노트 열기" : "라운드·연습 노트 & 티오프 전 루틴";
   }
 
+  function getWebtoonResume() {
+    let n = 0;
+    try { n = Object.keys((JSON.parse(localStorage.getItem("webtoon.v1") || "{}")).last || {}).length; } catch {}
+    return n ? `보던 작품 ${n}편 · 이어서 읽기` : "오늘 요일 웹툰 보기";
+  }
+
   function getDiabloResume() {
     let n = 0;
     try { n = Object.keys(JSON.parse(localStorage.getItem("d2.route") || "{}")).length; } catch {}
@@ -138,6 +144,7 @@
     { icon: "🎓", name: "입시 모니터", group: "배우기", href: "../admission/", desc: "대입 일정 D-day, 2028 통합수능, 성적 기록·수시/정시 판단, 출처 점검", resume: "다음 일정과 점검할 입시 정보 확인하기" },
     { icon: "📖", name: "가족 독서 기록장", group: "배우기", href: "../reading/", desc: "가족 구성원별 읽은 책, 별점, 한 줄 감상 책장", resume: "읽은 책과 한 줄 감상 기록하기" },
     { icon: "🕉", name: "우파니샤드 · 철학 산책", group: "배우기", href: "../philosophy/", desc: "오늘의 구절, 우파니샤드·스토아·도덕경·니체", resume: getPhiloResume() },
+    { icon: "📱", name: "웹툰 연재", group: "몸·취미", href: "../webtoon/", desc: "요일별 창작 웹툰, 이어보기, 관심 작품", resume: getWebtoonResume() },
     { icon: "⛳", name: "AI Golf Coach", group: "몸·취미", href: "../golf/", desc: "라운드 스코어·연습 기록과 라운드 전 루틴 체크", resume: getGolfResume() },
     { icon: "🧘", name: "하루 10분 몸풀기", group: "몸·취미", href: "../body/", desc: "골프 전·허리·목어깨·취침 전 스트레칭 타이머", resume: "오늘 10분 스트레칭 루틴 시작하기" },
     { icon: "⚔️", name: "디아블로2 레저렉션 공략", group: "몸·취미", href: "../diablo2/", desc: "직업별 스킬트리, 따라 하는 진행표, 룬워드·파밍·엔드게임", resume: getDiabloResume() },
