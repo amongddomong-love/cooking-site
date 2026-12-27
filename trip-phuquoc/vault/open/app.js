@@ -832,6 +832,19 @@ ${m.loop ? `<p><b style="color:#2f80ed">파란 점선</b> = 사파리 버스가 
 ${foot()}</div>`;
   }
 
+  // 최종 일정표 · 기사님 자료(2026-12-27): docs/ 의 PDF 와 그림. [이름, 파일, 쪽 수, 설명]
+  const DOCS = {
+    2: [["📄 2일차 일정표", "day2-plan", 2, "가족용"]],
+    3: [["📄 3일차 일정표", "day3-plan", 2, "가족용"], ["🚐 3일차 기사님 자료", "day3-driver", 1, "베트남어 · 한국어 — 기사님께 이 화면을 보여 주세요"]],
+    4: [["📄 4일차 일정표", "day4-plan", 1, "가족용"], ["🚐 4일차 기사님 자료", "day4-driver", 1, "베트남어 · 한국어 — 기사님께 이 화면을 보여 주세요"]],
+  };
+  function docsHtml(d) {
+    const V = "?v=20261227";
+    return (DOCS[d] || []).map(([n, f, c, x]) => `<details class="card-g g-doc" style="margin:10px 0;padding:12px 14px"><summary style="cursor:pointer;font-weight:800;font-size:1.05em">${esc(n)} <small style="font-weight:400">· 눌러서 보기</small></summary>
+<p style="margin:8px 0"><small>${esc(x)}</small></p>
+<p style="margin:8px 0"><a href="docs/${f}.pdf${V}" target="_blank" rel="noopener" style="display:inline-block;padding:9px 14px;border-radius:10px;background:var(--dc);color:#fff;font-weight:800;text-decoration:none">PDF 크게 보기 · 저장 ↗</a></p>
+${Array.from({ length: c }, (_, i) => `<img src="docs/${f}-${i + 1}.png${V}" alt="${esc(n)} ${i + 1}쪽" loading="lazy" style="display:block;width:100%;height:auto;border:1px solid #d9dee2;border-radius:8px;margin-top:8px">`).join("")}</details>`).join("");
+  }
   // ---------------- 화면: 날짜별 ----------------
   function dayView(d, cid) {
     const D = day(d); if (!D) return home();
@@ -895,6 +908,7 @@ ${tabs}
   <div class="g-right">
     <div class="g-cname"><h3>${D.courses.length > 1 ? `<b>${C.id}</b> ` : ""}${esc(C.name)}</h3>${C.tag ? `<p>${esc(C.tag)}</p>` : ""}</div>
     ${meta}${C.star && costDay(d).length ? `<a class="g-cday" href="#cost"><span>이날 현지에서 더 낼 돈 (6명)</span><b>약 ${dong(sumV(costDay(d).filter(c => !isOff(c))))}</b><em>${wonT(won(sumV(costDay(d).filter(c => !isOff(c)))))} · 자세히 ›</em></a>` : ""}
+    ${C.star ? docsHtml(d) : ""}
     <ol class="g-steps">${C.steps.map((st, i) => stepHtml(st, i, num, D, C) + (st.map ? detailMap(st.map, D.color) : "")).join("")}</ol>
     ${tipsOf(d, C)}
   </div>
