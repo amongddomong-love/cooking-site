@@ -345,19 +345,19 @@ window.GUIDE_GEO = {"places": {"melia": {"n": "멜리아 빈펄 푸꾸옥 (우�
           { t: "18:00", p: "gwfood", walk: "🚶 그랜드월드 안 (바닷가 쪽)", ic: "🍜", h: "저녁: 그랜드월드 푸드코트", x: "구글 평점 4.9 (리뷰 2,489). 여러 가게에서 각자 먹고 싶은 걸 골라요 — 하루 종일 놀아 지친 날에 편해요." },
           { t: "20:00", p: "melia", leg: "grandworld-melia", ic: "🏠", h: "숙소로 (일찍 쉬기)", x: "다음 날 오전 스노클링이면 일찍 자기." },
         ] },
-        { id: "C", name: "사파리 오전 + 그랜드월드 저녁", tag: "우리 일정 · 꼬마 사육사 → 사파리 → 테디베어 → 낮잠 → 운하 거리 저녁", star: true, cost: 3, walk: "보통", senior: "편함 (버스로 도는 구역 · 낮엔 쉬기)", steps: [
+        { id: "C", name: "사파리 오전 + 그랜드월드 저녁", tag: "우리 일정 · 꼬마 사육사 → 사파리 → 숙소에서 푹 쉬기 → 테디베어 → 저녁 → 수상택시 야경", star: true, cost: 3, walk: "보통", senior: "편함 (버스로 도는 구역 · 낮엔 쉬기)", steps: [
           { t: "07:00", p: "melia", ic: "🍳", h: "일찍 조식 (서둘러요)", bk: "🚐 7:50 로비 픽업 · 7인승 · 사파리 정문까지", x: "7:40까지 로비로. QR 티켓 3장(패스트 패스 · 주키퍼 · 수상택시)을 휴대폰에 미리 열어 두기.", say: ["r_breakfast"] },
           { t: "08:30~10:00", p: "safari", leg: "melia-safari", ic: "🦜", h: "아이들: 주키퍼 일일 체험 (꼬마 사육사)", bk: "✅ 주키퍼 체험 · 아이 2", x: "8:20까지 도착 · 장소는 아기 거북이 구역(입구에서 약 700m) — 공식 안내에 8:30 체험은 여기만 있어요(버드 가든은 10:30 · 14:30). 티켓 · 안내톡에 적힌 장소도 확인. 셔틀 전이라 예약한 픽업 차량으로(돌아올 땐 셔틀). 정원 마감 시 취소될 수 있어 안내톡 확정 확인.", say: ["s_zoo", "s_parents"], url: "https://vinwonders.com/ko/offers/junior-zoo-keeper-vinpearl-safari-phu-quoc/", urlText: "주니어 주키퍼 공식 안내 ↗" },
           { map: "safari", t: "10:00~12:00", p: "safari", ic: "🦒", h: "빈펄 사파리 — 주트램 → 사파리 버스 (체험 끝나고)", bk: "✅ 패스트 패스 6명 · 사파리 + 주트램 + 테디베어", x: "① 주트램: 정문에서 오른쪽으로 5~7분(블로그 후기) → 종점까지 약 10분 ② 종점 근처에서 사파리 버스로 갈아타기 · 약 1시간 · 입장권에 포함 · 막차 15:20 ③ 기린 레스토랑도 종점 근처. 입구에서 종이 지도 받기. 할머니·할아버지 여권 챙기기(시니어 확인).", say: ["s_tram", "f_toilet"], url: "https://m.cafe.naver.com/ca-fe/web/cafes/ysm5828/articles/9657670?tc=shared_link&useCafeId=false", urlText: "사파리 · 주키퍼 후기 (푸꾸옥도깨비 카페) ↗" },
           { t: "12:00", p: "giraffe", walk: "🚶 사파리 안", ic: "🦒", h: "점심: 사파리 안 「기린 레스토랑」", x: "기린을 보며 식사 · 당근으로 먹이 주기. 영업 9:00~16:00.", say: ["s_giraffe", "f_table6", "f_nospicy", "f_bill"] },
-          { t: "13:00", p: "safari", ic: "🚌", h: "셔틀 V1 타고 그랜드월드로 (갈아타기 없음)", x: "사파리 출구 앞 정류장 · 15분 간격(8:00~19:15) · 무료, 사파리 QR 보여 주기. 그랜드월드 주차장 T2에서 내리기. 피곤해서 테디베어를 건너뛰면 여기서 V5.1을 타고 바로 숙소로(16:00까지 · 30분 간격).", say: ["g_bus_gw"] },
-          { map: "gw", t: "13:30", p: "grandworld", leg: "safari-grandworld", ic: "🧸", h: "테디베어 뮤지엄", bk: "✅ 테디베어 6명 (패스트 패스에 포함)", x: "실내라 더운 낮에 좋아요. 영업 9:00~22:00(판매처 안내).", say: ["g_teddy", "f_toilet"] },
-          { t: "14:40", p: "melia", leg: "grandworld-melia", ic: "😴", h: "택시로 숙소 → 낮잠 · 풀빌라", x: "🚕 7인승 택시 약 7분. 이 시간 셔틀(V5.1)은 사파리를 돌아서 와서 오래 걸려요.", say: ["t_taxi_here"] },
-          { t: "16:50", p: "melia", ic: "🚌", h: "멜리아 앞에서 셔틀 V5.2 타기 (17:00 차)", x: "멜리아 → 빈원더스 → 그랜드월드 · 30분 간격 · 무료, QR 보여 주기. 체크인 때 호텔에서 출발 시각 확인(16:30부터 다닌다는 안내도 있어요).", say: [] },
-          { t: "17:20", p: "grandworld", leg: "melia-grandworld", ic: "🛶", h: "그랜드월드 — 베니스 수상택시 · 운하 거리", bk: "✅ 수상택시 어른 2 · 아이 2", x: "약 25~30분. 운항 14:00~22:00(12월 30일까지 안내). 할머니·할아버지 배 표는 현장에서 사거나 카페에서 쉬기.", say: ["g_boat", "g_boat_buy"] },
-          { t: "18:15", p: "maihuong", walk: "🚶 그랜드월드 안", ic: "🍲", h: "저녁: 마이흐엉 레스토랑 (베트남 음식)", x: "그랜드월드 안 식당 중 리뷰 최다 · 가리비·랍스터. 한식은 JMT, 각자 고르려면 푸드코트. 먹고 나서 불 켜진 운하 거리 산책(분수 쇼는 12월 30일까지 쉰대요).", say: ["f_table6", "f_nospicy", "f_price", "f_bill"] },
-          { t: "20:15", p: "grandworld", ic: "🎭", h: "야외 공연 「베트남의 정수」 (선택)", x: "20:15~21:00 (빈펄 안내 · 바뀔 수 있음). 표는 따로 사요 — 6명 약 226만동(빈원더스 요금표). 졸리면 건너뛰기." },
-          { t: "21:00", p: "melia", leg: "grandworld-melia", ic: "🏠", h: "숙소로", x: "🚌 밤 셔틀 V5.3 (20:30부터 · 30분 간격). 공연 뒤 줄이 길어요 → 일찍 정류장으로.", say: ["g_bus_melia", "t_taxi_here"] },
+          { t: "13:00", p: "safari", ic: "🚌", h: "셔틀 V5.1 타고 숙소로 (갈아타기 없음)", bus: "V5.1", x: "점심 먹고 정문 쪽 정류장으로(기린 레스토랑에서 걸어서 10분쯤). 사파리 → 빈원더스 → 멜리아 · 사파리 QR 보여 주기. 오래 기다려야 하면 택시(약 21분 · 15만동 안팎).", say: ["g_bus_melia", "t_taxi_here"] },
+          { t: "13:50", p: "melia", leg: "safari-melia", byBus: 1, ic: "😴", h: "숙소 도착 → 낮잠 · 풀빌라 (3시간쯤)", x: "도착 시각은 셔틀 기다리는 시간에 따라 13:30~14:10쯤. 가장 더운 시간은 숙소에서 쉬기.", say: [] },
+          { t: "16:50", p: "melia", ic: "🚌", h: "멜리아 앞에서 셔틀 V5.2 타기 (17:00 차)", bus: "V5.2", x: "사파리 QR 보여 주기. 체크인 때 호텔에서 출발 시각 확인(16:30부터 다닌다는 안내도 있어요). 그랜드월드에서는 T1 다음 T2에서 내리기.", say: [] },
+          { map: "gw", t: "17:20", p: "grandworld", leg: "melia-grandworld", byBus: 1, ic: "🧸", h: "그랜드월드 도착 → 테디베어 뮤지엄", bk: "✅ 테디베어 6명 (패스트 패스에 포함)", x: "밝을 때 실내부터. 영업 9:00~22:00(판매처 안내). 할머니·할아버지 수상택시 표는 저녁 먹기 전에 미리 사 두고, 줄과 마지막 배 시간도 묻기.", say: ["g_teddy", "g_boat_buy", "f_toilet"] },
+          { t: "18:15", p: "maihuong", walk: "🚶 그랜드월드 안", ic: "🍲", h: "저녁: 마이흐엉 레스토랑 (베트남 음식)", x: "그랜드월드 안 식당 중 리뷰 최다 · 가리비·랍스터. 한식은 JMT, 각자 고르려면 푸드코트.", say: ["f_table6", "f_nospicy", "f_price", "f_bill"] },
+          { t: "19:15", p: "grandworld", walk: "🚶 그랜드월드 안", ic: "🛶", h: "베니스 수상택시 — 운하 야경", bk: "✅ 수상택시 어른 2 · 아이 2", x: "약 25~30분. 운항 14:00~22:00(12월 30일까지 안내). 표에 정해진 탑승 시간이 있는지 확인. 할머니·할아버지가 안 타시면 카페에서 쉬기.", say: ["g_boat", "g_boat_buy"] },
+          { t: "19:45", p: "grandworld", ic: "🌃", h: "운하 거리 산책 · 사진", x: "불 켜진 운하 거리에서 가족사진(분수 쇼는 12월 30일까지 쉰대요). 20:20에는 정류장으로. 아이들이 졸리면 택시로 먼저 숙소로(약 7분)." },
+          { t: "20:30", p: "melia", leg: "grandworld-melia", byBus: 1, ic: "🏠", h: "셔틀 V5.3 타고 숙소로", bus: "V5.3", x: "아까 내린 T2 정류장에서 타기. 놓치면 택시(약 7분 · 10만동). 야외 공연(20:15~21:00)은 이 코스에서 뺐어요.", say: ["g_bus_melia", "t_taxi_here"] },
         ] },
       ] },
 
@@ -481,7 +481,7 @@ window.GUIDE_GEO = {"places": {"melia": {"n": "멜리아 빈펄 푸꾸옥 (우�
     { k: "2C 07:00", n: "사파리 픽업 차 (7인승 북부 · 편도)", w: 19000 },
     { k: "2C 08:30~10:00", n: "주키퍼 일일 체험 · 아이 2", w: 47600 },
     { k: "2C 10:00~12:00", n: "사파리 패스트 패스(주트램 · 테디베어 포함) · 6명", w: 345400 },
-    { k: "2C 17:20", n: "베니스 수상택시 · 어른 2 · 아이 2", w: 36800 },
+    { k: "2C 19:15", n: "베니스 수상택시 · 어른 2 · 아이 2", w: 36800 },
     { k: "3A 17:15", n: "까미아 밀바우처 100만동", w: 62500 },
     { k: "3A 15:30", n: "3일 차 계약금", w: 10000 },
     { k: "4A 11:00", n: "4일 차 계약금", w: 10000 },
@@ -494,11 +494,10 @@ window.GUIDE_GEO = {"places": {"melia": {"n": "멜리아 빈펄 푸꾸옥 (우�
     { k: "2C 10:00~12:00", n: "사파리 안 물 · 간식", v: 300, g: "est", b: "6명 × 5만동" },
     { k: "2C 12:00", n: "기린 레스토랑 점심", r: "giraffe", v: 1200, g: "ok", card: 1, b: "한 접시 5만~20만동(빈원더스 안내) → 6명 × 20만동" },
     { k: "2C 12:00", n: "기린 먹이 2바구니", v: 80, g: "ok", b: "1바구니 3만~4만동" },
-    { k: "2C 17:20", n: "할머니 · 할아버지 수상택시 2장", v: 300, g: "ok", b: "60세 이상 15만동(빈원더스 요금표) × 2. 안 타시면 0" },
-    { k: "2C 17:20", n: "그랜드월드 음료 · 간식", v: 400, g: "est", b: "6명 × 약 7만동" },
+    { k: "2C 19:15", n: "할머니 · 할아버지 수상택시 2장", v: 300, g: "ok", b: "60세 이상 15만동(빈원더스 요금표) × 2. 안 타시면 0" },
+    { k: "2C 19:45", n: "그랜드월드 음료 · 간식", v: 400, g: "est", b: "6명 × 약 7만동" },
     { k: "2C 18:15", n: "마이흐엉 저녁 (해산물)", r: "maihuong", v: 2500, g: "est", card: 1, b: "그랜드월드 해산물 식당 1인 5만~50만동(베트남항공 안내) → 어른 50만 · 아이 25만동" },
-    { k: "2C 14:40", n: "그랜드월드 → 숙소 택시 (낮)", v: 100, g: "ok", b: "4.2km × 2만동" },
-    { k: "2C 21:00", n: "숙소 가는 택시 (셔틀 놓치면)", v: 100, g: "ok", b: "4.2km × 2만동. 셔틀 타면 0" },
+    { k: "2C 20:30", n: "숙소 가는 택시 (셔틀 놓치면)", v: 100, g: "ok", b: "4.2km × 2만동. 셔틀 타면 0" },
     { k: "3A 08:00", n: "물 · 간식", v: 200, g: "est", b: "" },
     { k: "3A 12:00", n: "리조트 점심 (도키도키)", r: "rs:doki", v: 2300, g: "est", card: 1, b: "가격표를 못 찾음 → 어른 45만 · 아이 25만동으로 어림. 점심에 여는지 확인" },
     { k: "3A 15:30", n: "3일 차 (7인승 6시간)", v: 1560, g: "ok", b: "도깨비차량 안내(2026-12-25) · 현장지불 156만동" },
@@ -737,8 +736,8 @@ window.GUIDE_GEO = {"places": {"melia": {"n": "멜리아 빈펄 푸꾸옥 (우�
   const gdir = (pts, mode) => `https://www.google.com/maps/dir/?api=1&origin=${pts[0]}&destination=${pts[pts.length - 1]}${pts.length > 2 ? "&waypoints=" + encodeURIComponent(pts.slice(1, -1).join("|")) : ""}&travelmode=${mode}`;
   // 상세 동선 지도(2026-12-25): 걸어 다니는 구역 — 바탕·걷는 길 = build_detail_maps.py
   const DM_T = {
-    safari: ["사파리 안 동선", "주트램 타는 곳은 자료마다 달라 표시하지 않았어요 → 정문에서 직원에게 묻기. 사파리 버스 승차장에서 기린 레스토랑까지 걸어서 3분쯤. 셔틀 V1 타는 자리는 출구에서 확인."],
-    gw: ["그랜드월드 동선", "낮: ① 내려서 ② 테디베어. 저녁: 수상택시 타고 ③ 저녁 → ④ 공연 → ① 셔틀. 수상택시 타는 곳은 정확한 위치를 못 찾아 표시하지 않았어요."],
+    safari: ["사파리 안 동선", "주트램 타는 곳은 자료마다 달라 표시하지 않았어요 → 정문에서 직원에게 묻기. 사파리 버스 승차장에서 기린 레스토랑까지 걸어서 3분쯤. 셔틀 V5.1 타는 자리는 출구에서 확인."],
+    gw: ["그랜드월드 동선", "① 내려서 ② 테디베어 → ③ 저녁 → 수상택시 · 운하 산책 → ① 셔틀. ④ 공연은 이번 코스에서 뺐어요. 수상택시 타는 곳은 정확한 위치를 못 찾아 표시하지 않았어요."],
     dd: ["딘까우 · 즈엉동 동선", "오후에 ① → ②. ③ 야시장은 까미아에서 저녁 먹고 차로 다시 와요."],
     ss: ["썬셋타운 버기 내린 뒤 동선", "버기가 도는 길은 기사님마다 달라 표시하지 않았어요."],
   };
@@ -896,10 +895,36 @@ ${foot()}</div>`;
     const first = C.steps.find(st => st.p && pics(st.p).length && st.p !== "melia") || C.steps.find(st => st.p && pics(st.p).length);
     if (first) pick(first.p, $(`.g-step[data-p="${first.p}"]`, view), true);
   }
+  // 셔틀 안내판(2026-12-27): 번호 · 타는 곳 · 내리는 곳. 노선·시각 = 빈펄 공식 안내, 좌표 = OSM 정류장(멜리아는 호텔 위치)
+  const BSTOP = {
+    safari: { n: "사파리 정문 앞 정류장", vi: "Vinpearl Safari", ll: "10.33728,103.89001" },
+    melia: { n: "멜리아 빈펄 (호텔 앞)", vi: "Melia Vinpearl", ll: PL.melia.ll, about: "정확한 자리는 로비 직원에게 묻기" },
+    t2: { n: "그랜드월드 주차장 T2", vi: "Grand World - Bãi đỗ T2", ll: "10.32685,103.86463" },
+  };
+  const BUS = {
+    "V5.1": { a: "safari", z: "melia", via: "사파리 → 빈원더스 → 멜리아", t: "9:30~16:00 · 30분 간격" },
+    "V5.2": { a: "melia", z: "t2", via: "멜리아 → 빈원더스 → 그랜드월드 T1 → T2", t: "17:00~19:55 · 30분 간격" },
+    "V5.3": { a: "t2", z: "melia", via: "그랜드월드 T2 → 멜리아", t: "20:30부터 · 30분 간격" },
+  };
+  function busHtml(no) {
+    const B = BUS[no]; if (!B) return "";
+    const btn = "display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:10px;font-weight:800;text-decoration:none;";
+    const pin = ll => `https://www.google.com/maps/search/?api=1&query=${ll}`;
+    const row = (tag, S) => `<div style="margin-top:8px"><b>${tag}</b> ${esc(S.n)}<br><small>표지판 이름: ${esc(S.vi)}${S.about ? ` · ${esc(S.about)}` : ""}</small></div>`;
+    const A = BSTOP[B.a], Z = BSTOP[B.z];
+    return `<div class="g-bus" style="margin:8px 0;padding:12px;border:2px solid #1e8449;border-radius:14px;background:#f1faf4">
+  <div style="display:flex;align-items:center;gap:10px"><span style="background:#1e8449;color:#fff;font-weight:800;font-size:1.35em;padding:4px 12px;border-radius:10px;white-space:nowrap">🚌 ${no}</span><span><b>버스 앞 번호 확인</b><br><small>무료 · ${esc(B.t)}</small></span></div>
+  <div style="margin-top:8px"><small>${esc(B.via)}</small></div>
+  ${row("🟢 타는 곳", A)}${row("🔴 내리는 곳", Z)}
+  <a style="${btn}background:#1e8449;color:#fff" href="https://www.google.com/maps/dir/?api=1&destination=${A.ll}&travelmode=walking" target="_blank" rel="noopener">🚶 지금 위치에서 타는 곳까지</a>
+  <a style="${btn}background:#fff;color:#1e8449;border:1px solid #1e8449" href="${pin(A.ll)}" target="_blank" rel="noopener">📍 타는 곳 지도</a>
+  <a style="${btn}background:#fff;color:#1e8449;border:1px solid #1e8449" href="${pin(Z.ll)}" target="_blank" rel="noopener">📍 내리는 곳 지도</a>
+</div>`;
+  }
   function stepHtml(st, i, num, D, C) {
     const P = st.p ? PL[st.p] : null;
     const leg = st.leg && LEG[st.leg];
-    const move = leg ? `<div class="g-move">🚗 차 <b>${leg.min}분</b> · ${leg.km}km · <a href="${gdir(st.leg.split("-").map(k => PL[k].ll), "driving")}" target="_blank" rel="noopener">길 보기 ↗</a></div>`
+    const move = leg ? `<div class="g-move">${st.byBus ? "🚌 셔틀 · 바로 가면 차" : "🚗 차"} <b>${leg.min}분</b> · ${leg.km}km · <a href="${gdir(st.leg.split("-").map(k => PL[k].ll), "driving")}" target="_blank" rel="noopener">길 보기 ↗</a></div>`
       : st.walk ? `<div class="g-move">${esc(st.walk)}</div>` : st.boat ? `<div class="g-move boat">${esc(st.boat)}</div>` : "";
     const showPlace = P && st.p !== "melia" && st.p !== "pqc";
     return `${move}<li class="g-step" data-i="${i}" data-p="${st.p || ""}" style="--dc:${D.color}">
@@ -907,7 +932,7 @@ ${foot()}</div>`;
   <div class="g-pinno">${st.p ? `<span style="background:${st.p === "melia" ? "#27ae60" : st.p === "pqc" ? "#2f80ed" : D.color}">${esc(num[st.p])}</span>` : `<span class="none">${st.ic}</span>`}</div>
   <div class="g-sbody">
     <h4><span class="g-ic">${st.ic}</span>${esc(st.h)}</h4>
-    ${st.bk ? `<p class="g-bkd">${esc(st.bk)}</p>` : ""}${st.x ? `<p>${esc(st.x)}</p>` : ""}${stepCost(D.d, C.id, st.t)}${st.url ? `<p><a href="${st.url}" target="_blank" rel="noopener">${esc(st.urlText || "예약 안내 ↗")}</a></p>` : ""}
+    ${st.bk ? `<p class="g-bkd">${esc(st.bk)}</p>` : ""}${st.bus ? busHtml(st.bus) : ""}${st.x ? `<p>${esc(st.x)}</p>` : ""}${stepCost(D.d, C.id, st.t)}${st.url ? `<p><a href="${st.url}" target="_blank" rel="noopener">${esc(st.urlText || "예약 안내 ↗")}</a></p>` : ""}
     ${showPlace ? `<p class="g-place">${stars(P.r)}${cnt(P.cnt)}<span class="g-cat">${esc(P.cat)}</span><a href="${P.map}" target="_blank" rel="noopener">구글 지도 ↗</a></p>` : ""}
     ${st.meal ? `${st.rs ? recHtml("rs:" + st.rs) : foodInfo(st.p, D.d)}<div class="g-book"><b>${esc(st.meal)} 예약</b>${bookHtml(st.rs ? "rs:" + st.rs : st.p)}</div>${altHtml(st, D.d)}` : ""}
     ${st.p || st.say ? `<div class="g-tools">${sayOf(st).length ? `<button type="button" data-sh="say">현지 말 <b>${sayOf(st).length}</b></button>` : ""}<button type="button" data-sh="ai">AI에게 묻기</button></div>` : ""}
@@ -1169,7 +1194,7 @@ ${foot()}</div>`;
     const src = k => T.S[k] ? `<a href="${T.S[k][1]}" target="_blank" rel="noopener">${esc(T.S[k][0])} ↗</a>` : "";
     const rows = [
       ["1일", "#2f80ed", "공항 → 리조트", "<b>하나투어 전용차 픽업 (상품 포함)</b>", "따로 예약 없음. 출발 전 하나투어 확정서에서 픽업 안내만 확인.", ["hana"]],
-      ["2일", "#27ae60", "리조트 ↔ 그랜드월드 · 빈원더스 · 사파리", "<b>아침 사파리 = 예약한 픽업 차량</b> (7:50 로비, 7인승 편도) · 13:00 사파리 → 그랜드월드 <b>무료 셔틀 V1</b> (15분 간격) · 14:40 숙소로 <b>택시</b> · 17:00 멜리아 → 그랜드월드 <b>셔틀 V5.2</b> · 20:30부터 돌아오는 <b>셔틀 V5.3</b> (30분 간격)", "예약 없음. 입장권 QR을 보여 주면 무료. 시간표는 체크인 때 호텔에서 다시 확인. 빈원더스·사파리 <b>입장권</b>은 공식 누리집·여행 앱에서 미리 사 두면 편해요.", ["vinbus", "vinbus2"]],
+      ["2일", "#27ae60", "리조트 ↔ 그랜드월드 · 빈원더스 · 사파리", "<b>아침 사파리 = 예약한 픽업 차량</b> (7:50 로비, 7인승 편도) · 13:00 사파리 → 숙소 <b>무료 셔틀 V5.1</b> (30분 간격) · 17:00 멜리아 → 그랜드월드 <b>셔틀 V5.2</b> · 20:30부터 돌아오는 <b>셔틀 V5.3</b> (30분 간격)", "예약 없음. 입장권 QR을 보여 주면 무료. 시간표는 체크인 때 호텔에서 다시 확인. 빈원더스·사파리 <b>입장권</b>은 공식 누리집·여행 앱에서 미리 사 두면 편해요.", ["vinbus", "vinbus2"]],
       ["3일", "#f2994a", "우리 일정: 리조트 → 딘까우(즈엉동) → 까미아(옹랑) 17:30 → 야시장 → 리조트", "<b>✅ 예약한 차 · 7인승 · 15:30~21:30 (6시간)</b> · 멜리아 픽업 · 현장지불 156만동", "15:30 출발 → 16:00 딘까우 → 17:15 까미아(17:30 예약) → 19:00 야시장으로 출발 → 20:40 숙소로(21:10쯤 도착). 업체에 <b>여러 곳 들러도 추가 요금이 없는지</b> 확인.", ["taxi2"]],
       ["4일", "#eb5757", "체크아웃 → 남쪽 → 공항", "<b>✅ 예약한 차 · 16인승 · 11:00~21:00 (10시간)</b> · 멜리아 픽업 · 현장지불 223만동, 짐 싣고 다니다 공항까지", "18:15 썬셋타운 출발 → 18:45쯤 공항. 업체에 <b>공항에서 끝나는지</b> 확인.", ["taxi2"]],
     ];
@@ -1181,6 +1206,7 @@ ${foot()}</div>`;
 <p>날마다 어떻게 움직이고, 무엇을 미리 예약하나 — 요금은 바뀌니 예약할 때 확인해요.</p></div></div>
 <div class="g-mv">${rows.map(([d, c, where, how, note, s]) => `<div class="g-mvrow" style="--dc:${c}"><div class="g-mvd">${d}</div>
   <div><div class="g-mvw">${esc(where)}</div><div class="g-mvh">${how}</div><p>${note}</p><p class="g-src">${s.map(src).join(" · ")}</p></div></div>`).join("")}</div>
+<div class="card-g"><h3>🚌 2일 셔틀 번호 · 타는 곳</h3>${Object.keys(BUS).map(busHtml).join("")}</div>
 <div class="g-mv2"><div class="card-g"><h3>🚐 4일 차 예약한 곳에 확인할 것</h3><ol>${ask.map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>
 <div class="card-g"><h3>📅 미리 예약 · 준비</h3><ul>${book.map(([h, x]) => `<li><b>${esc(h)}</b> — ${esc(x)}</li>`).join("")}</ul></div></div>
 ${foot()}</div>`;
