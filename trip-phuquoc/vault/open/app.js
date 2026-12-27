@@ -373,7 +373,7 @@ window.GUIDE_GEO = {"places": {"melia": {"n": "멜리아 빈펄 푸꾸옥 (우�
           { t: "15:50", p: "garden", leg: "melia-garden", ic: "🥭", h: "Garden Food, Coffee & Spa — 가볍게 간식", x: "망고 · 코코넛 · 반미. 저녁까지 버틸 만큼만. 차는 앞에서 기다려요. 16:45에는 꼭 출발(늦으면 해넘이를 놓쳐요).", say: ["f_table6", "f_bill"] },
           { map: "dd", t: "17:00", p: "dinhcau", leg: "garden-dinhcau", ic: "⛩️", h: "딘까우 사원 · 해넘이 17:53", x: "바닷가 바위 위 작은 사당. 사당 안에서는 어깨 · 무릎을 가려요. 계단은 아이 손 꼭, 힘든 분은 아래 바닷가에서 구경. 여기서 차를 보내고 18:05부터 걸어요.", say: ["f_toilet", "b_photo"] },
           { t: "18:15", p: "kk2", walk: "🚶 걸어서 7분", ic: "🛒", h: "킹콩마트 (박당점) 기념품", x: "후추 · 커피 · 코코넛 과자. 영업시간은 현장 확인.", say: ["m_card"] },
-          { t: "18:35", p: "nightmkt", walk: "🚶 걸어서 2분", ic: "🏮", h: "즈엉동 야시장 구경 (선택)", x: "규모가 작아졌다는 글이 많아요 → 여는지 기사님께 확인. 저녁은 까미아에서 먹으니 구경 · 작은 간식만. 19:00에 야시장 입구로, 19:10에는 꼭 출발.", say: [] },
+          { t: "18:35", p: "nightmkt", walk: "🚶 걸어서 2분", ic: "🏮", h: "즈엉동 야시장 구경 (선택)", x: "규모가 작아졌다는 글이 많아요 → 여는지 기사님께 확인. 저녁은 까미아에서 먹으니 구경 · 작은 간식만. 19:00에 킹콩마트 앞으로(걸어서 2분), 19:10에는 꼭 출발.", say: [] },
           { t: "19:25", p: "camia", leg: "nightmkt-camia", ic: "🍽️", h: "까미아 레스토랑 — 바닷가 저녁 (19:30)", bk: "🍽️ 19:30 · 밀바우처 100만동", x: "17:30이 꽉 차 19:30으로 바꿨어요. 예약 확정과 이 시간에 바우처를 쓸 수 있는지 출발 전에 확인. 바우처 넘는 금액은 현장 결제. 야외라 모기 기피제 · 얇은 겉옷. 20:40에 계산하고 20:55에 출발.", say: ["c_arrive_1930", "f_nospicy", "f_bill"] },
           { t: "20:55", p: "melia", leg: "camia-melia", ic: "🏠", h: "숙소로 출발 (21:20쯤 도착)", x: "차 이용은 21:30까지라 여유가 10분뿐이에요. 넘길 것 같으면 기사님께 추가 요금 먼저 묻기. 내일 체크아웃 → 짐 싸기." },
         ] },
@@ -558,7 +558,7 @@ window.GUIDE_GEO = {"places": {"melia": {"n": "멜리아 빈펄 푸꾸옥 (우�
     r_lunch_jarana: { g: "리조트", ko: "오늘 12시 자라나 점심 6명(어른 4 · 아이 2) 예약해 주세요", vi: "Tôi muốn đặt bàn cho 6 người (4 người lớn, 2 trẻ em) lúc 12 giờ hôm nay tại nhà hàng Jarana.", en: "I'd like to book a table for 6 (4 adults, 2 children) for lunch at Jarana today at 12:00." },
     r_book_any: { g: "리조트", ko: "오늘 저녁 6시, 6명 자리 있는 리조트 식당이 어디예요?", vi: "Tôi muốn đặt bàn cho 6 người (4 người lớn, 2 trẻ em) tối nay lúc 18 giờ. Nhà hàng nào trong khu nghỉ dưỡng còn chỗ?", en: "I'd like a table for 6 (4 adults, 2 children) tonight at 6 pm. Which restaurant in the resort has a table?" },
     r_snorkel: { g: "리조트", ko: "거북섬 스노클링 투어 있어요? 어른 4 · 아이 2 얼마예요?", vi: "Ở đây có tour lặn ngắm san hô ra Hòn Đồi Mồi không? Giá bao nhiêu cho 4 người lớn và 2 trẻ em?", en: "Do you have a snorkeling trip to Hon Doi Moi (Turtle Island)? How much for 4 adults and 2 children?" },
-    d3_route_1930: { g: "택시·차", ko: "오늘 동선: 15:30 멜리아 → 15:50 Garden Food → 16:45 출발, 17:00 딘까우 → 19:10 야시장 입구에서 타기 → 19:25 까미아 → 20:55 출발, 21:20 멜리아. 야시장은 오늘 열어요?", vi: "Lộ trình hôm nay: 15 giờ 30 Meliá Vinpearl → 15 giờ 50 Garden Food, Coffee & Spa → 16 giờ 45 đi Dinh Cậu → 19 giờ 10 đón ở cổng chợ đêm Dương Đông → 19 giờ 25 nhà hàng Camia (Ông Lang) → 20 giờ 55 về Meliá Vinpearl. Hôm nay chợ đêm có mở không?", en: "Today's route: 3:30 pm Meliá Vinpearl → 3:50 Garden Food, Coffee & Spa → 4:45 leave for Dinh Cau → 7:10 pick-up at the Duong Dong night market entrance → 7:25 Camia Restaurant (Ong Lang) → 8:55 back to Meliá Vinpearl. Is the night market open today?" },
+    d3_route_1930: { g: "택시·차", ko: "오늘 동선: 15:30 멜리아 → 15:50 Garden Food → 16:45 출발, 17:00 딘까우 → 19:10 킹콩마트(박당점) 앞에서 타기 → 19:25 까미아 → 20:55 출발, 21:20 멜리아. 야시장은 오늘 열어요?", vi: "Lộ trình hôm nay: 15 giờ 30 Meliá Vinpearl → 15 giờ 50 Garden Food, Coffee & Spa → 16 giờ 45 đi Dinh Cậu → 19 giờ 10 đón trước King Kong Mart (Bạch Đằng) → 19 giờ 25 nhà hàng Camia (Ông Lang) → 20 giờ 55 về Meliá Vinpearl. Hôm nay chợ đêm có mở không?", en: "Today's route: 3:30 pm Meliá Vinpearl → 3:50 Garden Food, Coffee & Spa → 4:45 leave for Dinh Cau → 7:10 pick-up in front of King Kong Mart (Bach Dang) → 7:25 Camia Restaurant (Ong Lang) → 8:55 back to Meliá Vinpearl. Is the night market open today?" },
     r_book_ask: { g: "리조트", ko: "이 식당에 12/31 17시 6명 예약 전화를 대신 걸어 주세요", vi: "Xin giúp tôi gọi điện đặt bàn ở nhà hàng này ngày 31/12 lúc 17 giờ cho 6 người (4 người lớn, 2 trẻ em).", en: "Could you call this restaurant for us and book a table for 6 (4 adults, 2 children) on Dec 31 at 5 pm?" },
     r_checkout: { g: "리조트", ko: "지금 체크아웃해요. 짐을 로비로 옮겨 주세요. 차는 11시에 와요.", vi: "Chúng tôi trả phòng bây giờ. Xin giúp mang hành lý ra sảnh, xe của chúng tôi đến lúc 11 giờ.", en: "We're checking out now. Please bring our luggage to the lobby — our car arrives at 11:00." },
 
@@ -745,7 +745,7 @@ window.GUIDE_GEO = {"places": {"melia": {"n": "멜리아 빈펄 푸꾸옥 (우�
   const DM_T = {
     safari: ["사파리 안 동선", "주트램 타는 곳은 자료마다 달라 표시하지 않았어요 → 정문에서 직원에게 묻기. 사파리 버스 승차장에서 기린 레스토랑까지 걸어서 3분쯤. 셔틀 V5.1 타는 자리는 출구에서 확인."],
     gw: ["그랜드월드 동선", "① 내려서 ② 테디베어 → ③ 저녁 → 수상택시 · 운하 산책 → ① 셔틀. ④ 공연은 이번 코스에서 뺐어요. 수상택시 타는 곳은 정확한 위치를 못 찾아 표시하지 않았어요."],
-    dd: ["딘까우 · 즈엉동 동선", "① 해넘이를 보고 ② → ③ 순서로 걸어요. 차는 19:10에 ③ 야시장 입구에서 타요."],
+    dd: ["딘까우 · 즈엉동 동선", "① 해넘이를 보고 ② → ③ 순서로 걸어요. 차는 19:10에 ② 킹콩마트 앞에서 타요."],
     ss: ["썬셋타운 버기 내린 뒤 동선", "버기가 도는 길은 기사님마다 달라 표시하지 않았어요."],
   };
   function detailMap(key, color) {
@@ -1202,7 +1202,7 @@ ${foot()}</div>`;
     const rows = [
       ["1일", "#2f80ed", "공항 → 리조트", "<b>하나투어 전용차 픽업 (상품 포함)</b>", "따로 예약 없음. 출발 전 하나투어 확정서에서 픽업 안내만 확인.", ["hana"]],
       ["2일", "#27ae60", "리조트 ↔ 그랜드월드 · 빈원더스 · 사파리", "<b>아침 사파리 = 예약한 픽업 차량</b> (7:50 로비, 7인승 편도) · 13:00 사파리 → 숙소 <b>무료 셔틀 V5.1</b> (30분 간격) · 17:00 멜리아 → 그랜드월드 <b>셔틀 V5.2</b> · 20:30부터 돌아오는 <b>셔틀 V5.3</b> (30분 간격)", "예약 없음. 입장권 QR을 보여 주면 무료. 시간표는 체크인 때 호텔에서 다시 확인. 빈원더스·사파리 <b>입장권</b>은 공식 누리집·여행 앱에서 미리 사 두면 편해요.", ["vinbus", "vinbus2"]],
-      ["3일", "#f2994a", "우리 일정: 리조트 → Garden Food(옹랑) → 딘까우 → 야시장(즈엉동) → 까미아(옹랑) 19:30 → 리조트", "<b>✅ 예약한 차 · 7인승 · 15:30~21:30 (6시간)</b> · 멜리아 픽업 · 현장지불 156만동", "<b>출발 시각</b> 15:30 로비 → 15:50 Garden Food · 16:45 출발 → 17:00 딘까우 · 19:10 야시장 입구 → 19:25 까미아 · 20:55 출발 → 21:20 숙소. 21:30을 넘기면 추가 요금이 얼마인지 미리 묻기. 업체에 <b>여러 곳 들러도 추가 요금이 없는지</b> 확인.", ["taxi2"]],
+      ["3일", "#f2994a", "우리 일정: 리조트 → Garden Food(옹랑) → 딘까우 → 야시장(즈엉동) → 까미아(옹랑) 19:30 → 리조트", "<b>✅ 예약한 차 · 7인승 · 15:30~21:30 (6시간)</b> · 멜리아 픽업 · 현장지불 156만동", "<b>출발 시각</b> 15:30 로비 → 15:50 Garden Food · 16:45 출발 → 17:00 딘까우 · 19:10 킹콩마트 앞 → 19:25 까미아 · 20:55 출발 → 21:20 숙소. 21:30을 넘기면 추가 요금이 얼마인지 미리 묻기. 업체에 <b>여러 곳 들러도 추가 요금이 없는지</b> 확인.", ["taxi2"]],
       ["4일", "#eb5757", "체크아웃 → 남쪽 → 공항", "<b>✅ 예약한 차 · 16인승 · 11:00~21:00 (10시간)</b> · 멜리아 픽업 · 현장지불 223만동, 짐 싣고 다니다 공항까지", "18:15 썬셋타운 출발 → 18:45쯤 공항. 업체에 <b>공항에서 끝나는지</b> 확인.", ["taxi2"]],
     ];
     const ask = ["날짜 · 픽업 시각 · 픽업 장소(멜리아 빈펄 푸꾸옥)", "인원 6명(어른 4 · 아이 2) · 아이 카시트 필요 여부", "캐리어 개수 · 큰 짐", "들를 곳 순서(이 페이지의 4일 코스 그대로) · 기사 대기 포함", "공항 도착 시각(19:00 전) · 비행편 LJ0136 22:10", "요금에 기름값 · 통행 · 주차 · 대기 포함인지, 현금/카드"];
