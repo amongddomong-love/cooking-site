@@ -1,0 +1,1985 @@
+{
+ "photos": [
+  {
+   "id": "f002",
+   "spot": "d2-zoo",
+   "asset": "img/f002.jpg",
+   "thumb": "img/f002t.jpg",
+   "kind": "photo",
+   "w": 1600,
+   "h": 1200,
+   "at": "2026-12-29T07:58",
+   "cap": "",
+   "ll": [
+    10.3371,
+    103.8908
+   ]
+  },
+  {
+   "id": "f003",
+   "spot": "d2-zoo",
+   "asset": "img/f003.jpg",
+   "thumb": "img/f003t.jpg",
+   "kind": "photo",
+   "w": 1600,
+   "h": 1200,
+   "at": "2026-12-29T07:58",
+   "cap": "",
+   "ll": [
+    10.3371,
+    103.8909
+   ]
+  },
+  {
+   "id": "f005",
+   "spot": "d2-zoo",
+   "asset": "img/f005.jpg",
+   "thumb": "img/f005t.jpg",
+   "kind": "photo",
+   "w": 1600,
+   "h": 1200,
+   "at": "2026-12-29T07:59",
+   "cap": "",
+   "ll": [
+    10.3371,
+    103.891
+   ],
+   "star": true
+  },
+  {
+   "id": "k001",
+   "spot": "d2-zoo",
+   "asset": "img/k001.jpg",
+   "thumb": "img/k001t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-29T07:59",
+   "cap": "",
+   "ll": [
+    10.3371,
+    103.891
+   ]
+  },
+  {
+   "id": "k002",
+   "spot": "d2-zoo",
+   "asset": "img/k002.jpg",
+   "thumb": "img/k002t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-29T08:11",
+   "cap": "",
+   "ll": [
+    10.3371,
+    103.8911
+   ]
+  },
+  {
+   "id": "k004",
+   "spot": "d2-zoo",
+   "asset": "img/k004.jpg",
+   "thumb": "img/k004t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-29T08:24",
+   "cap": "",
+   "ll": [
+    10.3371,
+    103.8915
+   ]
+  },
+  {
+   "id": "k005",
+   "spot": "d2-zoo",
+   "asset": "img/k005.jpg",
+   "thumb": "img/k005t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-29T08:25",
+   "cap": "",
+   "ll": [
+    10.3368,
+    103.8917
+   ]
+  },
+  {
+   "id": "k006",
+   "spot": "d2-zoo",
+   "asset": "img/k006.jpg",
+   "thumb": "img/k006t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-29T08:25",
+   "cap": "",
+   "ll": [
+    10.3368,
+    103.8917
+   ]
+  },
+  {
+   "id": "f008",
+   "spot": "d2-zoo",
+   "asset": "img/f008.jpg",
+   "thumb": "img/f008t.jpg",
+   "kind": "photo",
+   "w": 1600,
+   "h": 1200,
+   "at": "2026-12-29T08:29",
+   "cap": "",
+   "ll": [
+    10.3358,
+    103.8918
+   ]
+  },
+  {
+   "id": "f009",
+   "spot": "d2-zoo",
+   "asset": "img/f009.jpg",
+   "thumb": "img/f009t.jpg",
+   "kind": "photo",
+   "w": 1600,
+   "h": 1200,
+   "at": "2026-12-29T08:29",
+   "cap": "",
+   "ll": [
+    10.3358,
+    103.8918
+   ]
+  },
+  {
+   "id": "k008",
+   "spot": "d2-zoo",
+   "asset": "img/k008.jpg",
+   "thumb": "img/k008t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-29T08:38",
+   "cap": "",
+   "ll": [
+    10.3361,
+    103.8879
+   ]
+  },
+  {
+   "id": "g017",
+   "spot": "d2-zoo",
+   "asset": "img/g017.jpg",
+   "thumb": "img/g017t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-29T08:41",
+   "cap": ""
+  },
+  {
+   "id": "f013",
+   "spot": "d2-zoo",
+   "asset": "img/f013.jpg",
+   "thumb": "img/f013t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-29T08:42",
+   "cap": "",
+   "ll": [
+    10.3367,
+    103.8878
+   ]
+  },
+  {
+   "id": "f014",
+   "spot": "d2-zoo",
+   "asset": "img/f014.jpg",
+   "thumb": "img/f014t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-29T08:42",
+   "cap": "",
+   "ll": [
+    10.3364,
+    103.8878
+   ]
+  },
+  {
+   "id": "g018",
+   "spot": "d2-zoo",
+   "asset": "img/g018.jpg",
+   "thumb": "img/g018t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-29T08:43",
+   "cap": ""
+  },
+  {
+   "id": "g038",
+   "spot": "d2-zoo",
+   "asset": "img/g038.jpg",
+   "thumb": "img/g038t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-29T08:58",
+   "cap": ""
+  },
+  {
+   "id": "g023",
+   "spot": "d2-zoo",
+   "asset": "img/g023.jpg",
+   "thumb": "img/g023t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-29T09:06",
+   "cap": ""
+  },
+  {
+   "id": "g026",
+   "spot": "d2-zoo",
+   "asset": "img/g026.jpg",
+   "thumb": "img/g026t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-29T09:29",
+   "cap": ""
+  },
+  {
+   "id": "g040",
+   "spot": "d2-zoo",
+   "asset": "img/g040.jpg",
+   "thumb": "img/g040t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-29T09:31",
+   "cap": ""
+  },
+  {
+   "id": "k009",
+   "spot": "d2-zoo",
+   "asset": "img/k009.jpg",
+   "thumb": "img/k009t.jpg",
+   "kind": "photo",
+   "w": 900,
+   "h": 1600,
+   "at": "2026-12-29T09:34",
+   "cap": "",
+   "ll": [
+    10.3364,
+    103.8879
+   ]
+  },
+  {
+   "id": "k010",
+   "spot": "d2-zoo",
+   "asset": "img/k010.jpg",
+   "thumb": "img/k010t.jpg",
+   "kind": "photo",
+   "w": 900,
+   "h": 1600,
+   "at": "2026-12-29T09:34",
+   "cap": "",
+   "ll": [
+    10.3364,
+    103.8879
+   ]
+  },
+  {
+   "id": "k012",
+   "spot": "d2-zoo",
+   "asset": "img/k012.jpg",
+   "thumb": "img/k012t.jpg",
+   "kind": "photo",
+   "w": 900,
+   "h": 1600,
+   "at": "2026-12-29T09:34",
+   "cap": "",
+   "ll": [
+    10.3364,
+    103.8879
+   ]
+  },
+  {
+   "id": "k014",
+   "spot": "d2-zoo",
+   "asset": "img/k014.jpg",
+   "thumb": "img/k014t.jpg",
+   "kind": "photo",
+   "w": 900,
+   "h": 1600,
+   "at": "2026-12-29T09:34",
+   "cap": "",
+   "ll": [
+    10.3364,
+    103.8879
+   ]
+  },
+  {
+   "id": "k016",
+   "spot": "d2-zoo",
+   "asset": "img/k016.jpg",
+   "thumb": "img/k016t.jpg",
+   "kind": "photo",
+   "w": 900,
+   "h": 1600,
+   "at": "2026-12-29T09:42",
+   "cap": "",
+   "ll": [
+    10.3361,
+    103.8877
+   ]
+  },
+  {
+   "id": "k017",
+   "spot": "d2-zoo",
+   "asset": "img/k017.jpg",
+   "thumb": "img/k017t.jpg",
+   "kind": "photo",
+   "w": 900,
+   "h": 1600,
+   "at": "2026-12-29T09:43",
+   "cap": "",
+   "ll": [
+    10.3361,
+    103.8877
+   ]
+  },
+  {
+   "id": "k018",
+   "spot": "d2-zoo",
+   "asset": "img/k018.jpg",
+   "thumb": "img/k018t.jpg",
+   "kind": "photo",
+   "w": 900,
+   "h": 1600,
+   "at": "2026-12-29T09:43",
+   "cap": "",
+   "ll": [
+    10.3361,
+    103.8877
+   ]
+  },
+  {
+   "id": "k020",
+   "spot": "d2-zoo",
+   "asset": "img/k020.jpg",
+   "thumb": "img/k020t.jpg",
+   "kind": "photo",
+   "w": 900,
+   "h": 1600,
+   "at": "2026-12-29T09:43",
+   "cap": "",
+   "ll": [
+    10.3361,
+    103.8877
+   ]
+  },
+  {
+   "id": "k021",
+   "spot": "d2-zoo",
+   "asset": "img/k021.jpg",
+   "thumb": "img/k021t.jpg",
+   "kind": "photo",
+   "w": 900,
+   "h": 1600,
+   "at": "2026-12-29T09:43",
+   "cap": "",
+   "ll": [
+    10.3361,
+    103.8877
+   ]
+  },
+  {
+   "id": "k022",
+   "spot": "d2-safari",
+   "asset": "img/k022.jpg",
+   "thumb": "img/k022t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-29T10:02",
+   "cap": "",
+   "ll": [
+    10.3353,
+    103.887
+   ]
+  },
+  {
+   "id": "k025",
+   "spot": "d2-safari",
+   "asset": "img/k025.jpg",
+   "thumb": "img/k025t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-29T10:02",
+   "cap": "",
+   "ll": [
+    10.3353,
+    103.887
+   ]
+  },
+  {
+   "id": "k026",
+   "spot": "d2-safari",
+   "asset": "img/k026.jpg",
+   "thumb": "img/k026t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-29T10:19",
+   "cap": "",
+   "ll": [
+    10.3328,
+    103.8915
+   ]
+  },
+  {
+   "id": "k027",
+   "spot": "d2-safari",
+   "asset": "img/k027.jpg",
+   "thumb": "img/k027t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-29T10:19",
+   "cap": "",
+   "ll": [
+    10.3328,
+    103.8915
+   ]
+  },
+  {
+   "id": "k029",
+   "spot": "d2-rest",
+   "asset": "img/k029.jpg",
+   "thumb": "img/k029t.jpg",
+   "kind": "photo",
+   "w": 900,
+   "h": 1600,
+   "at": "2026-12-29T14:08",
+   "cap": "",
+   "ll": [
+    10.3514,
+    103.8486
+   ]
+  },
+  {
+   "id": "k030",
+   "spot": "d2-rest",
+   "asset": "img/k030.jpg",
+   "thumb": "img/k030t.jpg",
+   "kind": "photo",
+   "w": 900,
+   "h": 1600,
+   "at": "2026-12-29T14:12",
+   "cap": "",
+   "ll": [
+    10.3513,
+    103.8486
+   ]
+  },
+  {
+   "id": "k031",
+   "spot": "d2-rest",
+   "asset": "img/k031.jpg",
+   "thumb": "img/k031t.jpg",
+   "kind": "photo",
+   "w": 900,
+   "h": 1600,
+   "at": "2026-12-29T14:14",
+   "cap": "",
+   "ll": [
+    10.3514,
+    103.8487
+   ]
+  },
+  {
+   "id": "k033",
+   "spot": "d2-rest",
+   "asset": "img/k033.jpg",
+   "thumb": "img/k033t.jpg",
+   "kind": "photo",
+   "w": 900,
+   "h": 1600,
+   "at": "2026-12-29T14:14",
+   "cap": "",
+   "ll": [
+    10.3514,
+    103.8487
+   ]
+  },
+  {
+   "id": "k034",
+   "spot": "d2-rest",
+   "asset": "img/k034.jpg",
+   "thumb": "img/k034t.jpg",
+   "kind": "photo",
+   "w": 900,
+   "h": 1600,
+   "at": "2026-12-29T14:15",
+   "cap": "",
+   "ll": [
+    10.3514,
+    103.8487
+   ]
+  },
+  {
+   "id": "k036",
+   "spot": "d2-rest",
+   "asset": "img/k036.jpg",
+   "thumb": "img/k036t.jpg",
+   "kind": "photo",
+   "w": 900,
+   "h": 1600,
+   "at": "2026-12-29T14:16",
+   "cap": "",
+   "ll": [
+    10.3514,
+    103.8486
+   ]
+  },
+  {
+   "id": "k038",
+   "spot": "d2-rest",
+   "asset": "img/k038.jpg",
+   "thumb": "img/k038t.jpg",
+   "kind": "photo",
+   "w": 900,
+   "h": 1600,
+   "at": "2026-12-29T14:17",
+   "cap": "",
+   "ll": [
+    10.3514,
+    103.8486
+   ]
+  },
+  {
+   "id": "k039",
+   "spot": "d2-rest",
+   "asset": "img/k039.jpg",
+   "thumb": "img/k039t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-29T15:17",
+   "cap": "",
+   "ll": [
+    10.3595,
+    103.8455
+   ]
+  },
+  {
+   "id": "k040",
+   "spot": "d2-rest",
+   "asset": "img/k040.jpg",
+   "thumb": "img/k040t.jpg",
+   "kind": "photo",
+   "w": 900,
+   "h": 1600,
+   "at": "2026-12-29T15:30",
+   "cap": "",
+   "ll": [
+    10.3597,
+    103.8458
+   ]
+  },
+  {
+   "id": "k043",
+   "spot": "d2-rest",
+   "asset": "img/k043.jpg",
+   "thumb": "img/k043t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-29T15:31",
+   "cap": "",
+   "ll": [
+    10.3597,
+    103.8458
+   ]
+  },
+  {
+   "id": "k044",
+   "spot": "d2-rest",
+   "asset": "img/k044.jpg",
+   "thumb": "img/k044t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-29T15:31",
+   "cap": "",
+   "ll": [
+    10.3597,
+    103.8458
+   ]
+  },
+  {
+   "id": "k048",
+   "spot": "d2-rest",
+   "asset": "img/k048.jpg",
+   "thumb": "img/k048t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-29T15:40",
+   "cap": "",
+   "ll": [
+    10.3598,
+    103.8458
+   ]
+  },
+  {
+   "id": "k049",
+   "spot": "d2-rest",
+   "asset": "img/k049.jpg",
+   "thumb": "img/k049t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-29T15:40",
+   "cap": "",
+   "ll": [
+    10.3597,
+    103.8458
+   ]
+  },
+  {
+   "id": "k050",
+   "spot": "d2-rest",
+   "asset": "img/k050.jpg",
+   "thumb": "img/k050t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-29T15:40",
+   "cap": "",
+   "ll": [
+    10.3597,
+    103.8458
+   ]
+  },
+  {
+   "id": "k052",
+   "spot": "d2-rest",
+   "asset": "img/k052.jpg",
+   "thumb": "img/k052t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-29T15:42",
+   "cap": "",
+   "ll": [
+    10.3599,
+    103.8458
+   ]
+  },
+  {
+   "id": "k053",
+   "spot": "d2-rest",
+   "asset": "img/k053.jpg",
+   "thumb": "img/k053t.jpg",
+   "kind": "photo",
+   "w": 900,
+   "h": 1600,
+   "at": "2026-12-29T16:05",
+   "cap": "",
+   "ll": [
+    10.3598,
+    103.8459
+   ]
+  },
+  {
+   "id": "k056",
+   "spot": "d2-rest",
+   "asset": "img/k056.jpg",
+   "thumb": "img/k056t.jpg",
+   "kind": "photo",
+   "w": 900,
+   "h": 1600,
+   "at": "2026-12-29T16:06",
+   "cap": "",
+   "ll": [
+    10.3598,
+    103.8459
+   ]
+  },
+  {
+   "id": "k058",
+   "spot": "d2-rest",
+   "asset": "img/k058.jpg",
+   "thumb": "img/k058t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-29T16:24",
+   "cap": "",
+   "ll": [
+    10.3598,
+    103.8464
+   ]
+  },
+  {
+   "id": "k059",
+   "spot": "d2-rest",
+   "asset": "img/k059.jpg",
+   "thumb": "img/k059t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-29T16:24",
+   "cap": "",
+   "ll": [
+    10.3599,
+    103.8464
+   ]
+  },
+  {
+   "id": "g047",
+   "spot": "d2-dinner",
+   "asset": "img/g047.jpg",
+   "thumb": "img/g047t.jpg",
+   "kind": "photo",
+   "w": 1600,
+   "h": 1200,
+   "at": "2026-12-29T17:39",
+   "cap": ""
+  },
+  {
+   "id": "g048",
+   "spot": "d2-dinner",
+   "asset": "img/g048.jpg",
+   "thumb": "img/g048t.jpg",
+   "kind": "photo",
+   "w": 1600,
+   "h": 1200,
+   "at": "2026-12-29T17:54",
+   "cap": ""
+  },
+  {
+   "id": "g049",
+   "spot": "d2-dinner",
+   "asset": "img/g049.jpg",
+   "thumb": "img/g049t.jpg",
+   "kind": "photo",
+   "w": 1600,
+   "h": 1200,
+   "at": "2026-12-29T18:01",
+   "cap": ""
+  },
+  {
+   "id": "k060",
+   "spot": "d2-dinner",
+   "asset": "img/k060.jpg",
+   "thumb": "img/k060t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-29T18:35",
+   "cap": "",
+   "ll": [
+    10.3267,
+    103.8596
+   ]
+  },
+  {
+   "id": "k062",
+   "spot": "d2-dinner",
+   "asset": "img/k062.jpg",
+   "thumb": "img/k062t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-29T18:37",
+   "cap": "",
+   "ll": [
+    10.3268,
+    103.8596
+   ]
+  },
+  {
+   "id": "k063",
+   "spot": "d2-dinner",
+   "asset": "img/k063.jpg",
+   "thumb": "img/k063t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-29T18:38",
+   "cap": "",
+   "ll": [
+    10.3267,
+    103.8596
+   ]
+  },
+  {
+   "id": "g050",
+   "spot": "d3-beach",
+   "asset": "img/g050.jpg",
+   "thumb": "img/g050t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-30T08:21",
+   "cap": ""
+  },
+  {
+   "id": "g052",
+   "spot": "d3-beach",
+   "asset": "img/g052.jpg",
+   "thumb": "img/g052t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-30T08:21",
+   "cap": ""
+  },
+  {
+   "id": "g053",
+   "spot": "d3-beach",
+   "asset": "img/g053.jpg",
+   "thumb": "img/g053t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-30T09:20",
+   "cap": ""
+  },
+  {
+   "id": "g055",
+   "spot": "d3-beach",
+   "asset": "img/g055.jpg",
+   "thumb": "img/g055t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-30T09:37",
+   "cap": ""
+  },
+  {
+   "id": "g056",
+   "spot": "d3-beach",
+   "asset": "img/g056.jpg",
+   "thumb": "img/g056t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-30T09:38",
+   "cap": ""
+  },
+  {
+   "id": "f022",
+   "spot": "d3-pool",
+   "asset": "img/f022.jpg",
+   "thumb": "img/f022t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-30T12:29",
+   "cap": "",
+   "ll": [
+    10.3542,
+    103.844
+   ]
+  },
+  {
+   "id": "f023",
+   "spot": "d3-pool",
+   "asset": "img/f023.jpg",
+   "thumb": "img/f023t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-30T13:25",
+   "cap": "",
+   "ll": [
+    10.3541,
+    103.8441
+   ]
+  },
+  {
+   "id": "k064",
+   "spot": "d3-camia",
+   "asset": "img/k064.jpg",
+   "thumb": "img/k064t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-30T19:09",
+   "cap": "",
+   "ll": [
+    10.2642,
+    103.9297
+   ]
+  },
+  {
+   "id": "k066",
+   "spot": "d3-camia",
+   "asset": "img/k066.jpg",
+   "thumb": "img/k066t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-30T19:10",
+   "cap": "",
+   "ll": [
+    10.2642,
+    103.9297
+   ]
+  },
+  {
+   "id": "k068",
+   "spot": "d3-camia",
+   "asset": "img/k068.jpg",
+   "thumb": "img/k068t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-30T19:24",
+   "cap": "",
+   "ll": [
+    10.2642,
+    103.9297
+   ]
+  },
+  {
+   "id": "k070",
+   "spot": "d3-camia",
+   "asset": "img/k070.jpg",
+   "thumb": "img/k070t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-30T19:30",
+   "cap": "",
+   "ll": [
+    10.2642,
+    103.9297
+   ]
+  },
+  {
+   "id": "k071",
+   "spot": "d3-camia",
+   "asset": "img/k071.jpg",
+   "thumb": "img/k071t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-30T19:32",
+   "cap": "",
+   "ll": [
+    10.2642,
+    103.9297
+   ]
+  },
+  {
+   "id": "k072",
+   "spot": "d3-camia",
+   "asset": "img/k072.jpg",
+   "thumb": "img/k072t.jpg",
+   "kind": "photo",
+   "w": 1600,
+   "h": 1200,
+   "at": "2026-12-30T19:35",
+   "cap": "",
+   "ll": [
+    10.2642,
+    103.9297
+   ]
+  },
+  {
+   "id": "k074",
+   "spot": "d3-camia",
+   "asset": "img/k074.jpg",
+   "thumb": "img/k074t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-30T20:19",
+   "cap": "",
+   "ll": [
+    10.2642,
+    103.9297
+   ]
+  },
+  {
+   "id": "f028",
+   "spot": "d3-camia",
+   "asset": "img/f028.jpg",
+   "thumb": "img/f028t.jpg",
+   "kind": "photo",
+   "w": 1600,
+   "h": 1200,
+   "at": "2026-12-30T19:19",
+   "cap": "",
+   "ll": [
+    10.2642,
+    103.9297
+   ]
+  },
+  {
+   "id": "f030",
+   "spot": "d3-camia",
+   "asset": "img/f030.jpg",
+   "thumb": "img/f030t.jpg",
+   "kind": "photo",
+   "w": 1600,
+   "h": 1200,
+   "at": "2026-12-30T19:19",
+   "cap": "",
+   "ll": [
+    10.2643,
+    103.9297
+   ]
+  },
+  {
+   "id": "f031",
+   "spot": "d3-camia",
+   "asset": "img/f031.jpg",
+   "thumb": "img/f031t.jpg",
+   "kind": "photo",
+   "w": 1600,
+   "h": 1200,
+   "at": "2026-12-30T19:19",
+   "cap": "",
+   "ll": [
+    10.2643,
+    103.9297
+   ]
+  },
+  {
+   "id": "f032",
+   "spot": "d3-camia",
+   "asset": "img/f032.jpg",
+   "thumb": "img/f032t.jpg",
+   "kind": "photo",
+   "w": 1600,
+   "h": 1200,
+   "at": "2026-12-30T19:19",
+   "cap": "",
+   "ll": [
+    10.2643,
+    103.9297
+   ]
+  },
+  {
+   "id": "f034",
+   "spot": "d3-camia",
+   "asset": "img/f034.jpg",
+   "thumb": "img/f034t.jpg",
+   "kind": "photo",
+   "w": 1600,
+   "h": 1200,
+   "at": "2026-12-30T19:27",
+   "cap": "",
+   "ll": [
+    10.2645,
+    103.9295
+   ]
+  },
+  {
+   "id": "f035",
+   "spot": "d3-camia",
+   "asset": "img/f035.jpg",
+   "thumb": "img/f035t.jpg",
+   "kind": "photo",
+   "w": 1600,
+   "h": 1200,
+   "at": "2026-12-30T19:27",
+   "cap": "",
+   "ll": [
+    10.2644,
+    103.9295
+   ]
+  },
+  {
+   "id": "f036",
+   "spot": "d3-camia",
+   "asset": "img/f036.jpg",
+   "thumb": "img/f036t.jpg",
+   "kind": "photo",
+   "w": 1600,
+   "h": 1200,
+   "at": "2026-12-30T19:28",
+   "cap": "",
+   "ll": [
+    10.2644,
+    103.9295
+   ],
+   "star": true
+  },
+  {
+   "id": "f037",
+   "spot": "d3-camia",
+   "asset": "img/f037.jpg",
+   "thumb": "img/f037t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-30T19:29",
+   "cap": "",
+   "ll": [
+    10.2644,
+    103.9295
+   ]
+  },
+  {
+   "id": "f038",
+   "spot": "d3-camia",
+   "asset": "img/f038.jpg",
+   "thumb": "img/f038t.jpg",
+   "kind": "photo",
+   "w": 1600,
+   "h": 1200,
+   "at": "2026-12-30T19:29",
+   "cap": "",
+   "ll": [
+    10.2644,
+    103.9295
+   ]
+  },
+  {
+   "id": "f040",
+   "spot": "d3-camia",
+   "asset": "img/f040.jpg",
+   "thumb": "img/f040t.jpg",
+   "kind": "photo",
+   "w": 1600,
+   "h": 1200,
+   "at": "2026-12-30T19:31",
+   "cap": "",
+   "ll": [
+    10.2645,
+    103.9295
+   ]
+  },
+  {
+   "id": "f041",
+   "spot": "d3-camia",
+   "asset": "img/f041.jpg",
+   "thumb": "img/f041t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-30T20:01",
+   "cap": "",
+   "ll": [
+    10.2644,
+    103.9295
+   ]
+  },
+  {
+   "id": "f042",
+   "spot": "d3-camia",
+   "asset": "img/f042.jpg",
+   "thumb": "img/f042t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-30T20:01",
+   "cap": "",
+   "ll": [
+    10.2645,
+    103.9295
+   ]
+  },
+  {
+   "id": "f044",
+   "spot": "d3-camia",
+   "asset": "img/f044.jpg",
+   "thumb": "img/f044t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-30T20:01",
+   "cap": "",
+   "ll": [
+    10.2645,
+    103.9295
+   ]
+  },
+  {
+   "id": "f046",
+   "spot": "d3-camia",
+   "asset": "img/f046.jpg",
+   "thumb": "img/f046t.jpg",
+   "kind": "photo",
+   "w": 1600,
+   "h": 1200,
+   "at": "2026-12-30T20:20",
+   "cap": ""
+  },
+  {
+   "id": "k076",
+   "spot": "d4-swim",
+   "asset": "img/k076.jpg",
+   "thumb": "img/k076t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-31T08:32",
+   "cap": "",
+   "ll": [
+    10.3513,
+    103.8483
+   ]
+  },
+  {
+   "id": "k078",
+   "spot": "d4-swim",
+   "asset": "img/k078.jpg",
+   "thumb": "img/k078t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-31T08:54",
+   "cap": "",
+   "ll": [
+    10.3504,
+    103.847
+   ]
+  },
+  {
+   "id": "k080",
+   "spot": "d4-swim",
+   "asset": "img/k080.jpg",
+   "thumb": "img/k080t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-31T09:23",
+   "cap": "",
+   "ll": [
+    10.3543,
+    103.8442
+   ]
+  },
+  {
+   "id": "k081",
+   "spot": "d4-swim",
+   "asset": "img/k081.jpg",
+   "thumb": "img/k081t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-31T09:23",
+   "cap": "",
+   "ll": [
+    10.3543,
+    103.8442
+   ]
+  },
+  {
+   "id": "f047",
+   "spot": "d4-swim",
+   "asset": "img/f047.jpg",
+   "thumb": "img/f047t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-31T11:42",
+   "cap": "",
+   "ll": [
+    10.3513,
+    103.8486
+   ]
+  },
+  {
+   "id": "f048",
+   "spot": "d4-swim",
+   "asset": "img/f048.jpg",
+   "thumb": "img/f048t.jpg",
+   "kind": "photo",
+   "w": 1600,
+   "h": 1200,
+   "at": "2026-12-31T11:42",
+   "cap": "",
+   "ll": [
+    10.3513,
+    103.8486
+   ]
+  },
+  {
+   "id": "f049",
+   "spot": "d4-swim",
+   "asset": "img/f049.jpg",
+   "thumb": "img/f049t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-31T11:43",
+   "cap": "",
+   "ll": [
+    10.3513,
+    103.8486
+   ]
+  },
+  {
+   "id": "f051",
+   "spot": "d4-swim",
+   "asset": "img/f051.jpg",
+   "thumb": "img/f051t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-31T11:49",
+   "cap": "",
+   "ll": [
+    10.3513,
+    103.8486
+   ]
+  },
+  {
+   "id": "g075",
+   "spot": "d4-swim",
+   "asset": "img/g075.jpg",
+   "thumb": "img/g075t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-31T11:49",
+   "cap": ""
+  },
+  {
+   "id": "k083",
+   "spot": "d4-swim",
+   "asset": "img/k083.jpg",
+   "thumb": "img/k083t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-31T11:57",
+   "cap": "",
+   "ll": [
+    10.3503,
+    103.8485
+   ]
+  },
+  {
+   "id": "k084",
+   "spot": "d4-swim",
+   "asset": "img/k084.jpg",
+   "thumb": "img/k084t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-31T11:58",
+   "cap": "",
+   "ll": [
+    10.3484,
+    103.8493
+   ]
+  },
+  {
+   "id": "k086",
+   "spot": "d4-swim",
+   "asset": "img/k086.jpg",
+   "thumb": "img/k086t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-31T11:58",
+   "cap": "",
+   "ll": [
+    10.3483,
+    103.849
+   ]
+  },
+  {
+   "id": "k089",
+   "spot": "d4-swim",
+   "asset": "img/k089.jpg",
+   "thumb": "img/k089t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-31T12:01",
+   "cap": "",
+   "ll": [
+    10.3555,
+    103.8478
+   ]
+  },
+  {
+   "id": "k092",
+   "spot": "d4-swim",
+   "asset": "img/k092.jpg",
+   "thumb": "img/k092t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-31T12:01",
+   "cap": "",
+   "ll": [
+    10.3565,
+    103.8481
+   ]
+  },
+  {
+   "id": "k094",
+   "spot": "d4-swim",
+   "asset": "img/k094.jpg",
+   "thumb": "img/k094t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-31T12:05",
+   "cap": "",
+   "ll": [
+    10.3577,
+    103.8497
+   ]
+  },
+  {
+   "id": "k095",
+   "spot": "d4-swim",
+   "asset": "img/k095.jpg",
+   "thumb": "img/k095t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-31T12:05",
+   "cap": "",
+   "ll": [
+    10.3577,
+    103.8497
+   ]
+  },
+  {
+   "id": "f058",
+   "spot": "d4-buggy",
+   "asset": "img/f058.jpg",
+   "thumb": "img/f058t.jpg",
+   "kind": "photo",
+   "w": 1600,
+   "h": 1200,
+   "at": "2026-12-31T15:34",
+   "cap": "",
+   "ll": [
+    10.0251,
+    104.0084
+   ]
+  },
+  {
+   "id": "f061",
+   "spot": "d4-buggy",
+   "asset": "img/f061.jpg",
+   "thumb": "img/f061t.jpg",
+   "kind": "photo",
+   "w": 1600,
+   "h": 1200,
+   "at": "2026-12-31T15:34",
+   "cap": "",
+   "ll": [
+    10.0251,
+    104.0084
+   ],
+   "cover": true
+  },
+  {
+   "id": "f062",
+   "spot": "d4-buggy",
+   "asset": "img/f062.jpg",
+   "thumb": "img/f062t.jpg",
+   "kind": "photo",
+   "w": 1600,
+   "h": 1200,
+   "at": "2026-12-31T15:34",
+   "cap": "",
+   "ll": [
+    10.0251,
+    104.0084
+   ]
+  },
+  {
+   "id": "f063",
+   "spot": "d4-buggy",
+   "asset": "img/f063.jpg",
+   "thumb": "img/f063t.jpg",
+   "kind": "photo",
+   "w": 1600,
+   "h": 1200,
+   "at": "2026-12-31T15:35",
+   "cap": "",
+   "ll": [
+    10.0251,
+    104.0084
+   ]
+  },
+  {
+   "id": "f064",
+   "spot": "d4-buggy",
+   "asset": "img/f064.jpg",
+   "thumb": "img/f064t.jpg",
+   "kind": "photo",
+   "w": 1600,
+   "h": 1200,
+   "at": "2026-12-31T15:35",
+   "cap": "",
+   "ll": [
+    10.0251,
+    104.0084
+   ]
+  },
+  {
+   "id": "f067",
+   "spot": "d4-buggy",
+   "asset": "img/f067.jpg",
+   "thumb": "img/f067t.jpg",
+   "kind": "photo",
+   "w": 1600,
+   "h": 1200,
+   "at": "2026-12-31T15:38",
+   "cap": "",
+   "ll": [
+    10.0237,
+    104.0077
+   ]
+  },
+  {
+   "id": "f068",
+   "spot": "d4-buggy",
+   "asset": "img/f068.jpg",
+   "thumb": "img/f068t.jpg",
+   "kind": "photo",
+   "w": 1600,
+   "h": 1200,
+   "at": "2026-12-31T15:38",
+   "cap": "",
+   "ll": [
+    10.0237,
+    104.0076
+   ]
+  },
+  {
+   "id": "f069",
+   "spot": "d4-buggy",
+   "asset": "img/f069.jpg",
+   "thumb": "img/f069t.jpg",
+   "kind": "photo",
+   "w": 1600,
+   "h": 1200,
+   "at": "2026-12-31T15:39",
+   "cap": "",
+   "ll": [
+    10.0237,
+    104.0076
+   ]
+  },
+  {
+   "id": "f070",
+   "spot": "d4-buggy",
+   "asset": "img/f070.jpg",
+   "thumb": "img/f070t.jpg",
+   "kind": "photo",
+   "w": 1600,
+   "h": 1200,
+   "at": "2026-12-31T15:39",
+   "cap": "",
+   "ll": [
+    10.0237,
+    104.0076
+   ],
+   "star": true
+  },
+  {
+   "id": "f072",
+   "spot": "d4-buggy",
+   "asset": "img/f072.jpg",
+   "thumb": "img/f072t.jpg",
+   "kind": "photo",
+   "w": 1600,
+   "h": 1200,
+   "at": "2026-12-31T15:40",
+   "cap": "",
+   "ll": [
+    10.0237,
+    104.0076
+   ]
+  },
+  {
+   "id": "f074",
+   "spot": "d4-buggy",
+   "asset": "img/f074.jpg",
+   "thumb": "img/f074t.jpg",
+   "kind": "photo",
+   "w": 1600,
+   "h": 1200,
+   "at": "2026-12-31T15:40",
+   "cap": "",
+   "ll": [
+    10.0237,
+    104.0076
+   ]
+  },
+  {
+   "id": "f075",
+   "spot": "d4-kiss",
+   "asset": "img/f075.jpg",
+   "thumb": "img/f075t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-31T15:47",
+   "cap": "",
+   "ll": [
+    10.0302,
+    104.0079
+   ]
+  },
+  {
+   "id": "f078",
+   "spot": "d4-kiss",
+   "asset": "img/f078.jpg",
+   "thumb": "img/f078t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-31T15:47",
+   "cap": "",
+   "ll": [
+    10.0302,
+    104.0079
+   ]
+  },
+  {
+   "id": "f081",
+   "spot": "d4-kiss",
+   "asset": "img/f081.jpg",
+   "thumb": "img/f081t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-31T15:48",
+   "cap": "",
+   "ll": [
+    10.0302,
+    104.0079
+   ]
+  },
+  {
+   "id": "f082",
+   "spot": "d4-kiss",
+   "asset": "img/f082.jpg",
+   "thumb": "img/f082t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-31T15:48",
+   "cap": "",
+   "ll": [
+    10.0302,
+    104.0079
+   ]
+  },
+  {
+   "id": "f086",
+   "spot": "d4-kiss",
+   "asset": "img/f086.jpg",
+   "thumb": "img/f086t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-31T16:03",
+   "cap": "",
+   "ll": [
+    10.0301,
+    104.0071
+   ]
+  },
+  {
+   "id": "f089",
+   "spot": "d4-eve",
+   "asset": "img/f089.jpg",
+   "thumb": "img/f089t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-31T18:06",
+   "cap": "",
+   "ll": [
+    10.0299,
+    104.0066
+   ]
+  },
+  {
+   "id": "f090",
+   "spot": "d4-eve",
+   "asset": "img/f090.jpg",
+   "thumb": "img/f090t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-31T18:07",
+   "cap": "",
+   "ll": [
+    10.0297,
+    104.0069
+   ]
+  },
+  {
+   "id": "f093",
+   "spot": "d4-eve",
+   "asset": "img/f093.jpg",
+   "thumb": "img/f093t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-31T18:07",
+   "cap": "",
+   "ll": [
+    10.0297,
+    104.0069
+   ]
+  },
+  {
+   "id": "f096",
+   "spot": "d4-eve",
+   "asset": "img/f096.jpg",
+   "thumb": "img/f096t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-31T18:10",
+   "cap": "",
+   "ll": [
+    10.0291,
+    104.0072
+   ]
+  },
+  {
+   "id": "f097",
+   "spot": "d4-eve",
+   "asset": "img/f097.jpg",
+   "thumb": "img/f097t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-31T18:10",
+   "cap": "",
+   "ll": [
+    10.0291,
+    104.0073
+   ]
+  },
+  {
+   "id": "f099",
+   "spot": "d4-eve",
+   "asset": "img/f099.jpg",
+   "thumb": "img/f099t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-31T18:12",
+   "cap": "",
+   "ll": [
+    10.0291,
+    104.0072
+   ]
+  },
+  {
+   "id": "f101",
+   "spot": "d4-eve",
+   "asset": "img/f101.jpg",
+   "thumb": "img/f101t.jpg",
+   "kind": "photo",
+   "w": 1600,
+   "h": 1200,
+   "at": "2026-12-31T18:15",
+   "cap": "",
+   "ll": [
+    10.0298,
+    104.0067
+   ]
+  },
+  {
+   "id": "f108",
+   "spot": "d4-eve",
+   "asset": "img/f108.jpg",
+   "thumb": "img/f108t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-31T18:19",
+   "cap": "",
+   "ll": [
+    10.03,
+    104.0066
+   ]
+  },
+  {
+   "id": "f109",
+   "spot": "d4-eve",
+   "asset": "img/f109.jpg",
+   "thumb": "img/f109t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-31T18:19",
+   "cap": "",
+   "ll": [
+    10.03,
+    104.0066
+   ]
+  },
+  {
+   "id": "f111",
+   "spot": "d4-eve",
+   "asset": "img/f111.jpg",
+   "thumb": "img/f111t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-31T18:19",
+   "cap": "",
+   "ll": [
+    10.03,
+    104.0066
+   ]
+  },
+  {
+   "id": "f112",
+   "spot": "d4-eve",
+   "asset": "img/f112.jpg",
+   "thumb": "img/f112t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-31T18:23",
+   "cap": "",
+   "ll": [
+    10.0301,
+    104.0072
+   ]
+  },
+  {
+   "id": "f113",
+   "spot": "d4-eve",
+   "asset": "img/f113.jpg",
+   "thumb": "img/f113t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-31T18:24",
+   "cap": "",
+   "ll": [
+    10.0301,
+    104.0072
+   ]
+  },
+  {
+   "id": "k096",
+   "spot": "d4-pqc",
+   "asset": "img/k096.jpg",
+   "thumb": "img/k096t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-31T22:27",
+   "cap": "",
+   "ll": [
+    10.1638,
+    103.999
+   ]
+  },
+  {
+   "id": "k097",
+   "spot": "d4-pqc",
+   "asset": "img/k097.jpg",
+   "thumb": "img/k097t.jpg",
+   "kind": "photo",
+   "w": 1200,
+   "h": 1600,
+   "at": "2026-12-31T22:27",
+   "cap": "",
+   "ll": [
+    10.1639,
+    103.9992
+   ]
+  },
+  {
+   "id": "fv03",
+   "spot": "d3-pool",
+   "asset": "img/fv03.mp4",
+   "thumb": "img/fv03t.jpg",
+   "kind": "video",
+   "w": 720,
+   "h": 1280,
+   "at": "2026-12-30T13:25",
+   "cap": "",
+   "ll": [
+    10.3541,
+    103.8441
+   ]
+  },
+  {
+   "id": "fv06",
+   "spot": "d3-camia",
+   "asset": "img/fv06.mp4",
+   "thumb": "img/fv06t.jpg",
+   "kind": "video",
+   "w": 720,
+   "h": 1280,
+   "at": "2026-12-30T20:02",
+   "cap": "",
+   "ll": [
+    10.2645,
+    103.9295
+   ]
+  },
+  {
+   "id": "fv07",
+   "spot": "d3-camia",
+   "asset": "img/fv07.mp4",
+   "thumb": "img/fv07t.jpg",
+   "kind": "video",
+   "w": 1280,
+   "h": 720,
+   "at": "2026-12-30T20:20",
+   "cap": "",
+   "ll": [
+    10.2643,
+    103.9297
+   ]
+  },
+  {
+   "id": "fv10",
+   "spot": "d4-swim",
+   "asset": "img/fv10.mp4",
+   "thumb": "img/fv10t.jpg",
+   "kind": "video",
+   "w": 720,
+   "h": 1280,
+   "at": "2026-12-31T10:08",
+   "cap": "",
+   "ll": [
+    10.3543,
+    103.8442
+   ]
+  },
+  {
+   "id": "fv14",
+   "spot": "d4-eve",
+   "asset": "img/fv14.mp4",
+   "thumb": "img/fv14t.jpg",
+   "kind": "video",
+   "w": 1280,
+   "h": 720,
+   "at": "2026-12-31T18:08",
+   "cap": "",
+   "ll": [
+    10.0297,
+    104.0069
+   ]
+  }
+ ],
+ "notes": {}
+}

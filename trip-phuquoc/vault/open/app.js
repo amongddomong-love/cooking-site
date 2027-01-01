@@ -1,4 +1,4 @@
-/* built 2026-12-28T07:09:04.611Z */
+/* built 2027-01-01T08:05:22.201Z */
 
 window.TRIP_PRIVATE = {"blog":{},"faces":{},"album":[],"music":[],"voice":{"s_zoo":"vault/open/f/fd5d0f5670dbc13c9909.mp3","b_hello":"vault/open/f/49216eb0433606006cf5.mp3","b_thanks":"vault/open/f/c95e0fa9b79ee6c0d26a.mp3","b_howmuch":"vault/open/f/280bf6793f4e533fccbf.mp3","b_nospicy":"vault/open/f/a009e13ae9decb80a767.mp3","b_yummy":"vault/open/f/17b560a11f38d68c1b9b.mp3","b_korean":"vault/open/f/48708f21299e4962993f.mp3","b_write":"vault/open/f/b928f3d7d5baba923c1e.mp3","r_breakfast":"vault/open/f/1544d2175fd44eecaf30.mp3","r_taxi_safari":"vault/open/f/dd493325ad0919c65f43.mp3","r_book_lunch":"vault/open/f/f4ff3cc624c436d5145a.mp3","r_book_any":"vault/open/f/9157fd7823bb7bd5bedd.mp3","r_snorkel":"vault/open/f/1b95c835cb0602bbadb8.mp3","r_taxi_camia":"vault/open/f/90ea84d9400acc53c814.mp3","r_book_ask":"vault/open/f/4ab77afe139916b6c3ea.mp3","r_checkout":"vault/open/f/77efe0524b179af2a90c.mp3","t_taxi_here":"vault/open/f/233de97d32aff3e53900.mp3","t_meter":"vault/open/f/5bbea87cd5def3d3a397.mp3","t_wait":"vault/open/f/1c07f6bd0b7d79291f73.mp3","s_parents":"vault/open/f/134d27fe38582e35fb43.mp3","s_tram":"vault/open/f/2b22d245de069aa3525a.mp3","s_giraffe":"vault/open/f/80517e148b56e8ab92ba.mp3","g_boat":"vault/open/f/60b573373ba8a1f94193.mp3","g_boat_buy":"vault/open/f/bcc4dec441f64ab9de79.mp3","g_teddy":"vault/open/f/7e33a8cbecdff051e6a4.mp3","g_bus_melia":"vault/open/f/da40e23c3553af2e4eee.mp3","f_table6":"vault/open/f/d567c383a9e809b7e5eb.mp3","f_nospicy":"vault/open/f/68ef9f9c821b15e85566.mp3","f_price":"vault/open/f/325ea0dad603acfb88ff.mp3","f_toilet":"vault/open/f/7f358ad8c7b7c14f1ab2.mp3","f_bill":"vault/open/f/9f2fdde3fb844e32b1a7.mp3","f_bill_fast":"vault/open/f/2334af946c545ea23129.mp3","c_arrive":"vault/open/f/93d982935000785e7b9d.mp3","c_taxi_back":"vault/open/f/f858fe46c2a01dae6f19.mp3","m_card":"vault/open/f/0eaf41d74328b869eb9b.mp3","m_bag":"vault/open/f/c467451c81924d92ea01.mp3","k_drinks":"vault/open/f/121d5ea03722c178c576.mp3","d4_route":"vault/open/f/009b8fa31dea9961f413.mp3","d4_wait":"vault/open/f/13d55f80b762ab8df896.mp3","d4_drop":"vault/open/f/092b516c4a8f3390b6ff.mp3","b_buggy":"vault/open/f/dcddbe48866e86aee3e2.mp3","b_photo":"vault/open/f/610ac1ac2e6443d76f83.mp3","d4_dinner_book":"vault/open/f/e0c478237620f38b78e6.mp3","a_drop":"vault/open/f/df41be54f48fd119dd69.mp3","a_checkin":"vault/open/f/cc1a99a6dc163b625705.mp3","e_help":"vault/open/f/77604470d035001f963f.mp3","e_lost":"vault/open/f/29a65fa7b0ced355a7fc.mp3","e_pharmacy":"vault/open/f/82e9b7b31f781d074c24.mp3","e_fever":"vault/open/f/e465401a05ab08eed276.mp3","e_police":"vault/open/f/9086f02f9a0f8857e768.mp3","dest_camia":"vault/open/f/fa4807e26655412a0e4c.mp3","dest_dinhcau":"vault/open/f/163d068053db4d34289a.mp3","dest_garden":"vault/open/f/756ec52f6b1d8c77a402.mp3","dest_grandworld":"vault/open/f/4492e39b38ab5850a9e8.mp3","dest_green":"vault/open/f/d40823ea1464af12a9f3.mp3","dest_melia":"vault/open/f/67eef2e4a56b71bde801.mp3","dest_meo":"vault/open/f/caaab31137640bc6d99c.mp3","dest_mista":"vault/open/f/1720c5830ac6021d1a9d.mp3","dest_mite":"vault/open/f/b2bd109a71467c4481cd.mp3","dest_pqc":"vault/open/f/fd4acb9c5bce182e1c5c.mp3","dest_safari":"vault/open/f/99392d860f579a76a77e.mp3","dest_sailing":"vault/open/f/93425e9b0a2d8eb0193a.mp3","dest_sunset":"vault/open/f/9265040b4bfacd3d2e16.mp3","dest_vinwonders":"vault/open/f/cd1c3dc9e9ef3e42c44e.mp3","dest_zo":"vault/open/f/1353b62ee523a9bd052f.mp3"}};
 
@@ -313,15 +313,15 @@ window.GUIDE_GEO = {"places": {"melia": {"n": "멜리아 빈펄 푸꾸옥 (우�
   const view = $("#view");
   const PL = GG.places, LEG = GG.legs;
   // 추억앨범(2026-12-28): 우리 일정 줄 → 앨범의 같은 장소. 일정 시각을 바꾸면 아래 시각도 같이 고친다
-  const ALBUM = "https://claude.ai/artifact/M1M9kYVbLB3wBUNx4R8Xqw";
+  const ALBUM = "https://amongddomong-love.github.io/cooking-site/trip-phuquoc/album/"; // 2027-01-01 가족 공개 앨범
   const ALBUM_SPOT = {
     1: { "14:05 전": "d1-icn", "17:05": "d1-fly", "21:00": "d1-pqc", "22:30": "d1-villa" },
     2: { "07:00": "d2-morning", "08:30~10:00": "d2-zoo", "10:00~12:00": "d2-safari", "12:00": "d2-giraffe", "13:50": "d2-rest", "17:20": "d2-teddy", "18:15": "d2-dinner", "19:15": "d2-boat", "19:45": "d2-canal", "20:30": "d2-night" },
-    3: { "08:00": "d3-beach", "12:00": "d3-lunch", "15:50": "d3-garden", "17:00": "d3-dinhcau", "18:15": "d3-kingkong", "18:35": "d3-market", "19:25": "d3-camia", "20:55": "d3-night" },
-    4: { "09:00": "d4-swim", "12:00": "d4-sikgaek", "13:15": "d4-maison", "14:10": "d4-town", "15:00": "d4-buggy", "16:00": "d4-kiss", "17:00": "d4-blue", "18:15": "d4-pqc" },
+    3: { "08:00": "d3-beach", "12:00": "d3-lunch", "15:50": "", "17:00": "", "18:15": "", "18:35": "", "19:25": "d3-camia", "20:55": "d3-night" },
+    4: { "09:00": "d4-swim", "12:00": "d4-sikgaek", "13:15": "", "14:10": "d4-town", "15:00": "d4-buggy", "16:00": "d4-kiss", "17:00": "d4-blue", "18:15": "d4-pqc" },
     5: { "22:10": "d5-fly", "05:20": "d5-icn", "07:47": "d5-home" },
   };
-  const albumBtn = (d, C, t) => { const s = C.star && (ALBUM_SPOT[d] || {})[t]; return s ? `<p><a href="${ALBUM}#${s}" target="_blank" rel="noopener">📷 이곳 사진 올리기 · 보기 ↗</a></p>` : ""; };
+  const albumBtn = (d, C, t) => { const s = C.star ? (ALBUM_SPOT[d] || {})[t] : null; return s != null ? `<p><a href="${ALBUM}${s ? "#" + s : ""}" target="_blank" rel="noopener">📷 이곳 사진 보기 ↗</a></p>` : ""; };
   // 3일차(2026-12-27): Garden Food → 딘까우(OSRM 10.8km · 12분), 야시장 → 까미아(반대 방향 값)
   LEG["garden-dinhcau"] = { d: "M412.8,615.4 L429.7,639.5 L434.7,660.1 L452.2,690.6 L493.7,720.4 L504.1,765.9 L528.7,797.3 L535.9,797.3 L539.1,814.4 L507.8,816.3 L494.7,834.1 L490.0,834.4", km: 10.8, min: 12 };
   LEG["nightmkt-camia"] = LEG["camia-nightmkt"];
@@ -831,7 +831,7 @@ ${m.loop ? `<p><b style="color:#2f80ed">파란 점선</b> = 사파리 버스가 
   </div>
 </div>
 <a class="g-cday home" href="#cost"><span>💰 한국에서 환전해 갈 돈 (6명)</span><b>${usdNeed(sumV(COST.filter(c => !isOff(c)))).toLocaleString()}달러</b><em>현지에서 더 낼 돈 약 ${dong(sumV(COST.filter(c => !isOff(c))))} + 예비비 · 날짜별로 보기 ›</em></a>
-<a class="g-cday home" href="${ALBUM}" target="_blank" rel="noopener"><span>📷 우리 가족 추억앨범</span><b>사진 올리기 · 보기</b><em>찍은 시각을 보고 일정 장소에 저절로 나눠 담아요 ↗</em></a>
+<a class="g-cday home" href="${ALBUM}" target="_blank" rel="noopener"><span>📷 우리 가족 추억앨범</span><b>사진 보기</b><em>날짜와 장소별로 모은 여행 사진이에요 ↗</em></a>
 <section class="card-g g-rules">
   <h3>이렇게 짰어요</h3>
   <ul>

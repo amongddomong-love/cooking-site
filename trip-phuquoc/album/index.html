@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>푸꾸옥 추억앨범</title>
+<meta name="robots" content="noindex,nofollow,noimageindex">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap">
+<link rel="stylesheet" href="album.css">
+</head>
+<body>
+<section class="cover" id="cover">
+  <div>
+    <h1>푸꾸옥 추억앨범</h1>
+    <p id="count">2026년 12월 28일부터 2027년 1월 1일까지</p>
+    <div class="row">
+      <button class="go" id="play" type="button" hidden>음악과 함께 넘겨보기</button>
+    </div>
+  </div>
+  <span class="credit" id="credit"></span>
+</section>
+<nav aria-label="날짜"><div id="tabs"></div></nav>
+<main>
+  <p class="msg" id="msg">앨범을 불러오는 중이에요.</p>
+  <section id="mapsec" hidden><h2>사진 찍은 곳</h2><div id="bigmap"></div></section>
+  <div id="days"></div>
+  <footer>숫자는 그날 다닌 순서예요. 사진을 누르면 크게 보여요. 지도 © OpenStreetMap contributors.</footer>
+</main>
+<dialog id="show" aria-label="사진 크게 보기">
+  <div class="bar" style="top:0"><button type="button" id="prev">이전</button><span id="pos"></span><button type="button" id="next">다음</button><button type="button" id="close">닫기</button></div>
+  <div id="reel" tabindex="0"></div>
+  <div id="mini" hidden></div>
+  <div class="bar b"><button type="button" id="auto" aria-pressed="false">자동 넘기기</button><button type="button" data-music aria-pressed="false">음악 켜기</button></div>
+</dialog>
+<button class="float" data-music type="button" aria-pressed="false">음악 켜기</button>
+<audio id="bgm" src="music.mp3" preload="none" loop></audio>
+<script src="spots.js"></script>
+<script src="island.js"></script>
+<script src="album.js"></script>
+</body>
+</html>
