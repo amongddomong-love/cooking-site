@@ -1,6 +1,6 @@
 // 자동 생성 — 영어공부\tool_site_sync.py 가 씀. 손으로 고치지 않는다.
 if (typeof EN_LESSONS !== "undefined" && Array.isArray(EN_LESSONS)) {
-  EN_CATEGORIES.push({ id: "speak", label: "스픽·미아", emoji: "🌱" });
+  EN_CATEGORIES.push({ id: "speak", label: "미아 수업", emoji: "🌱" });
   EN_LESSONS.push(...
 [
  {
@@ -10,7 +10,7 @@ if (typeof EN_LESSONS !== "undefined" && Array.isArray(EN_LESSONS)) {
   "level": "Intermediate",
   "emoji": "🌱",
   "title": "1월 2일 배운 표현",
-  "situation": "스픽과 미아 수업에서 배운 표현을 다시 말해 봅니다: 작년에 입사했어요. / 입사한 지 1개월밖에 안 됐어요.",
+  "situation": "미아 수업에서 배운 표현을 다시 말해 봅니다: 작년에 입사했어요. / 입사한 지 1개월밖에 안 됐어요.",
   "sentences": [
    {
     "en": "I joined the company last year.",
