@@ -18,6 +18,8 @@ const WT = (() => {
     list: () => read(SRC.list, "list").then(d => { if (!Array.isArray(d.works)) throw 0; return d; }).catch(() => backup().then(b => b.list)),
     cuts: (id, no) => read(SRC.list, `ep:${id}:${no}`).catch(() => backup().then(b => { const c = b.cuts[`${id}:${no}`]; if (!c) throw 0; return c; })),
     progress: () => read(SRC.progress, "progress"),
+    movies: () => read(SRC.movies, "movies").then(a => Array.isArray(a) ? a : []).catch(() => []),   // 못 읽으면 웹툰만 보인다
+    cast: () => read(SRC.cast, "cast").then(a => Array.isArray(a) ? a : []).catch(() => []),
   };
 })();
 // /api/webtoon?id=번호&v=판 → 드라이브 그림 주소
